@@ -1,0 +1,15 @@
+{
+  "wave": 0,
+  "change": "wave-0-seed",
+  "task": "skeleton, tokens.edn port, scale sets, corpus port",
+  "status": "green",
+  "gates": {
+    "clojure -M:test": "78 assertions, 0 failures (2026-08-03)",
+    "tokens fidelity": "ds-test/tokens-edn-is-a-faithful-port green",
+    "scale sets == token keys": "ds-test/scale-sets-equal-token-keys + spec-sets-match-derived green",
+    "corpus round-trip": "24 fixtures, fidelity + byte-stable round-trip green"
+  },
+  "blocked": false,
+  "blocked_reason": null,
+  "next": "wave 1 — the kernel: fold, gate-1 shape, gate-2 graph, parity"
+}

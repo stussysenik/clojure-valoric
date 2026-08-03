@@ -1,0 +1,13 @@
+.DS_Store
+*.log
+# the factory's own record — always tracked
+!tasks/session.log
+node_modules/
+.cpcache/
+.shadow-cljs/
+.clj-kondo/
+.lsp/
+target/
+
+# build output — generated, never a source of truth
+bin/

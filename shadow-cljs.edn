@@ -1,0 +1,3 @@
+{:source-paths ["src"]
+ :dependencies []
+ :builds {}}

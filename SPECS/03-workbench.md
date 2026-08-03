@@ -1,0 +1,125 @@
+# SPEC 03 — the workbench (CLJS UI)
+
+Where the app is seen and touched. Ported from `valoric/ui/` (Haxe), shaped by
+what CLJS gives: hiccup views, one atom, data-driven commands. The workbench
+is a creation (canon 10) — the shell is an IR document rendered by the same
+projections as user creations.
+
+## 1. State shape — one atom, one law
+
+```clojure
+(defonce app (atom {:ledger {} :selection #{:r1} :camera {:pan [0 0] :zoom 1}
+                    :mode :design :panel {:left :graph :right :props}}))
+```
+
+The single law: **the ledger is the only truth-bearing state**; everything
+else (`:selection`, `:camera`, `:mode`, `:panel`) is session chrome — D35's
+camera lesson: chrome is session state, never document state. Views are pure
+functions of `(fold (:ledger @app))` plus the chrome.
+
+No re-frame, no effects system — the Haxe `run(cmd)` registry (D90's event
+table) is the whole architecture:
+
+## 2. The event table — input → command → op (D90 as data)
+
+```clojure
+(def commands
+  {:canvas/pointer-down  canvas/pick-and-select
+   :canvas/drag          canvas/translate-drag
+   :edit/prop-change     ops/set-node-prop
+   :edit/key-delete      ops/delete-node
+   :view/zoom-in         camera/zoom-at
+   :view/fit             camera/fit
+   :history/undo         ledger/undo
+   :history/branch       ledger/branch
+   :golem/propose        golem/propose
+   :run/press            runtime/press})
+
+;; dispatch is data, nothing else:
+(defn dispatch! [cmd evt]
+  (let [op (command op-for cmd evt)]      ;; 1. translate to a typed op
+    (when-some [err (gate-1/shape op)]    ;; 2. gate it
+      (swap! app assoc :refusal {:path (:path err) :msg (:msg err)}))
+    (swap! app update-in [:ledger :events] conj op)  ;; 3. append, never mutate
+    (when-let [proj (on-op cmd)] (proj (fold @app)))))
+```
+
+**Law**: there are no anonymous listener bodies — every interaction resolves
+through the table to a typed op. 31 listener sites against 5 DOM event types
+(Haxe's measured shape) become one table. A refused op sets `:refusal` (the
+courteous refusal surface — visible, quiet, with the reason, canon 12) and
+**never touches the ledger**.
+
+## 3. Projections — canvas, text, run
+
+One document, three views (canon 12). Each projection is a pure function
+`(project doc state) → view-data`; each renders through its backend:
+
+| Projection | View-data | Backend |
+|---|---|---|
+| Canvas | scene graph (nodes with rects, edges) | Canvas2D (the `BkCanvas2d` seat) |
+| Text | the EDN document as text | `<pre>` + syntax colors |
+| Run | the live app (fold + events) | DOM (the served runtime, same evaluator) |
+| Graph | the logic graph (cells/edges) | DOM/SVG |
+| Props | selected node's properties | DOM forms |
+
+The stage draws through one swappable backend behind one interface —
+`BackendKind` stays closed: `#{:canvas2d}` now, `:webgpu` a registry entry
+under D55, never a branch. The render tree and the accessibility tree are
+both projections (canon 13) — a11y is not an overlay, it is another read.
+
+**Law**: projections never mutate. They read the fold; edits go through the
+event table. A projection that writes is a bug the gate catches (no `set!`
+outside `valoric.dom` primitives, clj-kondo rule).
+
+## 4. The canvas — camera and the 100ms law
+
+The D35 lesson is in the Haxe branch's `place` change; here it is day one:
+the camera is chrome state, anchored zoom is an equation (the scene point
+under the pointer is invariant), and the frame is a per-mille int in a closed
+range — `:zoom 1000` = 100%, legal values `[250 … 2000]`, byte-stable.
+
+- Direct manipulation ≤100ms: the port of `ui/HarnessEdit.hx` — scripted
+  pointer, timed from committing input to the frame that submitted the
+  result, in headless Chromium. The Haxe branch measured p95 4.3ms (23×
+  margin); this branch's gate is the same bound, because Clojure's
+  persistent-structure churn is the one real risk and it must be measured,
+  not assumed (D45: honest only while measured).
+- Device frames (D24): phone/tablet/desktop presets from `tokens.edn`
+  workbench section (`:frame` keys) — the Resolve page model: bottom rail
+  switches purpose-built layouts, side panels collapse via labeled toggles.
+
+## 5. Live development — the REPL is the instrument
+
+The Haxe branch needs `haxe -D editharness` and a release build to measure;
+CLJS gives figwheel/shadow-cljs hot reload and a REPL connected to the
+running workbench. The D77 instrument law becomes free: the workbench IS a
+REPL session. The timing pane, the ledger inspector, the refusal log — each
+is a projection, open in a panel, live.
+
+**Law**: the workbench must be drivable from the REPL — every command in the
+event table is a function, callable at a prompt. If a state can only be
+reached by clicking, the table is incomplete.
+
+## 6. Chrome
+
+- The shell (panels, tabs, rails) is an IR document (canon 10), rendered by
+  the same projections — the workbench dogfoods its own product.
+- Tiling, not stacking: regions dock to edges on the 8u grid (canon 11);
+  keyboard-navigable, no free-form overlap.
+- Identity kept from the face: Instrument Serif display register, warm paper,
+  the golem in amber, refusals in plain language.
+- Styles: **SPEC 04** — every class a creation or the chrome wears is an
+  emitted Tachyons-scale class; no raw CSS strings in view code.
+
+## 7. Deliverables & gates
+
+| # | Deliverable | Gate |
+|---|---|---|
+| 1 | shell — rails, panels, tabs as IR doc | workbench renders itself; scan test (alignment, spacing, hierarchy in a screenshot, D24) |
+| 2 | event table + dispatch | every DOM event resolves to an op; no listener bodies outside the table (grep gate) |
+| 3 | canvas projection (Canvas2D) | render corpus; p95 ≤100ms harness; camera equation test (zoom-at invariance) |
+| 4 | text + run projections | edit text → canvas reflects (same doc); run executes (same evaluator) |
+| 5 | device frames + Resolve page model | 3 modes render; rail switches layout without state loss |
+| 6 | refusal surface | refused op shows reason, ledger untouched, gate-asserted |
+| 7 | REPL drive | scripted session: 10 commands via REPL, states identical to click-drive |
