@@ -102,6 +102,23 @@ opening new files: finish the proof, write the records, name the next task in
 `state.json`. Productivity is the metric — a specific state of files and
 folders, nothing else.
 
+**OpenSpec is the provisioning layer (user direction 2026-08-05).** The full
+vision lives in `openspec/project.md`; the contract, as gate-able scenarios,
+in `openspec/specs/` (derived from `SPECS/` — that stays the canonical
+contract); the work, as proposals/designs/tasks, in `openspec/changes/`. Two
+session kinds, never mixed: **teacher** sessions write/provision/archive
+OpenSpec artifacts (their gate is `openspec validate`); **student** sessions
+dispatch from the active change's `tasks.md` and land tasks (their gate is
+the task's gate script). Specs are written once, read by any number of doing
+sessions — that is the token-saving mechanism.
+
+**Auto-provision at the ceiling (user direction 2026-08-05):** a session
+about to stop at the budget boundary first emits its OpenSpec plan to disk —
+learnings become delta drafts, next steps become OPEN tasks in the active
+change's `tasks.md`, budget state lands in `state.json` — in the last ~20%
+of the budget. Nothing load-bearing lives in chat; a session stopped by
+budget is a session that provisioned.
+
 ## Communication format
 
 - **Answer first, in one sentence.** The rest must survive being cut.

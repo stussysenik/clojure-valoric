@@ -62,6 +62,8 @@ SPECS/
   03-workbench.md  CLJS workbench — event table, projections, canvas backend
   04-styles.md     Tachyons: tokens → atomic classes, the face of the web product
   05-golem.md      the proposer seam — providers as registry entries
+openspec/          the provisioning layer (D-C10) — project.md = vision,
+                   specs/ = contract as scenarios (derived), changes/ = tasks
 ```
 
 Status: **Wave 0 (the seed) green** — 78/0, 2026-08-03: factory records,

@@ -3,6 +3,8 @@
             [reagent.dom :as rdom]
             [valoric.kernel :as k]
             [valoric.ds :as ds]
+            [valoric.store :as store]
+            [valoric.store.idb :as idb]
             [clojure.string :as str]))
 
 ;; ── State management ────────────────────────────────────────────────────────
@@ -34,51 +36,10 @@
 (defn- kernel-events [evs]
   (mapv :op evs))
 
-(defn db-open [db-name store-name]
-  (js/Promise.
-   (fn [resolve reject]
-     (if (not js/window.indexedDB)
-       (reject (js/Error. "IndexedDB not supported"))
-       (let [req (.open js/window.indexedDB db-name 1)]
-         (set! (.-onupgradeneeded req)
-               (fn [e]
-                 (let [db (.. e -target -result)]
-                   (when-not (.contains (.-objectStoreNames db) store-name)
-                     (.createObjectStore db store-name)))))
-         (set! (.-onsuccess req)
-               (fn [e] (resolve (.. e -target -result))))
-         (set! (.-onerror req)
-               (fn [e] (reject (.. e -target -error)))))))))
-
-(defn db-get [db store-name key]
-  (js/Promise.
-   (fn [resolve reject]
-     (try
-       (let [tx (.transaction db store-name "readonly")
-             store (.objectStore tx store-name)
-             req (.get store key)]
-         (set! (.-onsuccess req)
-               (fn [e]
-                 (let [res (.. e -target -result)]
-                   (resolve (cljs.core/js->clj res :keywordize-keys true)))))
-         (set! (.-onerror req)
-               (fn [e] (reject (.. e -target -error)))))
-       (catch :default ex
-         (reject ex))))))
-
-(defn db-put [db store-name key val]
-  (js/Promise.
-   (fn [resolve reject]
-     (try
-       (let [tx (.transaction db store-name "readwrite")
-             store (.objectStore tx store-name)
-             req (.put store (cljs.core/clj->js val) key)]
-         (set! (.-onsuccess req)
-               (fn [e] (resolve (.. e -target -result))))
-         (set! (.-onerror req)
-               (fn [e] (reject (.. e -target -error)))))
-       (catch :default ex
-         (reject ex))))))
+;; ── Persistence — one seam, the LedgerStore protocol (SPEC 02 §3) ──────────
+;; The workbench talks to storage through valoric.store/LedgerStore only:
+;; read-all to restore, append! to land an op, replace! (the adapter's honest
+;; rewrite) for undo/reset. The raw IDB helpers live in valoric.store.idb.
 
 (defn- fallback-load [doc-name reason]
   (let [doc (get (:doc-map @db) doc-name)
@@ -98,10 +59,10 @@
   ;; the fold lands only if this request is still the newest (SPEC 03 §1:
   ;; one state channel — a stale load must not win)
   (swap! db update :load-token (fnil inc 0))
-  (let [idb (:db @db)
+  (let [s (:store @db)
         token (:load-token @db)]
-    (if idb
-      (-> (db-get idb "ledgers" doc-name)
+    (if s
+      (-> (store/read-all s doc-name)
           (.then (fn [evs]
                    (when (= token (:load-token @db))
                      (let [events (or evs [])
@@ -124,9 +85,17 @@
   (let [doc (get (:doc-map @db) (:selected-doc @db))]
     (swap! db assoc :rt (k/eval-doc doc (kernel-events (:events @db)) nil))))
 
-(defn- persist! []
-  (when-let [idb (:db @db)]
-    (-> (db-put idb "ledgers" (:selected-doc @db) (:events @db))
+(defn- persist-replace! [evts]
+  ;; undo/reset: the truthful rewrite of the flat vector (adapter extension)
+  (when-let [s (:store @db)]
+    (-> (idb/replace! s (:selected-doc @db) evts)
+        (.catch (fn [err]
+                  (swap! db update :logs conj (str "Persist failed: " (.-message err))))))))
+
+(defn- persist-append! [evt]
+  ;; the op-landed path: append through the protocol (SPEC 02 §1: a conjoin)
+  (when-let [s (:store @db)]
+    (-> (store/append! s (:selected-doc @db) evt)
         (.catch (fn [err]
                   (swap! db update :logs conj (str "Persist failed: " (.-message err))))))))
 
@@ -138,18 +107,19 @@
 
 (defn undo-action []
   (when (seq (:events @db))
-    (swap! db update :events pop)
-    (project!)
-    (persist!)
-    (swap! db assoc
-           :phase :ready :refusal nil
-           :status "undo: dropped the last event"
-           :logs (conj (:logs @db) "Undo last action"))))
+    (let [evts (pop (:events @db))]
+      (swap! db assoc :events evts)
+      (project!)
+      (persist-replace! evts)
+      (swap! db assoc
+             :phase :ready :refusal nil
+             :status "undo: dropped the last event"
+             :logs (conj (:logs @db) "Undo last action")))))
 
 (defn reset-action []
   (swap! db assoc :events [])
   (project!)
-  (persist!)
+  (persist-replace! [])
   (swap! db assoc
          :phase :ready :refusal nil
          :status "reset: ledger emptied"
@@ -180,11 +150,12 @@
                   :press (k/press (:rt @db) (:id target))
                   :edit (k/edit (:rt @db) (:id target) (:text target)))]
         (if (:ok res)
-          (do (swap! db update :events conj (new-evt target))
-              (swap! db assoc :phase :ready :refusal nil
-                     :status (str "op landed: " (name (:op target)) " " (pr-str (:id target))))
-              (project!)
-              (persist!))
+          (let [evt (new-evt target)]
+            (swap! db update :events conj evt)
+            (swap! db assoc :phase :ready :refusal nil
+                   :status (str "op landed: " (name (:op target)) " " (pr-str (:id target))))
+            (project!)
+            (persist-append! evt))
           (refuse! (get-in res [:refusal :path]) (get-in res [:refusal :msg])))))))
 
 (defn resolve-color [color-spec]
@@ -516,11 +487,10 @@
     "#f59e0b"))
 
 (defn- id-prefix [id]
+  ;; ids are strings end to end (the storyboard fix: UUID objects do not
+  ;; survive IndexedDB structured clone); anything else is str'd for display
   (when id
-    (let [s (cond
-              (string? id) id
-              (.-uuid id) (.-uuid id)
-              :else (str id))]
+    (let [s (str id)]
       (subs s 0 (min 8 (count s))))))
 
 (defn canvas-container []
@@ -620,12 +590,12 @@
 (defn run-e2e-test []
   (let [logs-atom (r/atom ["E2E: Starting integration test..."])
         status-atom (r/atom "RUNNING")]
-    (-> (db-open "valoric-workbench" "ledgers")
-        (.then (fn [idb]
+    (-> (idb/db-open "valoric-workbench" "ledgers")
+        (.then (fn [idb-db]
                  (swap! logs-atom conj "E2E: DB opened.")
-                 (-> (db-put idb "ledgers" "tracker" [])
-                     (.then (fn [] idb)))))
-        (.then (fn [idb]
+                 (-> (idb/db-put idb-db "ledgers" "tracker" [])
+                     (.then (fn [] idb-db)))))
+        (.then (fn [idb-db]
                  (swap! logs-atom conj "E2E: Cleared database.")
                  (let [doc (get (:doc-map @db) "tracker")
                        _ (swap! logs-atom conj (str "E2E: doc type=" (type doc) " keys=" (pr-str (keys doc))))
@@ -643,10 +613,10 @@
                                          :op {:op :edit :id "new" :text "Go jogging"}}
                                         {:id "e2" :kind :op :ts 2 :who :human
                                          :op {:op :press :id "add"}}]]
-                            (-> (db-put idb "ledgers" "tracker" events)
+                            (-> (idb/db-put idb-db "ledgers" "tracker" events)
                                 (.then (fn []
                                          (swap! logs-atom conj "E2E: Saved events.")
-                                         (db-get idb "ledgers" "tracker")))
+                                         (idb/db-get idb-db "ledgers" "tracker")))
                                 (.then (fn [loaded-events]
                                          (let [rt-folded (k/eval-doc doc (kernel-events loaded-events) nil)]
                                           (if (= (:cells rt3) (:cells rt-folded))
@@ -776,8 +746,8 @@
     (set! (.-vwb js/window) {:dispatch! dispatch! :db db})
     ;; Asynchronously connect to IndexedDB and load the active document
     (when-not (test-mode?)
-      (-> (db-open "valoric-workbench" "ledgers")
-          (.then (fn [idb]
-                   (swap! db assoc :db idb)
+      (-> (idb/db-open "valoric-workbench" "ledgers")
+          (.then (fn [idb-db]
+                   (swap! db assoc :store (idb/make-idb-store idb-db "ledgers"))
                    (load-doc-ledger initial-doc)))
           (.catch (fn [_] (load-doc-ledger initial-doc)))))))
