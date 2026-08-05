@@ -187,6 +187,92 @@
          :fwd (:inv op)
          :inv (:fwd op)))
 
+;; ── Event stream (Haxe kernel/events) ───────────────────────────────────────
+;; One event — keystroke-granular, from human, golem, or import alike.
+;; `:w` is the Writer (provenance is free because events are labeled, D46);
+;; `:p` carries the payload, `{:p "text" :f "" :t "hello"}` for key/struct.
+
+(def writers #{:human :golem :import})
+
+(defn- validate-event [e]
+  (when-not (contains? writers (:w e))
+    (throw (ex-info (str "unknown writer: " (pr-str (:w e)) " — the closed set is " writers)
+                    {:event e})))
+  (when-not (contains? #{:key :pointer :struct :mark :accept :reject} (:k e))
+    (throw (ex-info (str "unknown event kind: " (pr-str (:k e)))
+                    {:event e})))
+  e)
+
+(defn- event-path [e]
+  (let [p (:p e)]
+    (when (and (map? p) (string? (:p p)))
+      (:p p))))
+
+(defn- event-field [e f]
+  (when (map? (:p e))
+    (get (:p e) f)))
+
+(defn- op-from-group [group]
+  (let [first-e (first group)
+        last-e (last group)
+        path (event-path first-e)
+        has-path? (and path (not (empty? path)))
+        name (case (:k first-e)
+               :key (str "key:\"" path "\"")
+               :pointer (str "pointer:\"" path "\"")
+               :struct (str "struct:\"" path "\"")
+               :mark "mark"
+               :accept "accept"
+               :reject "reject")
+        fwd (cond
+              (and (contains? #{:key :struct} (:k first-e)) has-path?)
+              [{:path path :verb :set :old-v nil :new-v (event-field last-e :t)}]
+              (= (:k first-e) :mark)
+              [{:path "" :verb :set :old-v nil :new-v true}]
+              :else [])
+        inv (cond
+              (and (contains? #{:key :struct} (:k first-e)) has-path?)
+              [{:path path :verb :set :old-v nil :new-v (event-field first-e :f)}]
+              (= (:k first-e) :mark)
+              [{:path "" :verb :set :old-v nil :new-v nil}]
+              :else [])
+        op {:id "" :name name :fwd fwd :inv inv :from (:i first-e) :to (:i last-e)}]
+    (assoc op :id (op-hash op))))
+
+;; Group adjacent events (same writer, same kind, same path, ≤12ms apart, no
+;; mark) into one typed op — the seam where human edit, golem proposal and
+;; import become the same reversible op. Port of Ops.coalesce (Ops.hx:69).
+(defn coalesce [events]
+  (if (empty? events)
+    []
+    (let [events (mapv validate-event events)]
+      (loop [evs (rest events)
+             prev (first events)
+             group [(first events)]
+             ops []]
+        (if (empty? evs)
+          (conj ops (op-from-group group))
+          (let [e (first evs)
+                close? (or (= (:k e) :mark)
+                           (not= (:w e) (:w prev))
+                           (not= (:k e) (:k prev))
+                           (not= (event-path e) (event-path prev))
+                           (> (- (:t e) (:t prev)) 12))]
+            (if close?
+              (recur (rest evs) e [e] (conj ops (op-from-group group)))
+              (recur (rest evs) e (conj group e) ops))))))))
+
+;; Who proposed what (D46): a pure read over the event stream. Each coalesced
+;; op is same-writer by construction, so its writer is events[from].w.
+(defn provenance [events]
+  (let [by-idx (into {} (map (fn [e] [(:i e) e]) events))]
+    (mapv (fn [op]
+            {:op (:name op)
+             :from (:from op)
+             :to (:to op)
+             :who (:w (get by-idx (:from op)))})
+          (coalesce events))))
+
 ;; ── Version DAG ─────────────────────────────────────────────────────────────
 
 (defn vhash [parents ops]

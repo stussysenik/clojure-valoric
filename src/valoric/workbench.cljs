@@ -5,13 +5,34 @@
             [valoric.ds :as ds]
             [clojure.string :as str]))
 
-;; ── State management & IndexedDB ────────────────────────────────────────────
+;; ── State management ────────────────────────────────────────────────────────
+;; One atom, one law (SPEC 03 §1): `:events` is the ledger — the only
+;; truth-bearing state; everything else is session chrome. Views are pure
+;; functions of the fold plus the chrome. `:phase` is the storyboard:
+;; :boot → :busy → :ready | :refusal (a refused op is a typed state, never
+;; a wall — canon 12).
 
 (defonce db (r/atom {:selected-doc "tracker"
                      :rt nil
                      :doc-map {}
                      :events []
+                     :phase :boot
+                     :refusal nil
+                     :status "booting…"
                      :logs []}))
+
+;; ── Ledger envelope (SPEC 02 §1) — provenance is free because ops are ──────
+;; labeled. Every interaction becomes `{:id #uuid :kind :op :ts :who :op …}`.
+
+(defn- now-ts [] (js/Date.now))
+
+(defn- new-evt [op]
+  ;; ids are strings, end to end: IndexedDB's structured clone does not
+  ;; round-trip cljs UUID objects, and the id is a name, not a value
+  {:id (str (random-uuid)) :kind :op :ts (now-ts) :who :human :op op})
+
+(defn- kernel-events [evs]
+  (mapv :op evs))
 
 (defn db-open [db-name store-name]
   (js/Promise.
@@ -59,57 +80,112 @@
        (catch :default ex
          (reject ex))))))
 
-(defn load-doc-ledger [doc-name]
+(defn- fallback-load [doc-name reason]
   (let [doc (get (:doc-map @db) doc-name)
-        idb (:db @db)]
+        rt (k/init doc)]
+    (swap! db assoc
+           :selected-doc doc-name
+           :events []
+           :rt rt
+           :phase :ready
+           :refusal nil
+           :status (str "loaded " doc-name ".edn — local only (" reason ")")
+           :logs (conj (:logs @db) (str "Loaded corpus app: " doc-name ".edn (" reason ")")))))
+
+(defn load-doc-ledger [doc-name]
+  (swap! db assoc :phase :busy :status (str "loading " doc-name ".edn…"))
+  ;; the async read may race a newer request (typeahead fires several selects):
+  ;; the fold lands only if this request is still the newest (SPEC 03 §1:
+  ;; one state channel — a stale load must not win)
+  (swap! db update :load-token (fnil inc 0))
+  (let [idb (:db @db)
+        token (:load-token @db)]
     (if idb
       (-> (db-get idb "ledgers" doc-name)
           (.then (fn [evs]
-                   (let [events (or evs [])
-                         rt (k/eval-doc doc events nil)]
-                     (swap! db assoc
-                            :selected-doc doc-name
-                            :events events
-                            :rt rt
-                            :logs (conj (:logs @db) (str "Loaded corpus app: " doc-name ".edn (restored " (count events) " events)"))))))
-          (.catch (fn [err]
-                    (let [rt (k/init doc)]
-                      (swap! db assoc
-                             :selected-doc doc-name
-                             :events []
-                             :rt rt
-                             :logs (conj (:logs @db) (str "Loaded corpus app: " doc-name ".edn (failed to load storage)")))))))
-      ;; No DB connection yet
-      (let [rt (k/init doc)]
-        (swap! db assoc
-               :selected-doc doc-name
-               :events []
-               :rt rt
-               :logs (conj (:logs @db) (str "Loaded corpus app: " doc-name ".edn (no database connection)")))))))
+                   (when (= token (:load-token @db))
+                     (let [events (or evs [])
+                           rt (k/eval-doc (get (:doc-map @db) doc-name)
+                                          (kernel-events events) nil)]
+                       (swap! db assoc
+                              :selected-doc doc-name
+                              :events events
+                              :rt rt
+                              :phase :ready
+                              :refusal nil
+                              :status (str "loaded " doc-name ".edn — " (count events) " events restored")
+                              :logs (conj (:logs @db) (str "Loaded corpus app: " doc-name ".edn (restored " (count events) " events)")))))))
+          (.catch (fn [_] (when (= token (:load-token @db))
+                            (fallback-load doc-name "storage read failed")))))
+      (fallback-load doc-name "no database connection"))))
+
+(defn- project! []
+  ;; state = fold(ledger): one fold function, used by every path
+  (let [doc (get (:doc-map @db) (:selected-doc @db))]
+    (swap! db assoc :rt (k/eval-doc doc (kernel-events (:events @db)) nil))))
+
+(defn- persist! []
+  (when-let [idb (:db @db)]
+    (-> (db-put idb "ledgers" (:selected-doc @db) (:events @db))
+        (.catch (fn [err]
+                  (swap! db update :logs conj (str "Persist failed: " (.-message err))))))))
+
+(defn- refuse! [path msg]
+  (swap! db assoc
+         :phase :refusal
+         :refusal {:path path :msg msg}
+         :status (str "refused: " msg)))
 
 (defn undo-action []
-  (let [evs (:events @db)
-        doc-name (:selected-doc @db)
-        doc (get (:doc-map @db) doc-name)]
-    (when (seq evs)
-      (let [new-evs (pop evs)
-            new-rt (k/eval-doc doc new-evs nil)]
-        (swap! db assoc
-               :events new-evs
-               :rt new-rt
-               :logs (conj (:logs @db) "Undo last action"))
-        (when-let [idb (:db @db)]
-          (db-put idb "ledgers" doc-name new-evs))))))
+  (when (seq (:events @db))
+    (swap! db update :events pop)
+    (project!)
+    (persist!)
+    (swap! db assoc
+           :phase :ready :refusal nil
+           :status "undo: dropped the last event"
+           :logs (conj (:logs @db) "Undo last action"))))
 
 (defn reset-action []
-  (let [doc-name (:selected-doc @db)
-        doc (get (:doc-map @db) doc-name)]
-    (swap! db assoc
-           :events []
-           :rt (k/init doc)
-           :logs (conj (:logs @db) "Reset document state"))
-    (when-let [idb (:db @db)]
-      (db-put idb "ledgers" doc-name []))))
+  (swap! db assoc :events [])
+  (project!)
+  (persist!)
+  (swap! db assoc
+         :phase :ready :refusal nil
+         :status "reset: ledger emptied"
+         :logs (conj (:logs @db) "Reset document state")))
+
+;; ── The event table (SPEC 03 §2) — the whole input surface of the product ──
+;; Input → named command → typed op → gate → append → fold → project.
+;; Every DOM listener below is a one-line dispatch; no listener bodies.
+
+(defn- op-for [cmd evt]
+  (case cmd
+    :run/press      {:op :press :id evt}
+    :edit/text      {:op :edit :id (:id evt) :text (:text evt)}
+    :doc/select     ::load-ledger
+    :history/undo   ::undo
+    :history/reset  ::reset
+    :refusal/dismiss ::dismiss))
+
+(defn dispatch! [cmd evt]
+  (let [target (op-for cmd evt)]
+    (case target
+      ::load-ledger (load-doc-ledger evt)
+      ::undo (undo-action)
+      ::reset (reset-action)
+      ::dismiss (swap! db assoc :phase :ready :refusal nil :status "refusal dismissed")
+      ;; a typed runtime op: gate against the current fold, then append
+      (let [res (case (:op target)
+                  :press (k/press (:rt @db) (:id target))
+                  :edit (k/edit (:rt @db) (:id target) (:text target)))]
+        (if (:ok res)
+          (do (swap! db update :events conj (new-evt target))
+              (swap! db assoc :phase :ready :refusal nil
+                     :status (str "op landed: " (name (:op target)) " " (pr-str (:id target))))
+              (project!)
+              (persist!))
+          (refuse! (get-in res [:refusal :path]) (get-in res [:refusal :msg])))))))
 
 (defn resolve-color [color-spec]
   (when color-spec
@@ -206,18 +282,7 @@
             size (get-style-font-size node "step")
             pad (get-style-space node "pad")]
         [:button {:id nid
-                  :on-click (fn []
-                              (let [res (k/press rt nid)]
-                                (if (:ok res)
-                                  (let [evt {:op :press :id nid}
-                                        new-evs (conj (or (:events @state-atom) []) evt)]
-                                    (swap! state-atom assoc
-                                           :rt (:rt res)
-                                           :events new-evs)
-                                    (swap! state-atom update :logs conj (str "Pressed button " nid))
-                                    (when-let [idb (:db @state-atom)]
-                                      (db-put idb "ledgers" (:selected-doc @state-atom) new-evs)))
-                                  (js/alert (str "Refused: " (get-in res [:refusal :msg]))))))
+                  :on-click (fn [] (dispatch! :run/press nid))
                   :style {:padding (if pad (str pad "px") "8px 16px")
                           :cursor "pointer"
                           :border "none"
@@ -238,22 +303,12 @@
             fg (get-style-color node "fg")
             radius (get-style-radius node "radius")
             pad (get-style-space node "pad")]
-        [:input {:id nid
-                 :type "text"
-                 :value (or val "")
-                 :placeholder (get node "placeholder")
-                 :on-change (fn [e]
-                              (let [text (.. e -target -value)
-                                    res (k/edit rt nid text)]
-                                (if (:ok res)
-                                  (let [evt {:op :edit :id nid :text text}
-                                        new-evs (conj (or (:events @state-atom) []) evt)]
-                                    (swap! state-atom assoc
-                                           :rt (:rt res)
-                                           :events new-evs)
-                                    (when-let [idb (:db @state-atom)]
-                                      (db-put idb "ledgers" (:selected-doc @state-atom) new-evs)))
-                                  (js/alert (str "Refused: " (get-in res [:refusal :msg]))))))
+         [:input {:id nid
+                  :type "text"
+                  :value (or val "")
+                  :placeholder (get node "placeholder")
+                  :on-change (fn [e]
+                               (dispatch! :edit/text {:id nid :text (.. e -target -value)}))
                  :style {:padding (if pad (str pad "px") "8px 12px")
                          :background-color (or bg "#1e293b")
                          :color (or fg "#f1f5f9")
@@ -321,9 +376,7 @@
      [:h3 {:style {:margin "0 0 12px 0" :font-size "16px" :font-weight "600" :color "#f8fafc"}}
       "1. Active Creation"]
      [:select {:value curr
-               :on-change (fn [e]
-                            (let [name (.. e -target -value)]
-                              (load-doc-ledger name)))
+               :on-change (fn [e] (dispatch! :doc/select (.. e -target -value)))
                :style {:width "100%"
                        :padding "10px"
                        :background "#0f172a"
@@ -336,7 +389,7 @@
       (for [n (sort (keys (:doc-map @db)))]
         ^{:key n} [:option {:value n} (str n ".edn")])]
      [:div {:style {:display "flex" :gap "8px" :margin-top "10px"}}
-      [:button {:on-click (fn [] (undo-action))
+      [:button {:on-click (fn [] (dispatch! :history/undo nil))
                 :disabled (empty? evs)
                 :style {:flex "1"
                         :padding "8px"
@@ -348,7 +401,7 @@
                         :font-size "12px"
                         :font-weight "600"}}
        "Undo"]
-      [:button {:on-click (fn [] (reset-action))
+      [:button {:on-click (fn [] (dispatch! :history/reset nil))
                 :disabled (empty? evs)
                 :style {:flex "1"
                         :padding "8px"
@@ -455,9 +508,28 @@
           (js/JSON.stringify parsed nil 2))
         "No view serializable")]]))
 
+(defn- phase-color [phase]
+  (case phase
+    :ready "#10b981"
+    :busy "#38bdf8"
+    :refusal "#f59e0b"
+    "#f59e0b"))
+
+(defn- id-prefix [id]
+  (when id
+    (let [s (cond
+              (string? id) id
+              (.-uuid id) (.-uuid id)
+              :else (str id))]
+      (subs s 0 (min 8 (count s))))))
+
 (defn canvas-container []
   (let [rt (:rt @db)
-        doc-name (:selected-doc @db)]
+        doc-name (:selected-doc @db)
+        phase (:phase @db)
+        refusal (:refusal @db)
+        evs (:events @db)
+        last-id (:id (peek evs))]
     [:div {:style {:flex "1"
                    :background "#090d16"
                    :border-radius "12px"
@@ -477,11 +549,44 @@
        [:h2 {:style {:margin 0 :font-size "20px" :font-weight "700" :color "#ffffff"}}
         "Interactive Canvas"]
        [:span {:style {:color "#64748b" :font-size "12px"}}
-        (str "Rendering creation: " doc-name ".edn")]]
-      [:div {:style {:display "flex" :align-items "center" :gap "8px"}}
-       [:div {:style {:width "8px" :height "8px" :border-radius "50%" :background-color "#10b981"}} ]
-       [:span {:style {:color "#10b981" :font-size "12px" :font-weight "600" :text-transform "uppercase"}}
-        "Gate 1 & 2 Approved"]]]
+        (str "Rendering creation: " doc-name ".edn — " (:status @db))]]
+      [:div {:style {:display "flex" :align-items "center" :gap "12px"}}
+       [:div {:style {:display "flex" :align-items "center" :gap "8px"}}
+        [:div {:style {:width "8px" :height "8px" :border-radius "50%"
+                       :background-color (phase-color phase)}}]
+        [:span {:style {:color (phase-color phase) :font-size "12px" :font-weight "600"
+                        :text-transform "uppercase"}}
+         (case phase
+           :boot "booting"
+           :busy "working"
+           :ready "ready"
+           :refusal "refused")]]
+       [:div {:style {:font-family "monospace" :font-size "11px" :color "#64748b"}}
+        (str "ledger rev " (count evs)
+             (when last-id (str " · " (name (:who (peek evs))) " · " (id-prefix last-id) "…")))]]
+      ;; the courteous refusal — visible, quiet, with the reason (canon 12)
+      (when (and (= phase :refusal) refusal)
+        [:div {:style {:margin-top "12px"
+                       :background "rgba(245,158,11,0.12)"
+                       :border "1px solid #f59e0b"
+                       :border-radius "6px"
+                       :padding "10px 14px"
+                       :display "flex"
+                       :justify-content "space-between"
+                       :align-items "center"}}
+         [:div {:style {:font-size "13px" :color "#fbbf24"}}
+          [:strong "Refused"] " — " (:msg refusal)
+          (when (:path refusal) [:span {:style {:font-family "monospace" :color "#f59e0b"}}
+                                 (str " at " (:path refusal))])]
+         [:button {:on-click (fn [] (dispatch! :refusal/dismiss nil))
+                   :style {:background "transparent"
+                           :border "1px solid #f59e0b"
+                           :color "#fbbf24"
+                           :border-radius "4px"
+                           :padding "4px 10px"
+                           :font-size "12px"
+                           :cursor "pointer"}}
+          "Dismiss"]])]
      
      ;; The canvas itself
      [:div {:style {:background (or (resolve-color "paper-0") "#ffffff")
@@ -494,9 +599,18 @@
                     :flex-direction "column"
                     :justify-content "center"
                     :align-items "center"}}
-      (if rt
+      (cond
+        (= phase :busy)
+        [:span {:style {:color "#64748b" :font-family "monospace"}} "loading ledger…"]
+
+        (= phase :boot)
+        [:span {:style {:color "#64748b" :font-family "monospace"}} "booting…"]
+
+        rt
         (let [root (get-in rt [:app "root"])]
           [render-node db rt root])
+
+        :else
         [:span {:style {:color "#64748b"}} "Initializing canvas..."])]]))
 
 (defn test-mode? []
@@ -520,19 +634,21 @@
                        res-edit (k/edit rt1 "new" "Go jogging")]
                    (if-not (:ok res-edit)
                      (throw (js/Error. "Edit failed"))
-                     (let [rt2 (:rt res-edit)
-                           res-press (k/press rt2 "add")]
-                       (if-not (:ok res-press)
-                         (throw (js/Error. "Press failed"))
-                         (let [rt3 (:rt res-press)
-                               events [{:op :edit :id "new" :text "Go jogging"}
-                                       {:op :press :id "add"}]]
-                           (-> (db-put idb "ledgers" "tracker" events)
-                               (.then (fn []
-                                        (swap! logs-atom conj "E2E: Saved events.")
-                                        (db-get idb "ledgers" "tracker")))
-                               (.then (fn [loaded-events]
-                                        (let [rt-folded (k/eval-doc doc loaded-events nil)]
+                       (let [rt2 (:rt res-edit)
+                             res-press (k/press rt2 "add")]
+                        (if-not (:ok res-press)
+                          (throw (js/Error. "Press failed"))
+                          (let [rt3 (:rt res-press)
+                                events [{:id "e1" :kind :op :ts 1 :who :human
+                                         :op {:op :edit :id "new" :text "Go jogging"}}
+                                        {:id "e2" :kind :op :ts 2 :who :human
+                                         :op {:op :press :id "add"}}]]
+                            (-> (db-put idb "ledgers" "tracker" events)
+                                (.then (fn []
+                                         (swap! logs-atom conj "E2E: Saved events.")
+                                         (db-get idb "ledgers" "tracker")))
+                                (.then (fn [loaded-events]
+                                         (let [rt-folded (k/eval-doc doc (kernel-events loaded-events) nil)]
                                           (if (= (:cells rt3) (:cells rt-folded))
                                             (do
                                               (swap! logs-atom conj "E2E: Verified state identical after reload fold.")
@@ -643,7 +759,9 @@
     (swap! db assoc
            :doc-map corpus-map
            :parity-ok? parity-ok?
+           :phase :boot
            :events []
+           :status (if parity-ok? "parity verified — booting" "parity FAILED — booting")
            :logs ["Initializing Valoric workbench..."
                   (if parity-ok?
                     "✓ REPL == Node == Browser Parity verified successfully (21/21 docs)"
@@ -651,11 +769,15 @@
     (when (test-mode?)
       (swap! db assoc :e2e (run-e2e-test)))
     (rdom/render [main-view] (js/document.getElementById "app"))
+    ;; the REPL is the instrument (D77): the event table is callable from the
+    ;; console — if a state can only be reached by clicking, the table is
+    ;; incomplete (SPEC 03 §5). NB: never set! a name under `window.valoric` —
+    ;; goog.provide lives there and the namespace object would be clobbered.
+    (set! (.-vwb js/window) {:dispatch! dispatch! :db db})
     ;; Asynchronously connect to IndexedDB and load the active document
     (when-not (test-mode?)
       (-> (db-open "valoric-workbench" "ledgers")
           (.then (fn [idb]
                    (swap! db assoc :db idb)
                    (load-doc-ledger initial-doc)))
-          (.catch (fn [err]
-                    (load-doc-ledger initial-doc)))))))
+          (.catch (fn [_] (load-doc-ledger initial-doc)))))))

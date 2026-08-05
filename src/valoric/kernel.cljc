@@ -243,6 +243,8 @@
 
 (defn eval-expr [x cell-lookup field-lookup]
   (cond
+    (not (map? x)) x ;; a bare value is a literal (Haxe op-val canon); CLJ
+                     ;; contains? on a string would throw, CLJS would nil it
     (contains? x "lit") (get x "lit")
     (contains? x "cell") (cell-lookup (get x "cell"))
     (contains? x "field") (field-lookup (get x "field"))
