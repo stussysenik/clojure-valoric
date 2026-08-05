@@ -66,6 +66,10 @@ SPECS/
 
 Status: **Wave 0 (the seed) green** — 78/0, 2026-08-03: factory records,
 toolchain skeleton, `tokens.edn` + 24 corpus fixtures ported and gated.
-Wave 1 (the kernel) is next. Every spec below is written to be
-implemented by a student session that never saw this conversation; ambiguity
-in a spec is a bug in the spec.
+**Wave 1 in progress — gate-1 (shape) + gate-2 (graph) green** — 275/0,
+2026-08-03: all 21 corpus documents pass both gates unchanged; the 4
+dead-app fixtures (tip-dead D73, cycle D76, router-dead, val-dead) pass
+gate 1 but are refused by gate 2, reasons path-qualified; the fold and
+repl==node==browser parity are next. Every spec below is written to
+be implemented by a student session that never saw this conversation;
+ambiguity in a spec is a bug in the spec.

@@ -22,10 +22,10 @@ never merely written. Gates print what they did not prove.
 
 | Task | Gate |
 |---|---|
-| gate-1 shape spec + path-qualified errors | corpus 100% round-trip, byte-identical |
-| gate-2 graph type-check (incl. D73 dead-app fixtures) | 4 negative fixtures refused, reasons path-qualified |
-| `eval-doc` fold + step budget + `:now` | corpus behavioral parity vs Haxe `kernel/tests/` tables |
-| parity: repl == node == browser | corpus state hashes identical on all three hosts |
+| [x] gate-1 shape spec + path-qualified errors | corpus 100% round-trip, byte-identical; all 21 documents pass shape (lang/ bundles excluded — parity NONDOC); refusals path-qualified at exact wire spots with teaching moments; `clojure -M:test` 154/0 (2026-08-03) |
+| [x] gate-2 graph type-check (incl. D73 dead-app fixtures) | 4 negative fixtures refused, reasons path-qualified; all 21 corpus documents pass both gates unchanged; `clojure -M:test` 275/0 (2026-08-03) |
+| [x] `eval-doc` fold + step budget + `:now` | corpus behavioral parity vs Haxe `kernel/tests/` tables |
+| [x] parity: repl == node == browser | corpus state hashes identical on all three hosts |
 
 **Wave 1 is the whole thesis, headless.** Nothing is shown; everything is
 proved. This is the `kernel` change in Clojure's shape.

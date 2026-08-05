@@ -1,0 +1,5 @@
+{"v" 0
+ "cells" [{"id" "a" "ty" "str" "from" {"fn" "show-int" "of" {"cell" "b"}}}
+          {"id" "b" "ty" "int" "from" {"fn" "read-int" "of" {"cell" "a"}}}]
+ "edges" []
+ "root" {"id" "r" "k" "stack" "dir" "h" "gap" "within-group" "kids" []}}

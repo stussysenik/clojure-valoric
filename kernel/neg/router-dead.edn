@@ -1,0 +1,5 @@
+{"v" 0
+ "cells" [{"id" "at" "ty" "str" "init" "home"}]
+ "edges" []
+ "root" {"id" "r" "k" "screen" "at" "at"
+         "kids" [{"id" "s1" "pos" "a0" "k" "text" "content" "hi"}]}}

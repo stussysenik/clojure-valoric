@@ -1,0 +1,16 @@
+{"v" 0
+ "cells" [{"id" "bill" "ty" "str" "init" "0"}
+          {"id" "rate" "ty" "str" "init" "15"}
+          {"id" "tip" "ty" "int"
+           "from" {"op" "/" "l" {"op" "*" "l" {"fn" "read-int" "of" {"cell" "bill"}}
+                                "r" {"cell" "rate"}}
+                  "r" {"lit" 100}}}
+          {"id" "label" "ty" "str"
+           "from" {"op" "+" "l" {"fn" "show-int" "of" {"cell" "tip"}}
+                          "r" {"lit" " (15%)"}}}]
+ "edges" [{"src" "tip" "fn" "show-int" "slot" "text" "dst" "tip-val"}
+          {"src" "label" "fn" "id-str" "slot" "text" "dst" "tip-label"}]
+ "root" {"id" "col" "k" "stack" "dir" "v" "gap" "within-group"
+         "kids" [{"id" "tip-label" "pos" "a0" "k" "text" "content" "0 (15%)"}
+                 {"id" "tip-val" "pos" "aG" "k" "text" "content" "0"}
+                 {"id" "inp" "pos" "az" "k" "input" "cell" "bill" "placeholder" "bill"}]}}

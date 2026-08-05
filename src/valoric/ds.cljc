@@ -2,12 +2,33 @@
   "The design system (SPEC 01 §2, SPEC 04). ds/tokens.edn is the single
   source of truth (canon 2); every scale set here is derived from it by
   test, never hand-copied. A tone the design system lacks does not exist."
-  (:require [clojure.edn :as edn]))
+  (:require [clojure.edn :as edn])
+  #?(:cljs (:require-macros [valoric.ds :refer [load-tokens-macro load-corpus-macro]])))
 
 (def tokens-file "ds/tokens.edn")
 
+#?(:clj
+   (defmacro load-tokens-macro []
+     (clojure.edn/read-string (slurp "ds/tokens.edn"))))
+
+#?(:clj
+   (defmacro load-corpus-macro []
+     (let [dir (clojure.java.io/file "kernel/corpus")
+           files (filter #(and (.isFile %)
+                               (.endsWith (.getName %) ".edn")
+                               (not (clojure.string/includes? (clojure.string/replace (.getPath %) "\\" "/") "/lang/")))
+                         (file-seq dir))]
+       (into {} (map (fn [f]
+                       (let [name (clojure.string/replace (.getName f) #"\.edn$" "")]
+                         [name (clojure.edn/read-string (slurp f))]))
+                     files)))))
+
 (defn tokens []
-  (edn/read-string (slurp tokens-file)))
+  #?(:clj (clojure.edn/read-string (slurp "ds/tokens.edn"))
+     :cljs (load-tokens-macro)))
+
+(defn corpus []
+  (load-corpus-macro))
 
 (def ramp-names
   "The tone abbreviations — a closed lexicon (D53), decided once, not

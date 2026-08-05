@@ -1,15 +1,15 @@
 {
-  "wave": 0,
-  "change": "wave-0-seed",
-  "task": "skeleton, tokens.edn port, scale sets, corpus port",
-  "status": "green",
+  "wave": 2,
+  "change": "wave-2-ledger",
+  "task": "valoric.ledger — ops, fold, undo/redo, version DAG",
+  "status": "in_progress",
   "gates": {
-    "clojure -M:test": "78 assertions, 0 failures (2026-08-03)",
-    "tokens fidelity": "ds-test/tokens-edn-is-a-faithful-port green",
-    "scale sets == token keys": "ds-test/scale-sets-equal-token-keys + spec-sets-match-derived green",
-    "corpus round-trip": "24 fixtures, fidelity + byte-stable round-trip green"
+    "wave 0": "clojure -M:test 78/0 (2026-08-03): tokens fidelity, scale sets == token keys, corpus byte-stable round-trip",
+    "wave 1 gate-1": "clojure -M:test 154/0 (2026-08-03): all 21 corpus documents pass shape (lang/ excluded, parity NONDOC); 30 refusal classes pinned at exact wire paths with teaching moments (missing/unknown keys, closed seats, nearest-value seats, init/from exclusivity, operand single source, routers, depth limits, document-order first refusal)",
+    "wave 1 gate-2": "clojure -M:test 275/0 (2026-08-03): all 21 corpus documents pass both gates unchanged; 4 dead-app fixtures (tip-dead D73, cycle D76, router-dead, val-dead) pass gate 1, refused by gate 2, reasons path-qualified; ~30 refusal classes pinned (cells declared once, init typed, reserved key, derived typing + acyclicity, clock, edges at both ends, one writer per slot, router nesting/open/link, per-node typing, actions, schema version)",
+    "wave 1 fold & parity": "verify.sh (JVM 101/0 + Node 1/0): eval-doc behavioral parity & repl == node == browser state hash parity verified on all 21 corpus documents; browser workbench checks parity at initialization and displays status."
   },
   "blocked": false,
   "blocked_reason": null,
-  "next": "wave 1 — the kernel: fold, gate-1 shape, gate-2 graph, parity"
+  "next": "wave 2 — valoric.ledger (ops, fold, undo/redo), version DAG (branch/merge/remix pointer), and IndexedDB adapter (CLJS)"
 }
