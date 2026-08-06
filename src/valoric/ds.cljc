@@ -248,7 +248,7 @@
         sizing
         (for [n (distinct (vals (get t "workbench")))
               :when (integer? n)
-              _ [pfx prop] [["w" "width"] ["h" "height"]]]
+              [pfx prop] [["w" "width"] ["h" "height"]]]
           {:class (str pfx "-" n) :props {prop (px n)}
            :src ["workbench" (str pfx)]})]
     (concat spacing typed toned role-rules radius-rules elev-rules hl-rule
