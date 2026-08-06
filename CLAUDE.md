@@ -93,6 +93,47 @@ wasm/MoonBit seat, no framework emitters until Q2 answers. Standing approval
 on sight — open it, spec it, implement it, gate it; the user vetoes after,
 reading a working thing.
 
+## The horizon (product vision, D-C11–C17)
+
+The product is the end-to-end layer of frontend generation — the Vercel play:
+every generation, every edit, every serve passes through **our IR**, and the
+end-to-end (workbench → gated generation → infinite history → the box) is
+ours while the IR itself stays free and open (the standard-adoption engine,
+D-C15). Launch = **the fully functional demo state of files and folders,
+2026-08-13** (D-C13, hard premise) — the Strange Ways steel thread on one
+vertical slice. Three markets, one contract (D-C14): this branch hosts the
+launch; `valoric-typescript` is the mainstream box later (a port, never a
+re-derivation); `valoric/` (Haxe) is the ideal terminal after Haxe-Lisp.
+Load-bearing framing, all recorded:
+
+- **Image-based law (D-C12)** — the product is a Smalltalk image: state =
+  fold(ledger), time travel is the default interaction, history is
+  provisioned in every pane, not a feature.
+- **Microinteractions canon (D-C11)** — the O'Reilly canon + Origami
+  vocabulary (trigger/driver/transition/state) are the design law; motion is
+  typed tokens, notifiers are typed feedback surfaces, dogfooded in the
+  workbench before creations.
+- **The agent seat (D-C16)** — the golem is chat + generation + AST history,
+  human-in-the-loop; credits are the honest meter (a failed gate never
+  bills); multi-user in the demo is accountless sharing — SSO/enterprise
+  lift the D96 refusals only post-launch, on evidence.
+- **Build method (D-C13)** — fork-acceleration: Penpot CLJS vendored, Onlook
+  interaction model ported, motion.dev via js-interop, GSAP/Origami as token
+  vocabularies. Inference goes to stitching, never UI invention.
+- **Backend (D-C17)** — golem providers language-agnostic over a wire
+  contract, Python first; Convex post-launch as an emit surface only, EDN
+  stays the one canonical channel.
+- **NoSQL + UNIX law (D-C18)** — all storage is document/key-value (a query
+  is a projection over a fold, never a table); one concept per name, per
+  store, per refusal (flashcard rule); tiny things that compose. The Apple
+  play: the idea is copyable, the minimal surface is the moat — the box
+  (one URL, one click, one store) is its face.
+- **Brownfield covered (D-C19)** — the demo's ideal: bring in any codebase —
+  the browser is the ingest machine (load → snapshot → fold to IR); git
+  history becomes provenance (commit = version). Tier 0 static-in-git is
+  launch-real; SPA-state, data-dense, canvas/WebGL and server monoliths are
+  the post-launch ladder, refused honestly with teaching moments.
+
 ## Context budget — 150k ceiling
 
 Size the unit to the budget, not the budget to the unit: the largest

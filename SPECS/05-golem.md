@@ -75,3 +75,42 @@ same budget ⇒ the repair trace is itself a ledger read.
 | 3 | golem events into the ledger | provenance recovery: who proposed, accepted, refused (D46) |
 | 4 | refusal surface in the workbench | golem panel shows proposal → gate → repair trace live |
 | 5 | hand-typed EDN surface | a human-typed document passes the same gates as a golem's (canon 20: same gates, both authors) |
+| 6 | chat sidepanel as event-stream projection | conversation renders from golem ledger events only; no second state channel |
+| 7 | credits meter | pass-gates bills, refused never bills; refuses at zero; credit ledger is a fold |
+| 8 | proposal timeline | every proposal scrubbable: prompt, diff, gate trace, accept/reject |
+
+## 6. The agent seat — chat, credits, history (D-C16)
+
+The golem grows from proposer to agent: the demo's centerpiece. The chat
+sidepanel is **a projection of the golem event stream**, not a separate
+system — the same ledger read (D46) renders as conversation.
+
+**The loop, human-in-the-loop:**
+
+```
+prompt + doc-context ──► proposal (IR only, §2) ──► gates ──► REPAIR (≤2)
+      │                                                        │
+      ▼                                                        ▼
+  acceptance ├─ :golem-accept ──► op lands, history pane gains a node
+  rejection  └─ :golem-reject ──► proposal dismissed, nothing lands
+  (a refused proposal is :golem-refuse — never billable, never lands)
+```
+
+- **Credits are the honest meter** (canon 15): one proposal costs one credit
+  *when it passes both gates*; a refused proposal never bills. The meter
+  lives in workbench chrome (`:credits`), refuses proposals at zero, and the
+  credit ledger is itself a fold (additions and spends are ledger events).
+- **The history pane is the time machine** (D-C12): every proposal renders
+  as a timeline node — prompt, diff, gate trace, accept/reject — scrubbable;
+  rejecting rewinds nothing, accepting is undoable like any op.
+- **The sidepanel is the Delphi message pane's heir**: proposal diffs,
+  gate reasons, repair traces, credit balance — all reads of the same fold,
+  all in the panel, all live.
+
+## 7. Providers are language-agnostic (D-C17)
+
+A provider is a registry entry speaking a wire contract (JSON over HTTP, the
+gate-1 schema as the only legal output vocabulary). The first provider is
+**Python** (where the models live); Clojure's is the second seat. Convex and
+any hosted state service are emit/replication surfaces post-launch — never
+the canonical store (D-C2).

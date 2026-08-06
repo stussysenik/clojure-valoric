@@ -67,6 +67,13 @@ The web product's storage layers, all behind one protocol:
 - **Remix is a fork**: a remix is a new ledger with a parent pointer to the
   source head — a URL parameter (canon 18).
 
+**Storage law (D-C18)**: all storage in the product is document / key-value
+stores — the ledger is a flat EDN vector in one object store; a creation's
+data is a document; nothing relational anywhere. A query is a projection
+over a fold, never a table; a JOIN is a read, never a layer. Every store has
+one job and holds one kind of thing (UNIX law: tiny things that compose) —
+a store that needs a second kind is two stores.
+
 ## 4. The canonical format is EDN
 
 One document, two surfaces — the Haxe `Lisp.hx` law, restated:

@@ -87,6 +87,47 @@ the operator model holds), multi-device concurrent push, native shells,
 WebGPU, MoonBit/wasm, the framework emitters (`:react`/`:svelte`/`:vue` stay
 registry rows with empty implementations until Q2 answers).
 
+## The launch sprint (2026-08-06 → 2026-08-13)
+
+**Launch (D-C13) = the state of files and folders that is the fully functional
+demo, dated 2026-08-13.** Hard premise: launch by next week or we're too late.
+Waves 3–6 as written compress onto **one vertical slice** — the Strange Ways
+steel thread — with the forks carrying the UI weight so inference goes to
+stitching (D-C13/D-C14). Every day ends gate-green.
+
+| Day | Session | Ships | Gate |
+|---|---|---|---|
+| 08-06 | **teacher** | horizon locked: DECISIONS D-C11–C17, SPEC 03/04/05 deltas, this section, CLAUDE.md, `launch-sprint` change | `openspec validate --all --strict` |
+| 08-07 | student | fork harvest + face (Wave 3 compressed): Penpot shell patterns vendored, `ds/emit` → styles.css, `cls` helper, chrome/creation rules | generated CSS golden-verified; class↔token 1:1 |
+| 08-08 | student | canvas (Wave 4 compressed): event table, Canvas2D projection, device frames, refusal surface | corpus renders; camera equation; p95 ≤100ms |
+| 08-09 | student | served page (Wave 5a): `emit/html` self-contained, same evaluator, workbench == page parity | byte-verified self-contained document |
+| 08-10 | student | the agent (Wave 5b + SPEC 05 §6): chat sidepanel, proposal lifecycle, credit meter, history panes | 10/10 gate-valid held-out prompts; credits refuse at zero |
+| 08-11 | student | local-first + box (Wave 2 del 4 + 6a): server store, accountless sharing (URL + role token) | push/clone round-trip; loopback bound; second visitor sees same state |
+| 08-12 | student | steel thread polish: Strange Ways renovation, morph script, credits demo, serve | create → edit → morph → serve → second browser |
+| 08-13 | **LAUNCH** | the demo, user's face | the user's gate |
+
+**Demo scope (in):** fully loadable projects; infinite history provisioned
+(timeline panes everywhere — time travel is the default, D-C12); stable hot
+reload; chat + generation sidepanel; credit system (a failed gate never bills,
+canon 15); local-first "software in a box" (server store + served page on a
+box the customer owns); accountless multi-user (URL + role token, no signup).
+
+**Demo scope (out, recorded not built):** signup/SSO/RBAC, concurrent push
+(D96 refusals hold; lifted post-launch by D-C16), enterprise licensing UI,
+SaaS add-ons, the framework emitters (`:react`/`:svelte`/`:vue` stay registry
+rows until Q2 answers), the TS box and the Haxe ideal (D-C14).
+
+## The horizon (post-launch, waves 7–9)
+
+| Wave | What | Lifts |
+|---|---|---|
+| 7 | multi-user lift: signup, SSO, enterprise orgs, concurrent push; Convex as an emit surface, never the store (D-C17) | the D96 refusals, on evidence (D-C16) |
+| 8 | the TS box: `valoric-typescript` ports the contract (never re-derives it); Tauri shell, Rust engine, wasm legs | the "software in a box" mainstream (D-C14) |
+| 9 | IR 1.0: format freeze, public spec, reference gates; creator license + enterprise + SaaS tiers live (D-C15) | the standard claim, earned by the demo (Q1's ledger interop returns) |
+
+The wall still binds: after the launch demo, whatever is displayed is ready
+(D44) — the demo is a whole product, a smaller one.
+
 ## The wall
 
 After wave 6, whatever is displayed is ready (D44): stopping at any wave

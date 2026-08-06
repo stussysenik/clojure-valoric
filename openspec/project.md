@@ -50,6 +50,8 @@ roles, creations wear tones; closed vocabularies; one state channel
 | 4 — canvas | event table, Canvas2D projection, device frames, refusal surface, ≤100ms | p95 ≤100ms harness |
 | 5 — served page | self-contained page, same evaluator, morph, golem seam | 10/10 gate-valid on held-out prompts |
 | 6 — chargeable | public URL + TLS, interview front door, scan & renovate | the steel thread: create → edit → sync → deploy → live URL |
+| **launch sprint** | **the fully functional demo state, 2026-08-13 (D-C13)** — Strange Ways steel thread, fork-accelerated; agent seat (chat/generation/history/credits, D-C16); history provisioned everywhere (D-C12); accountless sharing | gate per day (WAVES.md); the user's face on 08-13 |
+| 7–9 (horizon) | multi-user lift (SSO/enterprise/Convex), the TS box (`valoric-typescript` port), IR 1.0 (format freeze + licenses) | recorded, not built — waves 7–9 in WAVES.md |
 
 Every wave ends gate-green or it is not done. Stopping at any boundary yields
 a whole product (the wall, D44).

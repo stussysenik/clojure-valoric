@@ -9,13 +9,16 @@ projections as user creations.
 
 ```clojure
 (defonce app (atom {:ledger {} :selection #{:r1} :camera {:pan [0 0] :zoom 1}
-                    :mode :design :panel {:left :graph :right :props}}))
+                    :mode :design :panel {:left :graph :right :props}
+                    :credits 25 :notifiers []}))
 ```
 
 The single law: **the ledger is the only truth-bearing state**; everything
-else (`:selection`, `:camera`, `:mode`, `:panel`) is session chrome — D35's
-camera lesson: chrome is session state, never document state. Views are pure
-functions of `(fold (:ledger @app))` plus the chrome.
+else (`:selection`, `:camera`, `:mode`, `:panel`, `:credits`, `:notifiers`)
+is session chrome — D35's camera lesson: chrome is session state, never
+document state. Views are pure functions of `(fold (:ledger @app))` plus the
+chrome. The product is a Smalltalk image (D-C12): the whole application
+state is this atom; nothing load-bearing lives outside it.
 
 No re-frame, no effects system — the Haxe `run(cmd)` registry (D90's event
 table) is the whole architecture:
@@ -101,6 +104,36 @@ is a projection, open in a panel, live.
 event table is a function, callable at a prompt. If a state can only be
 reached by clicking, the table is incomplete.
 
+**History is provisioned, not a feature (D-C12).** Every pane carries a
+timeline: the ledger inspector, the golem panel, the refusal log — each is a
+projection of the event stream, openable beside the thing it describes.
+Time travel is the default interaction: scrub the timeline, the workbench
+re-folds to that state (undo = invert + drop, already ledger law); any pane
+can be replayed without leaving it. The workbench's own history is the
+demo's first artifact of the product's history (canon 9).
+
+## 8. Microinteractions — the feedback canon (D-C11)
+
+The O'Reilly canon (trigger / rule / feedback / loop) is the design law; the
+Origami vocabulary (trigger / driver / transition / state) is its token set.
+Every microinteraction in the workbench — chrome or creation — is expressible
+as typed motion tokens (canon 5), interpreted by the backend, never a CSS
+transition string.
+
+- **Trigger** — the typed op (SPEC 03 §2): nothing animates without one.
+- **Driver** — a closed curve name (GSAP/Origami easing vocabularies are
+  *sources* for token candidates, never loaded code; motion.dev is reachable
+  js-interop behind the same seam, D-C7).
+- **Transition** — state A → state B with a typed duration/curve pair.
+- **State** — the fold; every transition lands on a real folded state, never
+  an intermediate mutation.
+
+**System notifiers** (refusal banner, credit meter, gate trace, save
+confirmation) are feedback surfaces under the same canon: one rule per
+notifier, plain-language reason, ≤100ms response, reversible action. A
+notifier that fires without a typed trigger behind it is a bug the event
+table grep gate catches.
+
 ## 6. Chrome
 
 - The shell (panels, tabs, rails) is an IR document (canon 10), rendered by
@@ -123,3 +156,5 @@ reached by clicking, the table is incomplete.
 | 5 | device frames + Resolve page model | 3 modes render; rail switches layout without state loss |
 | 6 | refusal surface | refused op shows reason, ledger untouched, gate-asserted |
 | 7 | REPL drive | scripted session: 10 commands via REPL, states identical to click-drive |
+| 8 | history panes (D-C12) | timeline beside ledger/golem/refusal panes; scrub re-folds, pane replay, no state loss (gate-asserted) |
+| 9 | notifier canon (D-C11) | every notifier has a typed trigger; ≤100ms; refusal + credits surfaces live in the demo |

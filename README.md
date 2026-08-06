@@ -75,3 +75,11 @@ gate 1 but are refused by gate 2, reasons path-qualified; the fold and
 repl==node==browser parity are next. Every spec below is written to
 be implemented by a student session that never saw this conversation;
 ambiguity in a spec is a bug in the spec.
+
+**Launch sprint (D-C13): 2026-08-06 → 2026-08-13.** Launch = the fully
+functional demo state of files and folders — the Strange Ways steel thread,
+fork-accelerated (Penpot CLJS vendored, Onlook interaction ported, motion.dev
+behind the seam). Horizon locked in DECISIONS D-C11–C17: microinteractions
+canon, image-based law, agent seat (chat + generation + AST history +
+credits), accountless sharing, open-IR business model, Python-first providers.
+See `WAVES.md` launch sprint table + horizon waves 7–9.
