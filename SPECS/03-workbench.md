@@ -23,6 +23,45 @@ state is this atom; nothing load-bearing lives outside it.
 No re-frame, no effects system — the Haxe `run(cmd)` registry (D90's event
 table) is the whole architecture:
 
+## 1a. Shell fidelity — the editor, not a dashboard
+
+The workbench SHALL follow `DESIGN.md` and the verified reference anatomy in
+`valoric/mockups/valoric-ds.css` and
+`valoric-typescript/ts/workspace/shell.ts`:
+
+- a compact top toolbar for project identity, perspective and utility actions;
+- a persistent Design / Logic / Motion / Publish rail;
+- a dominant creation stage with a token-backed device frame;
+- docked Layers or Palette and Inspector or Context panels;
+- a timeline/status strip that keeps history and gate state in the current page;
+- a visible prompt/golem entry point for prompt-to-creation customers.
+
+The stage is the visual priority. The shell SHALL NOT be a generic dashboard:
+no card-grid home page, redundant marketing cards, decorative hero, or hidden
+primary prompt flow. Panel contents may vary by perspective, but the spatial
+grammar and named primitives are closed. Every control SHALL have a visible
+label or accessible name and tested hover, focus, active, and refusal states.
+
+**Scenario: reference shell anatomy**
+
+- **WHEN** the workbench renders in any perspective
+- **THEN** the toolbar, rail, dominant stage, docked panels, status/history
+  strip, and prompt entry point are present or explicitly collapsed by a
+  labeled control; the face gate rejects invented shell anatomy
+
+**Scenario: creation-first hierarchy**
+
+- **WHEN** a user opens a creation
+- **THEN** the creation stage occupies the dominant region and the next prompt
+  or direct-manipulation action is visible without navigating a dashboard
+
+**Scenario: closed visual primitive set**
+
+- **WHEN** view code introduces a visual primitive
+- **THEN** it is one of `button`, `input`, `segmented-control`, `chip`, `card`,
+  `panel-header`, `brick`, `node`, `port`, `timeline`, or `device-frame`, or
+  the face gate refuses it until vocabulary and tokens are extended
+
 ## 2. The event table — input → command → op (D90 as data)
 
 ```clojure

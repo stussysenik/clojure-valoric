@@ -7,8 +7,41 @@
             [valoric.ds :as ds]))
 
 (deftest tokens-edn-is-a-faithful-port
+  ;; the light system (everything except the D-C20 themes delta) is still the
+  ;; verbatim port of reference/ds/tokens.json; reference/ stays read-only
   (is (= (json/read-str (slurp "reference/ds/tokens.json"))
-         (edn/read-string (slurp "ds/tokens.edn")))))
+         (dissoc (edn/read-string (slurp "ds/tokens.edn")) "themes"))))
+
+(deftest dark-ramp-set-is-derived-not-hand-copied
+  ;; D-C20: the dark theme is a ramp swap under the same semantic roles —
+  ;; tokens.edn gains a dark ink/paper set, DERIVED by test from the light
+  ;; ramps, never hand-picked. Derivation: project each light step's relative
+  ;; luminance onto the ink-100 (#141414) ↔ paper-0 (#FFFFFF) axis.
+  (letfn [(lin [v] (let [c (/ v 255)]
+                     (if (<= c 0.03928) (/ c 12.92) (Math/pow (/ (+ c 0.055) 1.055) 2.4))))
+          (lum [hex] (+ (* 0.2126 (lin (Integer/parseInt (subs hex 1 3) 16)))
+                        (* 0.7152 (lin (Integer/parseInt (subs hex 3 5) 16)))
+                        (* 0.0722 (lin (Integer/parseInt (subs hex 5 7) 16)))))
+          (dark-of [hex]
+            (let [k (lum hex)
+                  c (Math/round (+ (* 255 (- 1 k)) (* 20 k)))]
+              (format "#%02X%02X%02X" c c c)))
+          (theme [ramp]
+            (get-in (edn/read-string (slurp "ds/tokens.edn")) ["themes" "dark" ramp]))
+          (light [ramp step] (get-in (edn/read-string (slurp "ds/tokens.edn")) [ramp step]))]
+    (doseq [[ramp steps] [["ink" ["30" "50" "70" "100"]]
+                          ["paper" ["0" "10" "20" "30" "40" "50"]]]]
+      (is (= steps (keys (theme ramp))) (str ramp " keeps the light step set"))
+      (doseq [step steps]
+        (is (= (dark-of (light ramp step)) (get (theme ramp) step))
+            (str "dark-" ramp "-" step " is the projection of light-" ramp "-" step))))
+    ;; the ends cross: dark paper-0 == light ink-100 (the black end), dark
+    ;; ink-100 is the near-white projection of light ink-100
+    (is (= (get-in (edn/read-string (slurp "ds/tokens.edn")) ["ink" "100"])
+           (get (theme "paper") "0")))
+    ;; the dark set is monochrome-only: no semantic override, no crayon ramp —
+    ;; the four meanings and all roles resolve identically in both themes
+    (is (= #{"ink" "paper"} (set (keys (get-in (edn/read-string (slurp "ds/tokens.edn")) ["themes" "dark"])))))))
 
 (deftest scale-sets-equal-token-keys
   (let [t (ds/tokens)]
@@ -40,3 +73,21 @@
 
 (deftest space-steps-on-scale
   (is (= #{2 4 8 12 16 32 64} ds/space-steps)))
+
+(deftest mono-step-aliases-resolve
+  ;; the corpus spells mono steps "_1"/"_2" (SPEC 04 §3 tm2/tm3)
+  (is (= "tm2" (ds/type-class "_1")))
+  (is (= "tm3" (ds/type-class "_2")))
+  (is (= "tm2" (ds/type-class "mono_1")))
+  (is (= "tm3" (ds/type-class "mono_2")))
+  (is (= "tm1" (ds/type-class "mono0"))))
+
+(deftest frame-sizes-equal-token-keys
+  ;; SPEC 03 §4: the device frames are the workbench section's :frame presets —
+  ;; the workbench chrome derives from tokens, never hand-copies px values
+  (let [t (get-in (ds/tokens) ["workbench" "frame"])]
+    (is (= (set (keys t)) (set (map name (keys (ds/frame-sizes))))))
+    (is (= #{"desktop" "phone" "tablet"} (set (keys t))))
+    (doseq [k (keys t)]
+      (is (= (get t k) (ds/frame-size (keyword k)))
+          (str k " preset equals the token value")))))

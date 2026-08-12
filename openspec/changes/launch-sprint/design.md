@@ -68,6 +68,34 @@ fires only from a typed trigger in the event table; one rule, plain language,
 (canon 9). Motion tokens come from Origami's closed set (trigger/driver/
 transition/state) — a token exists only when a gate test proves the class.
 
+## The face (design language, D-C20)
+
+The workbench chrome is **monochrome first** — ink/paper only; color appears
+only where a semantic demands it (blue grammar, amber golem, green alive, red
+refusal). **Light and dark are both first-class themes**: a theme is a ramp
+swap under the same semantic roles; `ds/tokens.edn` is the single source and
+gains a dark ramp set derived by test (canon 2 — never hand-copied).
+
+The aesthetic is **industrial precision**: hairline borders (1px), tight
+scale, mono metadata everywhere, exact measurements, no decoration — the
+Valoric mockup DS (`mockups/valoric-ds.css` in the Haxe branch) is the closest
+reference. Penpot contributes shell mechanics only (panels, rail, camera
+math), never its visual style. Refused by name: gradients, glow shadows,
+saturated chrome, slate/violet developer-dashboard palettes, decorative
+illustration. iA Writer restraint is the law: quiet chrome, typography
+carries the interface, whitespace is a feature. The workbench renders itself
+in emitted classes (`cls`), so the chrome is the first dogfood of the DS.
+
+### Reference-fidelity lock (D-C21)
+
+The face is the verified creation-editor anatomy, not a generic dashboard. The
+read-only sources are `valoric/mockups/valoric-ds.css` and
+`valoric-typescript/ts/workspace/shell.ts` / `shell.css`; the local contract is
+`DESIGN.md`. The shell therefore has a compact top toolbar, perspective rail,
+dominant device-framed stage, docked Layers/Palette and Inspector/Context
+panels, timeline/status strip, and visible prompt/golem entry point. The named
+primitive vocabulary is closed and the face gate proves it mechanically.
+
 ## Budget shape
 
 Eight demo days, each ending gate-green (WAVES.md table). The teacher day

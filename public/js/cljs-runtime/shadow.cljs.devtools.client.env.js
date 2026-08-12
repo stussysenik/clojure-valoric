@@ -242,16 +242,16 @@ shadow.cljs.devtools.client.env.patch_goog_BANG_ = (function shadow$cljs$devtool
 
 return (goog.require = goog.module.get);
 });
-shadow.cljs.devtools.client.env.add_warnings_to_info = (function shadow$cljs$devtools$client$env$add_warnings_to_info(p__10124){
-var map__10125 = p__10124;
+shadow.cljs.devtools.client.env.add_warnings_to_info = (function shadow$cljs$devtools$client$env$add_warnings_to_info(p__10122){
+var map__10125 = p__10122;
 var map__10125__$1 = cljs.core.__destructure_map(map__10125);
 var msg = map__10125__$1;
 var info = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10125__$1,new cljs.core.Keyword(null,"info","info",-317069002));
-var warnings = cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.distinct.cljs$core$IFn$_invoke$arity$1((function (){var iter__5480__auto__ = (function shadow$cljs$devtools$client$env$add_warnings_to_info_$_iter__10128(s__10129){
+var warnings = cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.distinct.cljs$core$IFn$_invoke$arity$1((function (){var iter__5480__auto__ = (function shadow$cljs$devtools$client$env$add_warnings_to_info_$_iter__10126(s__10127){
 return (new cljs.core.LazySeq(null,(function (){
-var s__10129__$1 = s__10129;
+var s__10127__$1 = s__10127;
 while(true){
-var temp__5804__auto__ = cljs.core.seq(s__10129__$1);
+var temp__5804__auto__ = cljs.core.seq(s__10127__$1);
 if(temp__5804__auto__){
 var xs__6360__auto__ = temp__5804__auto__;
 var map__10134 = cljs.core.first(xs__6360__auto__);
@@ -260,27 +260,27 @@ var src = map__10134__$1;
 var resource_name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10134__$1,new cljs.core.Keyword(null,"resource-name","resource-name",2001617100));
 var warnings = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10134__$1,new cljs.core.Keyword(null,"warnings","warnings",-735437651));
 if(cljs.core.not(new cljs.core.Keyword(null,"from-jar","from-jar",1050932827).cljs$core$IFn$_invoke$arity$1(src))){
-var iterys__5476__auto__ = ((function (s__10129__$1,map__10134,map__10134__$1,src,resource_name,warnings,xs__6360__auto__,temp__5804__auto__,map__10125,map__10125__$1,msg,info){
-return (function shadow$cljs$devtools$client$env$add_warnings_to_info_$_iter__10128_$_iter__10130(s__10131){
-return (new cljs.core.LazySeq(null,((function (s__10129__$1,map__10134,map__10134__$1,src,resource_name,warnings,xs__6360__auto__,temp__5804__auto__,map__10125,map__10125__$1,msg,info){
+var iterys__5476__auto__ = ((function (s__10127__$1,map__10134,map__10134__$1,src,resource_name,warnings,xs__6360__auto__,temp__5804__auto__,map__10125,map__10125__$1,msg,info){
+return (function shadow$cljs$devtools$client$env$add_warnings_to_info_$_iter__10126_$_iter__10128(s__10129){
+return (new cljs.core.LazySeq(null,((function (s__10127__$1,map__10134,map__10134__$1,src,resource_name,warnings,xs__6360__auto__,temp__5804__auto__,map__10125,map__10125__$1,msg,info){
 return (function (){
-var s__10131__$1 = s__10131;
+var s__10129__$1 = s__10129;
 while(true){
-var temp__5804__auto____$1 = cljs.core.seq(s__10131__$1);
+var temp__5804__auto____$1 = cljs.core.seq(s__10129__$1);
 if(temp__5804__auto____$1){
-var s__10131__$2 = temp__5804__auto____$1;
-if(cljs.core.chunked_seq_QMARK_(s__10131__$2)){
-var c__5478__auto__ = cljs.core.chunk_first(s__10131__$2);
+var s__10129__$2 = temp__5804__auto____$1;
+if(cljs.core.chunked_seq_QMARK_(s__10129__$2)){
+var c__5478__auto__ = cljs.core.chunk_first(s__10129__$2);
 var size__5479__auto__ = cljs.core.count(c__5478__auto__);
-var b__10133 = cljs.core.chunk_buffer(size__5479__auto__);
-if((function (){var i__10132 = (0);
+var b__10131 = cljs.core.chunk_buffer(size__5479__auto__);
+if((function (){var i__10130 = (0);
 while(true){
-if((i__10132 < size__5479__auto__)){
-var warning = cljs.core._nth(c__5478__auto__,i__10132);
-cljs.core.chunk_append(b__10133,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(warning,new cljs.core.Keyword(null,"resource-name","resource-name",2001617100),resource_name));
+if((i__10130 < size__5479__auto__)){
+var warning = cljs.core._nth(c__5478__auto__,i__10130);
+cljs.core.chunk_append(b__10131,cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(warning,new cljs.core.Keyword(null,"resource-name","resource-name",2001617100),resource_name));
 
-var G__10564 = (i__10132 + (1));
-i__10132 = G__10564;
+var G__10545 = (i__10130 + (1));
+i__10130 = G__10545;
 continue;
 } else {
 return true;
@@ -288,34 +288,34 @@ return true;
 break;
 }
 })()){
-return cljs.core.chunk_cons(cljs.core.chunk(b__10133),shadow$cljs$devtools$client$env$add_warnings_to_info_$_iter__10128_$_iter__10130(cljs.core.chunk_rest(s__10131__$2)));
+return cljs.core.chunk_cons(cljs.core.chunk(b__10131),shadow$cljs$devtools$client$env$add_warnings_to_info_$_iter__10126_$_iter__10128(cljs.core.chunk_rest(s__10129__$2)));
 } else {
-return cljs.core.chunk_cons(cljs.core.chunk(b__10133),null);
+return cljs.core.chunk_cons(cljs.core.chunk(b__10131),null);
 }
 } else {
-var warning = cljs.core.first(s__10131__$2);
-return cljs.core.cons(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(warning,new cljs.core.Keyword(null,"resource-name","resource-name",2001617100),resource_name),shadow$cljs$devtools$client$env$add_warnings_to_info_$_iter__10128_$_iter__10130(cljs.core.rest(s__10131__$2)));
+var warning = cljs.core.first(s__10129__$2);
+return cljs.core.cons(cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(warning,new cljs.core.Keyword(null,"resource-name","resource-name",2001617100),resource_name),shadow$cljs$devtools$client$env$add_warnings_to_info_$_iter__10126_$_iter__10128(cljs.core.rest(s__10129__$2)));
 }
 } else {
 return null;
 }
 break;
 }
-});})(s__10129__$1,map__10134,map__10134__$1,src,resource_name,warnings,xs__6360__auto__,temp__5804__auto__,map__10125,map__10125__$1,msg,info))
+});})(s__10127__$1,map__10134,map__10134__$1,src,resource_name,warnings,xs__6360__auto__,temp__5804__auto__,map__10125,map__10125__$1,msg,info))
 ,null,null));
-});})(s__10129__$1,map__10134,map__10134__$1,src,resource_name,warnings,xs__6360__auto__,temp__5804__auto__,map__10125,map__10125__$1,msg,info))
+});})(s__10127__$1,map__10134,map__10134__$1,src,resource_name,warnings,xs__6360__auto__,temp__5804__auto__,map__10125,map__10125__$1,msg,info))
 ;
 var fs__5477__auto__ = cljs.core.seq(iterys__5476__auto__(warnings));
 if(fs__5477__auto__){
-return cljs.core.concat.cljs$core$IFn$_invoke$arity$2(fs__5477__auto__,shadow$cljs$devtools$client$env$add_warnings_to_info_$_iter__10128(cljs.core.rest(s__10129__$1)));
+return cljs.core.concat.cljs$core$IFn$_invoke$arity$2(fs__5477__auto__,shadow$cljs$devtools$client$env$add_warnings_to_info_$_iter__10126(cljs.core.rest(s__10127__$1)));
 } else {
-var G__10568 = cljs.core.rest(s__10129__$1);
-s__10129__$1 = G__10568;
+var G__10553 = cljs.core.rest(s__10127__$1);
+s__10127__$1 = G__10553;
 continue;
 }
 } else {
-var G__10569 = cljs.core.rest(s__10129__$1);
-s__10129__$1 = G__10569;
+var G__10554 = cljs.core.rest(s__10127__$1);
+s__10127__$1 = G__10554;
 continue;
 }
 } else {
@@ -337,7 +337,7 @@ if((!(cljs.core.fn_QMARK_(fn)))){
 return console.warn("couldn't find custom :build-notify",shadow.cljs.devtools.client.env.custom_notify_fn);
 } else {
 try{return (fn.cljs$core$IFn$_invoke$arity$1 ? fn.cljs$core$IFn$_invoke$arity$1(msg) : fn.call(null,msg));
-}catch (e10147){var e = e10147;
+}catch (e10149){var e = e10149;
 console.error("Failed to run custom :build-notify",shadow.cljs.devtools.client.env.custom_notify_fn);
 
 return console.error(e);
@@ -347,16 +347,16 @@ return null;
 }
 });
 shadow.cljs.devtools.client.env.make_task_fn = (function shadow$cljs$devtools$client$env$make_task_fn(p__10151,p__10152){
-var map__10154 = p__10151;
+var map__10153 = p__10151;
+var map__10153__$1 = cljs.core.__destructure_map(map__10153);
+var log_missing_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10153__$1,new cljs.core.Keyword(null,"log-missing-fn","log-missing-fn",732676765));
+var log_call_async = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10153__$1,new cljs.core.Keyword(null,"log-call-async","log-call-async",183826192));
+var log_call = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10153__$1,new cljs.core.Keyword(null,"log-call","log-call",412404391));
+var map__10154 = p__10152;
 var map__10154__$1 = cljs.core.__destructure_map(map__10154);
-var log_missing_fn = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10154__$1,new cljs.core.Keyword(null,"log-missing-fn","log-missing-fn",732676765));
-var log_call_async = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10154__$1,new cljs.core.Keyword(null,"log-call-async","log-call-async",183826192));
-var log_call = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10154__$1,new cljs.core.Keyword(null,"log-call","log-call",412404391));
-var map__10155 = p__10152;
-var map__10155__$1 = cljs.core.__destructure_map(map__10155);
-var fn_sym = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10155__$1,new cljs.core.Keyword(null,"fn-sym","fn-sym",1423988510));
-var fn_str = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10155__$1,new cljs.core.Keyword(null,"fn-str","fn-str",-1348506402));
-var async = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10155__$1,new cljs.core.Keyword(null,"async","async",1050769601));
+var fn_sym = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10154__$1,new cljs.core.Keyword(null,"fn-sym","fn-sym",1423988510));
+var fn_str = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10154__$1,new cljs.core.Keyword(null,"fn-str","fn-str",-1348506402));
+var async = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10154__$1,new cljs.core.Keyword(null,"async","async",1050769601));
 return (function (next){
 try{var fn_obj = goog.getObjectByName(fn_str,$CLJS);
 if((fn_obj == null)){
@@ -386,25 +386,25 @@ return (next.cljs$core$IFn$_invoke$arity$0 ? next.cljs$core$IFn$_invoke$arity$0(
 
 }
 }
-}catch (e10156){var ex = e10156;
+}catch (e10158){var ex = e10158;
 console.warn("error when calling lifecycle function",cljs.core.str.cljs$core$IFn$_invoke$arity$1(fn_sym),ex);
 
 return (next.cljs$core$IFn$_invoke$arity$0 ? next.cljs$core$IFn$_invoke$arity$0() : next.call(null));
 }});
 });
-shadow.cljs.devtools.client.env.do_js_reload_STAR_ = (function shadow$cljs$devtools$client$env$do_js_reload_STAR_(failure_fn,p__10165){
-var vec__10167 = p__10165;
-var seq__10168 = cljs.core.seq(vec__10167);
-var first__10169 = cljs.core.first(seq__10168);
-var seq__10168__$1 = cljs.core.next(seq__10168);
-var task = first__10169;
-var remaining_tasks = seq__10168__$1;
+shadow.cljs.devtools.client.env.do_js_reload_STAR_ = (function shadow$cljs$devtools$client$env$do_js_reload_STAR_(failure_fn,p__10170){
+var vec__10172 = p__10170;
+var seq__10173 = cljs.core.seq(vec__10172);
+var first__10174 = cljs.core.first(seq__10173);
+var seq__10173__$1 = cljs.core.next(seq__10173);
+var task = first__10174;
+var remaining_tasks = seq__10173__$1;
 if(cljs.core.truth_(task)){
-try{var G__10174 = (function (){
+try{var G__10178 = (function (){
 return (shadow.cljs.devtools.client.env.do_js_reload_STAR_.cljs$core$IFn$_invoke$arity$2 ? shadow.cljs.devtools.client.env.do_js_reload_STAR_.cljs$core$IFn$_invoke$arity$2(failure_fn,remaining_tasks) : shadow.cljs.devtools.client.env.do_js_reload_STAR_.call(null,failure_fn,remaining_tasks));
 });
-return (task.cljs$core$IFn$_invoke$arity$1 ? task.cljs$core$IFn$_invoke$arity$1(G__10174) : task.call(null,G__10174));
-}catch (e10171){var e = e10171;
+return (task.cljs$core$IFn$_invoke$arity$1 ? task.cljs$core$IFn$_invoke$arity$1(G__10178) : task.call(null,G__10178));
+}catch (e10177){var e = e10177;
 return (failure_fn.cljs$core$IFn$_invoke$arity$3 ? failure_fn.cljs$core$IFn$_invoke$arity$3(e,task,remaining_tasks) : failure_fn.call(null,e,task,remaining_tasks));
 }} else {
 return null;
@@ -416,8 +416,8 @@ return null;
  * will call all before/after callbacks in order
  */
 shadow.cljs.devtools.client.env.do_js_reload = (function shadow$cljs$devtools$client$env$do_js_reload(var_args){
-var G__10188 = arguments.length;
-switch (G__10188) {
+var G__10191 = arguments.length;
+switch (G__10191) {
 case 2:
 return shadow.cljs.devtools.client.env.do_js_reload.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -448,15 +448,15 @@ return console.warn("JS reload failed",error);
 }));
 }));
 
-(shadow.cljs.devtools.client.env.do_js_reload.cljs$core$IFn$_invoke$arity$4 = (function (p__10226,load_code_fn,complete_fn,failure_fn){
-var map__10227 = p__10226;
-var map__10227__$1 = cljs.core.__destructure_map(map__10227);
-var msg = map__10227__$1;
-var reload_info = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10227__$1,new cljs.core.Keyword(null,"reload-info","reload-info",1648088086));
-var load_tasks = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.conj.cljs$core$IFn$_invoke$arity$2(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.reverse(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__10176_SHARP_){
-return shadow.cljs.devtools.client.env.make_task_fn(msg,p1__10176_SHARP_);
-}),new cljs.core.Keyword(null,"before-load","before-load",-2060117064).cljs$core$IFn$_invoke$arity$1(reload_info)))),load_code_fn),cljs.core.map.cljs$core$IFn$_invoke$arity$1((function (p1__10181_SHARP_){
+(shadow.cljs.devtools.client.env.do_js_reload.cljs$core$IFn$_invoke$arity$4 = (function (p__10196,load_code_fn,complete_fn,failure_fn){
+var map__10199 = p__10196;
+var map__10199__$1 = cljs.core.__destructure_map(map__10199);
+var msg = map__10199__$1;
+var reload_info = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10199__$1,new cljs.core.Keyword(null,"reload-info","reload-info",1648088086));
+var load_tasks = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(cljs.core.into.cljs$core$IFn$_invoke$arity$3(cljs.core.conj.cljs$core$IFn$_invoke$arity$2(cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.reverse(cljs.core.map.cljs$core$IFn$_invoke$arity$2((function (p1__10181_SHARP_){
 return shadow.cljs.devtools.client.env.make_task_fn(msg,p1__10181_SHARP_);
+}),new cljs.core.Keyword(null,"before-load","before-load",-2060117064).cljs$core$IFn$_invoke$arity$1(reload_info)))),load_code_fn),cljs.core.map.cljs$core$IFn$_invoke$arity$1((function (p1__10185_SHARP_){
+return shadow.cljs.devtools.client.env.make_task_fn(msg,p1__10185_SHARP_);
 })),new cljs.core.Keyword(null,"after-load","after-load",-1278503285).cljs$core$IFn$_invoke$arity$1(reload_info)),(function (next){
 (complete_fn.cljs$core$IFn$_invoke$arity$0 ? complete_fn.cljs$core$IFn$_invoke$arity$0() : complete_fn.call(null));
 
@@ -467,60 +467,60 @@ return shadow.cljs.devtools.client.env.do_js_reload_STAR_(failure_fn,load_tasks)
 
 (shadow.cljs.devtools.client.env.do_js_reload.cljs$lang$maxFixedArity = 4);
 
-shadow.cljs.devtools.client.env.before_load_src = (function shadow$cljs$devtools$client$env$before_load_src(p__10241){
-var map__10242 = p__10241;
-var map__10242__$1 = cljs.core.__destructure_map(map__10242);
-var src = map__10242__$1;
-var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10242__$1,new cljs.core.Keyword(null,"type","type",1174270348));
-var ns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10242__$1,new cljs.core.Keyword(null,"ns","ns",441598760));
+shadow.cljs.devtools.client.env.before_load_src = (function shadow$cljs$devtools$client$env$before_load_src(p__10216){
+var map__10217 = p__10216;
+var map__10217__$1 = cljs.core.__destructure_map(map__10217);
+var src = map__10217__$1;
+var type = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10217__$1,new cljs.core.Keyword(null,"type","type",1174270348));
+var ns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10217__$1,new cljs.core.Keyword(null,"ns","ns",441598760));
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"cljs","cljs",1492417629),type)){
-var seq__10253 = cljs.core.seq(goog.global.SHADOW_NS_RESET);
-var chunk__10254 = null;
-var count__10255 = (0);
-var i__10256 = (0);
+var seq__10225 = cljs.core.seq(goog.global.SHADOW_NS_RESET);
+var chunk__10226 = null;
+var count__10227 = (0);
+var i__10228 = (0);
 while(true){
-if((i__10256 < count__10255)){
-var x = chunk__10254.cljs$core$IIndexed$_nth$arity$2(null,i__10256);
+if((i__10228 < count__10227)){
+var x = chunk__10226.cljs$core$IIndexed$_nth$arity$2(null,i__10228);
 (x.cljs$core$IFn$_invoke$arity$1 ? x.cljs$core$IFn$_invoke$arity$1(ns) : x.call(null,ns));
 
 
-var G__10611 = seq__10253;
-var G__10612 = chunk__10254;
-var G__10613 = count__10255;
-var G__10614 = (i__10256 + (1));
-seq__10253 = G__10611;
-chunk__10254 = G__10612;
-count__10255 = G__10613;
-i__10256 = G__10614;
+var G__10583 = seq__10225;
+var G__10584 = chunk__10226;
+var G__10585 = count__10227;
+var G__10586 = (i__10228 + (1));
+seq__10225 = G__10583;
+chunk__10226 = G__10584;
+count__10227 = G__10585;
+i__10228 = G__10586;
 continue;
 } else {
-var temp__5804__auto__ = cljs.core.seq(seq__10253);
+var temp__5804__auto__ = cljs.core.seq(seq__10225);
 if(temp__5804__auto__){
-var seq__10253__$1 = temp__5804__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__10253__$1)){
-var c__5525__auto__ = cljs.core.chunk_first(seq__10253__$1);
-var G__10615 = cljs.core.chunk_rest(seq__10253__$1);
-var G__10616 = c__5525__auto__;
-var G__10617 = cljs.core.count(c__5525__auto__);
-var G__10618 = (0);
-seq__10253 = G__10615;
-chunk__10254 = G__10616;
-count__10255 = G__10617;
-i__10256 = G__10618;
+var seq__10225__$1 = temp__5804__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__10225__$1)){
+var c__5525__auto__ = cljs.core.chunk_first(seq__10225__$1);
+var G__10587 = cljs.core.chunk_rest(seq__10225__$1);
+var G__10588 = c__5525__auto__;
+var G__10589 = cljs.core.count(c__5525__auto__);
+var G__10590 = (0);
+seq__10225 = G__10587;
+chunk__10226 = G__10588;
+count__10227 = G__10589;
+i__10228 = G__10590;
 continue;
 } else {
-var x = cljs.core.first(seq__10253__$1);
+var x = cljs.core.first(seq__10225__$1);
 (x.cljs$core$IFn$_invoke$arity$1 ? x.cljs$core$IFn$_invoke$arity$1(ns) : x.call(null,ns));
 
 
-var G__10621 = cljs.core.next(seq__10253__$1);
-var G__10622 = null;
-var G__10623 = (0);
-var G__10624 = (0);
-seq__10253 = G__10621;
-chunk__10254 = G__10622;
-count__10255 = G__10623;
-i__10256 = G__10624;
+var G__10591 = cljs.core.next(seq__10225__$1);
+var G__10592 = null;
+var G__10593 = (0);
+var G__10594 = (0);
+seq__10225 = G__10591;
+chunk__10226 = G__10592;
+count__10227 = G__10593;
+i__10228 = G__10594;
 continue;
 }
 } else {
@@ -537,12 +537,12 @@ shadow.cljs.devtools.client.env.goog_is_loaded_QMARK_ = (function shadow$cljs$de
 return $CLJS.SHADOW_ENV.isLoaded(name);
 });
 shadow.cljs.devtools.client.env.goog_base_rc = new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Keyword("shadow.build.classpath","resource","shadow.build.classpath/resource",-879517823),"goog/base.js"], null);
-shadow.cljs.devtools.client.env.src_is_loaded_QMARK_ = (function shadow$cljs$devtools$client$env$src_is_loaded_QMARK_(p__10308){
-var map__10309 = p__10308;
-var map__10309__$1 = cljs.core.__destructure_map(map__10309);
-var src = map__10309__$1;
-var resource_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10309__$1,new cljs.core.Keyword(null,"resource-id","resource-id",-1308422582));
-var output_name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10309__$1,new cljs.core.Keyword(null,"output-name","output-name",-1769107767));
+shadow.cljs.devtools.client.env.src_is_loaded_QMARK_ = (function shadow$cljs$devtools$client$env$src_is_loaded_QMARK_(p__10289){
+var map__10293 = p__10289;
+var map__10293__$1 = cljs.core.__destructure_map(map__10293);
+var src = map__10293__$1;
+var resource_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10293__$1,new cljs.core.Keyword(null,"resource-id","resource-id",-1308422582));
+var output_name = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10293__$1,new cljs.core.Keyword(null,"output-name","output-name",-1769107767));
 var or__5002__auto__ = cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(shadow.cljs.devtools.client.env.goog_base_rc,resource_id);
 if(or__5002__auto__){
 return or__5002__auto__;
@@ -551,70 +551,70 @@ return shadow.cljs.devtools.client.env.goog_is_loaded_QMARK_(output_name);
 }
 });
 shadow.cljs.devtools.client.env.prefilter_sources = (function shadow$cljs$devtools$client$env$prefilter_sources(reload_info,sources){
-return cljs.core.remove.cljs$core$IFn$_invoke$arity$2((function (p__10336){
-var map__10337 = p__10336;
-var map__10337__$1 = cljs.core.__destructure_map(map__10337);
-var ns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10337__$1,new cljs.core.Keyword(null,"ns","ns",441598760));
+return cljs.core.remove.cljs$core$IFn$_invoke$arity$2((function (p__10299){
+var map__10300 = p__10299;
+var map__10300__$1 = cljs.core.__destructure_map(map__10300);
+var ns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10300__$1,new cljs.core.Keyword(null,"ns","ns",441598760));
 return cljs.core.contains_QMARK_(new cljs.core.Keyword(null,"never-load","never-load",1300896819).cljs$core$IFn$_invoke$arity$1(reload_info),ns);
-}),cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p__10339){
-var map__10343 = p__10339;
-var map__10343__$1 = cljs.core.__destructure_map(map__10343);
-var rc = map__10343__$1;
-var module__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10343__$1,new cljs.core.Keyword(null,"module","module",1424618191));
+}),cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p__10304){
+var map__10305 = p__10304;
+var map__10305__$1 = cljs.core.__destructure_map(map__10305);
+var rc = map__10305__$1;
+var module__$1 = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10305__$1,new cljs.core.Keyword(null,"module","module",1424618191));
 return ((cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2("js",shadow.cljs.devtools.client.env.module_format)) || (shadow.cljs.devtools.client.env.module_is_active_QMARK_(module__$1)));
 }),sources));
 });
-shadow.cljs.devtools.client.env.filter_sources_to_get_optimized = (function shadow$cljs$devtools$client$env$filter_sources_to_get_optimized(p__10344,reload_info){
-var map__10345 = p__10344;
-var map__10345__$1 = cljs.core.__destructure_map(map__10345);
-var info = map__10345__$1;
-var sources = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10345__$1,new cljs.core.Keyword(null,"sources","sources",-321166424));
-var compiled = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10345__$1,new cljs.core.Keyword(null,"compiled","compiled",850043082));
-return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p__10346){
-var map__10347 = p__10346;
-var map__10347__$1 = cljs.core.__destructure_map(map__10347);
-var src = map__10347__$1;
-var ns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10347__$1,new cljs.core.Keyword(null,"ns","ns",441598760));
-var resource_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10347__$1,new cljs.core.Keyword(null,"resource-id","resource-id",-1308422582));
+shadow.cljs.devtools.client.env.filter_sources_to_get_optimized = (function shadow$cljs$devtools$client$env$filter_sources_to_get_optimized(p__10320,reload_info){
+var map__10321 = p__10320;
+var map__10321__$1 = cljs.core.__destructure_map(map__10321);
+var info = map__10321__$1;
+var sources = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10321__$1,new cljs.core.Keyword(null,"sources","sources",-321166424));
+var compiled = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10321__$1,new cljs.core.Keyword(null,"compiled","compiled",850043082));
+return cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.PersistentVector.EMPTY,cljs.core.filter.cljs$core$IFn$_invoke$arity$2((function (p__10324){
+var map__10350 = p__10324;
+var map__10350__$1 = cljs.core.__destructure_map(map__10350);
+var src = map__10350__$1;
+var ns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10350__$1,new cljs.core.Keyword(null,"ns","ns",441598760));
+var resource_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10350__$1,new cljs.core.Keyword(null,"resource-id","resource-id",-1308422582));
 return ((cljs.core.contains_QMARK_(new cljs.core.Keyword(null,"always-load","always-load",66405637).cljs$core$IFn$_invoke$arity$1(reload_info),ns)) || (((cljs.core.not(shadow.cljs.devtools.client.env.src_is_loaded_QMARK_(src))) || (((cljs.core.contains_QMARK_(compiled,resource_id)) && (cljs.core.not(new cljs.core.Keyword(null,"from-jar","from-jar",1050932827).cljs$core$IFn$_invoke$arity$1(src))))))));
 }),shadow.cljs.devtools.client.env.prefilter_sources(reload_info,sources)));
 });
-shadow.cljs.devtools.client.env.filter_sources_to_get_full = (function shadow$cljs$devtools$client$env$filter_sources_to_get_full(p__10372,reload_info){
-var map__10374 = p__10372;
-var map__10374__$1 = cljs.core.__destructure_map(map__10374);
-var info = map__10374__$1;
-var sources = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10374__$1,new cljs.core.Keyword(null,"sources","sources",-321166424));
-var compiled = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10374__$1,new cljs.core.Keyword(null,"compiled","compiled",850043082));
+shadow.cljs.devtools.client.env.filter_sources_to_get_full = (function shadow$cljs$devtools$client$env$filter_sources_to_get_full(p__10378,reload_info){
+var map__10381 = p__10378;
+var map__10381__$1 = cljs.core.__destructure_map(map__10381);
+var info = map__10381__$1;
+var sources = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10381__$1,new cljs.core.Keyword(null,"sources","sources",-321166424));
+var compiled = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10381__$1,new cljs.core.Keyword(null,"compiled","compiled",850043082));
 var affected = cljs.core.PersistentHashSet.EMPTY;
 var sources_to_get = cljs.core.PersistentVector.EMPTY;
-var G__10380 = shadow.cljs.devtools.client.env.prefilter_sources(reload_info,sources);
-var vec__10381 = G__10380;
-var seq__10382 = cljs.core.seq(vec__10381);
-var first__10383 = cljs.core.first(seq__10382);
-var seq__10382__$1 = cljs.core.next(seq__10382);
-var src = first__10383;
-var more = seq__10382__$1;
+var G__10392 = shadow.cljs.devtools.client.env.prefilter_sources(reload_info,sources);
+var vec__10394 = G__10392;
+var seq__10395 = cljs.core.seq(vec__10394);
+var first__10396 = cljs.core.first(seq__10395);
+var seq__10395__$1 = cljs.core.next(seq__10395);
+var src = first__10396;
+var more = seq__10395__$1;
 var affected__$1 = affected;
 var sources_to_get__$1 = sources_to_get;
-var G__10380__$1 = G__10380;
+var G__10392__$1 = G__10392;
 while(true){
 var affected__$2 = affected__$1;
 var sources_to_get__$2 = sources_to_get__$1;
-var vec__10423 = G__10380__$1;
-var seq__10424 = cljs.core.seq(vec__10423);
-var first__10425 = cljs.core.first(seq__10424);
-var seq__10424__$1 = cljs.core.next(seq__10424);
-var src__$1 = first__10425;
-var more__$1 = seq__10424__$1;
+var vec__10425 = G__10392__$1;
+var seq__10426 = cljs.core.seq(vec__10425);
+var first__10427 = cljs.core.first(seq__10426);
+var seq__10426__$1 = cljs.core.next(seq__10426);
+var src__$1 = first__10427;
+var more__$1 = seq__10426__$1;
 if(cljs.core.not(src__$1)){
 return sources_to_get__$2;
 } else {
-var map__10428 = src__$1;
-var map__10428__$1 = cljs.core.__destructure_map(map__10428);
-var ns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10428__$1,new cljs.core.Keyword(null,"ns","ns",441598760));
-var resource_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10428__$1,new cljs.core.Keyword(null,"resource-id","resource-id",-1308422582));
-var deps = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10428__$1,new cljs.core.Keyword(null,"deps","deps",1883360319));
-var provides = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10428__$1,new cljs.core.Keyword(null,"provides","provides",-1634397992));
+var map__10431 = src__$1;
+var map__10431__$1 = cljs.core.__destructure_map(map__10431);
+var ns = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10431__$1,new cljs.core.Keyword(null,"ns","ns",441598760));
+var resource_id = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10431__$1,new cljs.core.Keyword(null,"resource-id","resource-id",-1308422582));
+var deps = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10431__$1,new cljs.core.Keyword(null,"deps","deps",1883360319));
+var provides = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__10431__$1,new cljs.core.Keyword(null,"provides","provides",-1634397992));
 var should_reload_QMARK_ = (function (){var or__5002__auto__ = cljs.core.contains_QMARK_(new cljs.core.Keyword(null,"always-load","always-load",66405637).cljs$core$IFn$_invoke$arity$1(reload_info),ns);
 if(or__5002__auto__){
 return or__5002__auto__;
@@ -639,20 +639,20 @@ return and__5000__auto__;
 }
 })();
 if(cljs.core.not(should_reload_QMARK_)){
-var G__10655 = affected__$2;
-var G__10656 = sources_to_get__$2;
-var G__10657 = more__$1;
-affected__$1 = G__10655;
-sources_to_get__$1 = G__10656;
-G__10380__$1 = G__10657;
+var G__10620 = affected__$2;
+var G__10621 = sources_to_get__$2;
+var G__10622 = more__$1;
+affected__$1 = G__10620;
+sources_to_get__$1 = G__10621;
+G__10392__$1 = G__10622;
 continue;
 } else {
-var G__10658 = clojure.set.union.cljs$core$IFn$_invoke$arity$2(affected__$2,provides);
-var G__10659 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(sources_to_get__$2,src__$1);
-var G__10660 = more__$1;
-affected__$1 = G__10658;
-sources_to_get__$1 = G__10659;
-G__10380__$1 = G__10660;
+var G__10623 = clojure.set.union.cljs$core$IFn$_invoke$arity$2(affected__$2,provides);
+var G__10624 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(sources_to_get__$2,src__$1);
+var G__10625 = more__$1;
+affected__$1 = G__10623;
+sources_to_get__$1 = G__10624;
+G__10392__$1 = G__10625;
 continue;
 }
 }

@@ -109,7 +109,6 @@
     (and (map? t) (= (get t "t") "rec"))
     {"t" "rec"
      "fields" (mapv (fn [fd]
-                      (println "FD:" (pr-str fd) "TY:" (get fd "ty"))
                       {"k" (get fd "name")
                        "v" (zero (get fd "ty"))})
                     (get t "fields"))}
@@ -138,8 +137,8 @@
 
 (defn field-of [v name]
   (when (and (map? v) (= (get v "t") "rec"))
-    (some (fn [f] (when (= (get f "k") name) (get f "v")))
-          (get v "fields"))))
+    (first (keep (fn [f] (when (= (get f "k") name) (get f "v")))
+                 (get v "fields")))))
 
 (defn val-rank [v]
   (cond
@@ -543,6 +542,12 @@
 
         :else nil))))
 
+(defn- put-field [fs f]
+  (let [idx (first (keep-indexed (fn [i x] (when (= (get x "k") (get f "k")) i)) fs))]
+    (if (nil? idx)
+      (conj fs f)
+      (assoc fs idx f))))
+
 (defn- bind-row [path row]
   (let [root (get path "root")
         steps (get path "steps" [])
@@ -593,13 +598,12 @@
             n (get (:cells rt) seq-cell)
             list-type (get (:cell-ty rt) list-cell)
             elem-type (get list-type "of")
-            elem-zero (zero elem-type)
-            elem-fields (get elem-zero "fields")
-            new-fields (volatile! [{"k" "key" "v" (str "i" n)}])
+            new-fields (volatile! (get (zero elem-type) "fields"))
+            _ (vswap! new-fields put-field {"k" "key" "v" (str "i" n)})
             _ (doseq [f (get act "fields")]
                 (let [fname (get f "name")
                       fval (op-val rt (get f "from") list-cell row)]
-                  (vswap! new-fields conj {"k" fname "v" fval})))
+                  (vswap! new-fields put-field {"k" fname "v" fval})))
             new-rec {"t" "rec" "fields" @new-fields}
             updated-items (conj items new-rec)
             out (volatile! [{"cell" list-cell "val" (assoc cur-list "items" updated-items)}
@@ -779,15 +783,15 @@
 (defn- field-slot [rt nid slot item]
   (if (nil? item)
     nil
-    (some (fn [e]
-            (when (and (= (get e "dst") nid) (= (get e "slot") slot))
-              (let [src (get e "src")]
-                (when (map? src)
-                  (let [fname (get src "field")
-                        v (field-of item fname)]
-                    (when (some? v)
-                      (apply-fn (get e "fn") v)))))))
-          (get-in rt [:app "edges"]))))
+    (first (keep (fn [e]
+                   (when (and (= (get e "dst") nid) (= (get e "slot") slot))
+                     (let [src (get e "src")]
+                       (when (map? src)
+                         (let [fname (get src "field")
+                               v (field-of item fname)]
+                           (when (some? v)
+                             (apply-fn (get e "fn") v)))))))
+                 (get-in rt [:app "edges"])))))
 
 (defn- said [rt nid slot txt-map item]
   (if-let [live (field-slot rt nid slot item)]
@@ -888,6 +892,8 @@
         m (volatile! {"id" (if (nil? item) nid (str nid "__" (key-of item)))
                       "k" k
                       "pos" pos})]
+    (when-let [st (get e "style")]
+      (vswap! m assoc "style" st))
     (case k
       "stack"
       (do
@@ -949,6 +955,8 @@
         nid (get root "id")
         k (get root "k")
         m (volatile! {"id" nid "k" k})]
+    (when-let [st (get root "style")]
+      (vswap! m assoc "style" st))
     (case k
       "stack"
       (do

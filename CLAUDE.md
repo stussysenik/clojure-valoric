@@ -134,7 +134,7 @@ Load-bearing framing, all recorded:
   launch-real; SPA-state, data-dense, canvas/WebGL and server monoliths are
   the post-launch ladder, refused honestly with teaching moments.
 
-## Context budget — 150k ceiling
+## Context budget — 150k ceiling, enforced as a hard protocol
 
 Size the unit to the budget, not the budget to the unit: the largest
 increment that can be implemented, gated and recorded well inside the
@@ -142,6 +142,29 @@ ceiling. Land at a checkbox, never mid-edit. At ~70% of the ceiling, stop
 opening new files: finish the proof, write the records, name the next task in
 `state.json`. Productivity is the metric — a specific state of files and
 folders, nothing else.
+
+**The budget is a session contract, not a guideline (user 2026-08-07).** A
+session is a fixed-size unit of work, spent deliberately:
+
+1. **Checkpoints**: at ~25% and ~50% spent, name the next stopping point out
+   loud (one sentence, on disk via `tasks/session.log` if mid-task).
+2. **The hard stop**: at ~75–80% spent, no new files, no new probes — only
+   finish the current proof, write the records, provision the continuation.
+3. **Provisioning is the landing**: a session that stops at the boundary
+   FIRST writes what it knows to disk — the learned bugs/fixes as notes,
+   the next step as the `next` entry in `state.json` (and an OPEN task in
+   `tasks.md` where it fits), the budget state recorded. Nothing load-bearing
+   lives in chat; a session stopped by budget is a session that provisioned.
+4. **A blown budget is a defect, not a badge.** Exceeding ~200k means the
+   unit was sized wrong — split the task into smaller gates next time. It is
+   never an excuse to keep going: the session stops at the cap regardless of
+   how close the task looks.
+5. **Debug loops eat budget fastest.** Two failed root-cause probes on one
+   bug = record the hypothesis on disk and stop that thread; the fresh
+   session pays less per probe than the bloated one.
+6. **The next session starts from `state.json`, not from memory.** If a
+   fresh session cannot continue from `tasks.md` + `state.json` alone, the
+   previous session failed its provision.
 
 **OpenSpec is the provisioning layer (user direction 2026-08-05).** The full
 vision lives in `openspec/project.md`; the contract, as gate-able scenarios,

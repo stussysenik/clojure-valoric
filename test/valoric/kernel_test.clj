@@ -247,3 +247,67 @@
   (is (= -12 (k/read-int "-12")))
   (is (= 0 (k/read-int "x")))
   (is (= 0 (k/read-int "1.5"))))
+
+;; ── Append zero-fill regression (task 3, kernel.cljc:596) ──────────────────
+;; The Haxe canon (Eval.hx AAppend): the new record starts from Ir.zero(elem),
+;; the key is issued in place, then each act field overwrites in place. The
+;; port skipped the zero-fill, so a fresh item carried no "done" field and the
+;; next toggle refused ("toggle resolves nothing in cell …").
+
+(defn- tracker-app []
+  (let [rec-ty {"t" "rec"
+                "fields" [{"name" "done" "ty" "bool"}
+                          {"name" "key" "ty" "str"}
+                          {"name" "txt" "ty" "str"}]}
+        list-ty {"t" "list" "of" rec-ty}]
+    {"v" 0
+     "cells" [{"id" "habits" "ty" list-ty "init" {"t" "list" "of" rec-ty "items" []}}
+              {"id" "draft" "ty" "str" "init" ""}
+              {"id" "seq" "ty" "int" "init" 0}]
+     "edges" [{"src" ".txt" "fn" "id-str" "dst" "name" "slot" "text"}
+              {"src" ".done" "fn" "show-bool" "dst" "mark" "slot" "label"}]
+     "root" {"id" "app" "k" "stack" "dir" "v" "gap" "within-group"
+             "kids" [{"id" "new" "k" "input" "cell" "draft" "placeholder" "Habit"}
+                     {"id" "add" "k" "button" "label" "Add"
+                      "act" {"a" "append" "list" "habits" "seq" "seq"
+                             "fields" [{"name" "txt" "from" {"cell" "draft"}}]}}
+                     {"id" "list" "k" "each" "src" "habits"
+                      "kids" [{"id" "mark" "k" "button" "label" ""
+                               "act" {"a" "toggle" "path" {"root" "habits"
+                                                           "steps" [{"k" "row" "v" ""}
+                                                                    {"k" "field" "v" "done"}]}}}
+                              {"id" "del" "k" "button" "label" "Drop"
+                               "act" {"a" "drop" "list" "habits" "key" {"field" "key"}}}]}]}}))
+
+(defn- habit-item [rt]
+  (first (get (k/cell-val rt "habits") "items")))
+
+(deftest append-zero-fills-then-toggle-lands
+  (let [doc (tracker-app)
+        rt1 (k/init doc)
+        res1 (k/edit rt1 "new" "go jogging")
+        _ (is (:ok res1))
+        res2 (k/press (:rt res1) "add")
+        _ (is (:ok res2))
+        rt3 (:rt res2)
+        habit (habit-item rt3)]
+    (is (= "i0" (k/item-key habit)))
+    (is (= 3 (count (get habit "fields"))) "zero-fill: done + key + txt, no dup")
+    (is (= "go jogging" (k/field-of habit "txt")))
+    (is (= false (k/field-of habit "done")) "zero-fill: done present, false")
+
+    (let [res3 (k/press rt3 "mark__i0")]
+      (is (:ok res3) "toggle on a fresh item lands")
+      (is (= true (k/field-of (habit-item (:rt res3)) "done"))))
+
+    (let [res4 (k/press rt3 "del__i0")]
+      (is (:ok res4) "drop on a fresh item lands")
+      (is (= 0 (count (get (k/cell-val (:rt res4) "habits") "items")))))))
+
+(deftest field-of-returns-false-valued-fields
+  ;; the value-bearing `some` pattern is blind to `false` (some wants a
+  ;; logical true); field-of must read values, so it is keep/first.
+  (let [rec {"t" "rec" "fields" [{"k" "done" "v" false} {"k" "key" "v" "i0"}]}]
+    (is (= false (k/field-of rec "done")))
+    (is (= "i0" (k/field-of rec "key")))
+    (is (nil? (k/field-of rec "nope")))))

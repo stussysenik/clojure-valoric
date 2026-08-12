@@ -17,32 +17,61 @@ DONE (this change)
 
 ### Task 2: Fork harvest + face (08-07, Wave 3 compressed)
 #### Status
-OPEN
+DONE (code + JVM gate green 127/1115; browser gate PARTIAL — one recorded residual: repeater presses refuse in-browser while the JVM lands the identical fold; root cause open, dispatched in task 3. Face review open — the user's eye.)
 #### Requirements
-- [ ] Penpot shell patterns vendored (panels, rail, camera math) into the workbench shell
-- [ ] `ds/emit` → Tachyons-scale `styles.css`; `cls` helper; closed class set
-- [ ] chrome/creation namespace rules (no display steps in chrome, no roles in creations)
+- [x] Penpot shell patterns vendored (panels, rail, camera math) into the workbench shell — mechanics only, never its visual style (D-C20)
+- [x] `ds/emit` → Tachyons-scale `styles.css`; `cls` helper; closed class set
+- [x] chrome/creation namespace rules (no display steps in chrome, no roles in creations)
+- [x] **the face law (D-C20)**: chrome is monochrome-first ink/paper; color only via the four semantics (grammar/golem/alive/refusal); **light AND dark themes** as ramp swaps under the same roles — tokens.edn gains the dark ramp set, derived by test
+- [x] workbench shell restyled from inline styles to emitted classes — no gradients, no glow, no slate/violet palettes; iA Writer restraint (quiet chrome, mono metadata, hairline precision)
 #### Gate
-generated CSS golden-verified; class↔token 1:1; workbench renders itself in emitted classes
+generated CSS golden-verified; class↔token 1:1; light and dark both render green; workbench renders itself in emitted classes — **JVM side green; browser storyboard PARTIAL: root press lands, refusal/undo/reset/doc-switch/restore green, repeater press landing OPEN (recorded in state.json, dispatched in task 3)**
 
-### Task 3: Canvas + event table (08-08, Wave 4 compressed)
+### Task 3a: Kernel bug closure + frames + event-table gate (08-07)
 #### Status
-OPEN
+DONE (verify.sh green: JVM 131/1176 + Node 20/303, 0 warnings; browser storyboard green)
 #### Requirements
-- [ ] event table + dispatch, no anonymous listener bodies
-- [ ] canvas projection (Canvas2D); camera equation (anchored zoom invariant)
-- [ ] device frames (phone/tablet/desktop from tokens.edn)
-- [ ] refusal surface: reason shown, ledger untouched
+- [x] append zero-fill fixed (Haxe canon Eval.hx AAppend: record starts from zero(elem), key issued in place, act fields overwrite in place) + press regression test
+- [x] field-of/field-slot falsy-value fix (value-bearing `some` blind to `false`) + regression test
+- [x] repeater-press browser divergence root-caused + closed (each-renderer scoped only direct kids; scope-item recurses the item subtree) — storyboard: press mark__i0/del__i0 land, undo/reload/restore green
+- [x] device frames from tokens.edn (ds/frame-sizes; selectors, status, classes derived; w-375/h-812 1:1 emitted)
+- [x] SPEC 03 §2 listener grep gate (every-listener-body-is-one-dispatch in face_test)
 #### Gate
-corpus renders; camera equation test; p95 ≤100ms (500 scripted edits, headless Chromium)
+verify.sh green; browser storyboard: repeater presses land in the browser; frames derive from tokens
+
+### Task 2b: Reference-fidelity face contract (teacher provisioned 08-07)
+#### Status
+DONE (mechanical face gate and browser anatomy green; user's visual face review remains open)
+#### Requirements
+- [x] implement `DESIGN.md` shell anatomy: toolbar, perspective rail, dominant device-framed stage, docked panels, timeline/status, visible prompt/golem entry
+- [x] use only the closed primitive vocabulary: button, input, segmented-control, chip, card, panel-header, brick, node, port, timeline, device-frame
+- [x] derive shell geometry from `tokens.edn`; no local widths, heights, colors, or forbidden decoration
+- [x] add mechanical face-lint scenarios for dashboard composition, prompt visibility, accessible names, and semantic color roles
+#### Gate
+face gate rejects invented anatomy, off-token geometry, hidden prompt flow, unassigned accents, and forbidden decoration; light and dark screenshots remain for the user's face review
+
+### Task 3b: Canvas projection + camera + p95 (08-08, Wave 4 compressed)
+#### Status
+DONE (verify.sh green; browser p95 green; user face review remains open)
+#### Requirements
+- [x] canvas projection (Canvas2D): the kernel's render-view/child-view tree is semantic (ids/kinds/content), NOT geometric — the projection needs a layout pass (stack dir v/h with space-token gaps, grid cols, text/button/input sizing) producing rects, then a draw pass
+- [x] camera is chrome state (SPEC 03 §4): `:camera {:pan [0 0] :zoom 1000}`, per-mille int, legal range [250…2000]; **anchored zoom is an equation** — the scene point under the pointer is invariant; zoom-at is a pure function with an invariance test
+- [x] device frame rail switch loses no state (frame is chrome; browser verified desktop → tablet at rev 0)
+- [x] p95 ≤100ms harness (HarnessEdit port: 500 scripted edits in headless Chromium, timed from committing input to the frame that submitted the result; p95 17.4ms, max 19.7ms)
+- [x] REPL drive (SPEC 03 §5): every event-table command callable at a prompt (wb/dispatch! via cljs-repl)
+#### Gate
+corpus renders on canvas; camera equation test (zoom-at invariance); p95 ≤100ms
+#### Notes
+- The REPL is the browser instrument: `printf 'forms' | npx shadow-cljs cljs-repl app` (D77)
+- The watch server: `npx shadow-cljs watch app` — port 8081 in shadow-cljs.edn; if a bundle timestamp goes stale (ls -la public/js/cljs-runtime/valoric.kernel.js), restart the watch
 
 ### Task 4: Served page + parity (08-09, Wave 5a)
 #### Status
-OPEN
+DONE (self-contained emitter, embedded-document fold, and parity gate green; browser visual review remains open)
 #### Requirements
-- [ ] `emit/html` — self-contained served page, one URL, byte-verified
-- [ ] runtime in the page = same evaluator file as the workbench
-- [ ] workbench == page parity (state hashes identical)
+- [x] `emit/html` — self-contained served page, one URL, byte-verified
+- [x] runtime in the page = same evaluator file as the workbench
+- [x] workbench == page parity (state hashes identical)
 #### Gate
 byte-verified self-contained document; parity green
 

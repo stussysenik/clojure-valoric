@@ -70,3 +70,27 @@ The chrome (rails, panels, tabs) SHALL be an IR document rendered by the same pr
 #### Scenario: Dogfooded shell
 - **WHEN** the workbench chrome renders
 - **THEN** it is an IR document rendered by the same projections as user creations
+
+### Requirement: The shell follows the reference creation-editor anatomy
+The workbench SHALL be a creation editor, not a generic dashboard. It SHALL
+provide a compact top toolbar, a persistent Design/Logic/Motion/Publish rail,
+a dominant device-framed creation stage, docked Layers or Palette and
+Inspector or Context panels, a timeline/status strip, and a visible labeled
+prompt/golem entry point. These roles and dimensions SHALL be token-backed and
+linted against `DESIGN.md`.
+
+#### Scenario: Reference-shaped workspace
+- **WHEN** the workbench renders
+- **THEN** the reference anatomy is present or explicitly collapsed by a
+  labeled control, the stage is the dominant region, and no dashboard card grid
+  replaces it
+
+#### Scenario: Prompt-first creation flow
+- **WHEN** a creation is ready for editing
+- **THEN** the prompt/golem control is visible and reachable without a settings
+  detour, with an accessible name and a refusal state
+
+#### Scenario: Closed primitive vocabulary
+- **WHEN** view code introduces a visual primitive
+- **THEN** it is in the approved `DESIGN.md` vocabulary or the face lint gate
+  fails

@@ -37,11 +37,11 @@ Chrome SHALL use the chrome register (`t0`–`t4`); creations may wear any step;
 - **THEN** it fails lint
 
 ### Requirement: Chrome wears roles, creations wear tones
-Chrome SHALL use semantic role classes (`c-primary`, `bg-desk`, `c-golem`, `c-refusal`, `b-focus` …); creations SHALL use ramp tones (`c-ink-100`, `bg-paper-0` …); every ramp member SHALL exist as a class and only members; `#000`/`#fff` SHALL not exist, and dark mode SHALL be refused by name.
+Chrome SHALL use semantic role classes (`c-primary`, `bg-desk`, `c-golem`, `c-refusal`, `b-focus` …); creations SHALL use ramp tones (`c-ink-100`, `bg-paper-0` …); every ramp member SHALL exist as a class and only members; `#000`/`#fff` SHALL not exist, and dark mode SHALL swap the derived ramp under the same semantic roles.
 
-#### Scenario: Dark mode refused
-- **WHEN** a dark class is attempted
-- **THEN** it is unrepresentable — the token file has no dark ramp, so no dark class can be emitted
+#### Scenario: Dark mode swaps the derived ramp
+- **WHEN** the workbench selects dark mode
+- **THEN** the same class vocabulary remains valid and its values resolve through the test-derived dark ramp
 
 ### Requirement: Shape, elevation and hairline are token steps
 Radius, shadow, hairline and stroke SHALL use the closed token-backed steps (`br-s`–`br-full`, `elev-1`–`elev-3` + `elev-hard`, `hl`, `sk-thin`/`sk-thick`), each mapping 1:1 to a token.
@@ -63,3 +63,21 @@ The workbench shell and the corpus fixtures SHALL render only generated classes,
 #### Scenario: Face gate
 - **WHEN** the workbench renders
 - **THEN** every class used is a generated name and the scan test passes
+
+### Requirement: Reference fidelity is mechanically enforced
+The generated face SHALL follow `DESIGN.md`: compact toolbar, perspective
+rail, dominant stage, docked panels, timeline/status strip, visible
+prompt/golem entry point, and approved primitive vocabulary. The lint gate
+SHALL refuse generic dashboard composition, hidden prompt entry, unexplained
+icon-only controls, raw geometry, gradients, glow, saturated chrome, and
+unassigned accent colors.
+
+#### Scenario: Reference face gate
+- **WHEN** source and generated CSS are scanned
+- **THEN** the reference anatomy and primitive vocabulary are present, all
+  geometry traces to tokens, and forbidden decoration produces a non-zero gate
+
+#### Scenario: Semantic color gate
+- **WHEN** a chrome color is emitted
+- **THEN** it is monochrome or one of grammar, golem, alive, refusal, focus, or
+  hairline; any other accent is refused

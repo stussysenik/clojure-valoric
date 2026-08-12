@@ -32,6 +32,46 @@ A literal like `"margin-left: 11px"` or `:style {:padding "11px"}` is a
 clj-kondo violation: **off-scale literals are unrepresentable** (canon 20),
 same as the Haxe branch's `verify_ds.sh`.
 
+## 1a. Reference-fidelity face contract
+
+The emitted vocabulary SHALL implement `DESIGN.md` and the verified reference
+files `valoric/mockups/valoric-ds.css` and
+`valoric-typescript/ts/workspace/shell.css`. The face is a compact creation
+editor, not a generic dashboard. The emitter and lint gate SHALL cover:
+
+- toolbar, perspective rail, dominant stage, docked panels, timeline/status,
+  and prompt/golem entry point;
+- the named primitive roles: button, input, segmented control, chip, card,
+  panel header, brick, node, port, timeline, and device frame;
+- token-backed shell dimensions: rail, toolbar, dock, gutters, rows, status
+  strip, and device frames; no view-local width or height literals;
+- light and dark ramps with identical semantic roles and the four crayon
+  meanings; no unassigned accent color.
+
+The face lint SHALL refuse dashboard patterns (a card grid replacing the stage,
+hidden prompt entry, unexplained icon-only controls, or a new primitive role),
+raw CSS properties in view code, and forbidden visual properties named by
+`DESIGN.md`.
+
+**Scenario: shell classes are reference-shaped**
+
+- **WHEN** the shell is emitted
+- **THEN** its class set covers the closed anatomy and primitive roles, maps
+  1:1 to tokens, and contains no invented dashboard surface
+
+**Scenario: prompt is a first-class control**
+
+- **WHEN** a creation is ready for editing
+- **THEN** the prompt/golem entry point is visible, labeled, token-styled, and
+  reachable without opening a settings panel
+
+**Scenario: forbidden decoration**
+
+- **WHEN** a view or generated stylesheet is checked
+- **THEN** gradients, glow shadows, saturated chrome, purple/slate dashboard
+  palettes, decorative illustration, raw hex literals, and off-scale geometry
+  fail the gate
+
 ## 2. The spacing algebra — the 8u grid, named
 
 Tachyons spaces by 4s; Valoric spaces by its own closed set from tokens.edn.
@@ -116,9 +156,10 @@ file lacks cannot be written (the class helper refuses it). `#000` and `#fff`
 do not exist — paper-0 and ink-100 are the ends (the DESIGN.md tint law,
 already true of the tokens).
 
-**Dark mode is refused by name**: the token file has no dark ramp, so no dark
-class can be emitted — unrepresentable, not handled. (When the tokens grow a
-dark ramp, the emitter grows it everywhere at once.)
+**Dark mode is a ramp swap**: the token file owns a derived dark ramp, and the
+emitter scopes the same semantic class vocabulary to that ramp. Light and dark
+share roles and class names; only token values change. The dark values are
+derived and test-verified, never hand-copied into view code.
 
 ## 5. Shape, elevation, hairline
 

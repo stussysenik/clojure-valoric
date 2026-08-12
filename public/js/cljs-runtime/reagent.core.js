@@ -20,8 +20,8 @@ reagent.core.is_client = reagent.impl.util.is_client;
  *   ```
  */
 reagent.core.create_element = (function reagent$core$create_element(var_args){
-var G__8878 = arguments.length;
-switch (G__8878) {
+var G__51348 = arguments.length;
+switch (G__51348) {
 case 1:
 return reagent.core.create_element.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -36,14 +36,14 @@ return reagent.core.create_element.cljs$core$IFn$_invoke$arity$3((arguments[(0)]
 break;
 default:
 var args_arr__5751__auto__ = [];
-var len__5726__auto___9179 = arguments.length;
-var i__5727__auto___9180 = (0);
+var len__5726__auto___51904 = arguments.length;
+var i__5727__auto___51905 = (0);
 while(true){
-if((i__5727__auto___9180 < len__5726__auto___9179)){
-args_arr__5751__auto__.push((arguments[i__5727__auto___9180]));
+if((i__5727__auto___51905 < len__5726__auto___51904)){
+args_arr__5751__auto__.push((arguments[i__5727__auto___51905]));
 
-var G__9181 = (i__5727__auto___9180 + (1));
-i__5727__auto___9180 = G__9181;
+var G__51907 = (i__5727__auto___51905 + (1));
+i__5727__auto___51905 = G__51907;
 continue;
 } else {
 }
@@ -88,15 +88,15 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$5(module$node_modules$react$i
 }));
 
 /** @this {Function} */
-(reagent.core.create_element.cljs$lang$applyTo = (function (seq8874){
-var G__8875 = cljs.core.first(seq8874);
-var seq8874__$1 = cljs.core.next(seq8874);
-var G__8876 = cljs.core.first(seq8874__$1);
-var seq8874__$2 = cljs.core.next(seq8874__$1);
-var G__8877 = cljs.core.first(seq8874__$2);
-var seq8874__$3 = cljs.core.next(seq8874__$2);
+(reagent.core.create_element.cljs$lang$applyTo = (function (seq51342){
+var G__51344 = cljs.core.first(seq51342);
+var seq51342__$1 = cljs.core.next(seq51342);
+var G__51345 = cljs.core.first(seq51342__$1);
+var seq51342__$2 = cljs.core.next(seq51342__$1);
+var G__51346 = cljs.core.first(seq51342__$2);
+var seq51342__$3 = cljs.core.next(seq51342__$2);
 var self__5711__auto__ = this;
-return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__8875,G__8876,G__8877,seq8874__$3);
+return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__51344,G__51345,G__51346,seq51342__$3);
 }));
 
 (reagent.core.create_element.cljs$lang$maxFixedArity = (3));
@@ -106,8 +106,8 @@ return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__8875,G__8876,G
  *   unchanged if it is not a vector.
  */
 reagent.core.as_element = (function reagent$core$as_element(var_args){
-var G__8908 = arguments.length;
-switch (G__8908) {
+var G__51457 = arguments.length;
+switch (G__51457) {
 case 1:
 return reagent.core.as_element.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -150,8 +150,8 @@ return reagent.impl.template.adapt_react_class(c);
  *   the component, converted to a map.
  */
 reagent.core.reactify_component = (function reagent$core$reactify_component(var_args){
-var G__8922 = arguments.length;
-switch (G__8922) {
+var G__51480 = arguments.length;
+switch (G__51480) {
 case 1:
 return reagent.core.reactify_component.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -223,8 +223,8 @@ return reagent.impl.component.reactify_component(c,compiler);
  *   React built-in static methods or properties are automatically defined as statics.
  */
 reagent.core.create_class = (function reagent$core$create_class(var_args){
-var G__8948 = arguments.length;
-switch (G__8948) {
+var G__51500 = arguments.length;
+switch (G__51500) {
 case 1:
 return reagent.core.create_class.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -320,8 +320,8 @@ return cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$3(reagent.core.state_ato
  *   re-rendered, even is their arguments have not changed.
  */
 reagent.core.force_update = (function reagent$core$force_update(var_args){
-var G__9015 = arguments.length;
-switch (G__9015) {
+var G__51646 = arguments.length;
+switch (G__51646) {
 case 1:
 return reagent.core.force_update.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -392,8 +392,8 @@ return reagent.impl.component.get_argv(this$);
  *   - Collections of previous types
  */
 reagent.core.class_names = (function reagent$core$class_names(var_args){
-var G__9045 = arguments.length;
-switch (G__9045) {
+var G__51675 = arguments.length;
+switch (G__51675) {
 case 0:
 return reagent.core.class_names.cljs$core$IFn$_invoke$arity$0();
 
@@ -408,14 +408,14 @@ return reagent.core.class_names.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(
 break;
 default:
 var args_arr__5751__auto__ = [];
-var len__5726__auto___9208 = arguments.length;
-var i__5727__auto___9209 = (0);
+var len__5726__auto___52007 = arguments.length;
+var i__5727__auto___52009 = (0);
 while(true){
-if((i__5727__auto___9209 < len__5726__auto___9208)){
-args_arr__5751__auto__.push((arguments[i__5727__auto___9209]));
+if((i__5727__auto___52009 < len__5726__auto___52007)){
+args_arr__5751__auto__.push((arguments[i__5727__auto___52009]));
 
-var G__9215 = (i__5727__auto___9209 + (1));
-i__5727__auto___9209 = G__9215;
+var G__52010 = (i__5727__auto___52009 + (1));
+i__5727__auto___52009 = G__52010;
 continue;
 } else {
 }
@@ -445,13 +445,13 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$4(reagent.impl.util.class_nam
 }));
 
 /** @this {Function} */
-(reagent.core.class_names.cljs$lang$applyTo = (function (seq9040){
-var G__9041 = cljs.core.first(seq9040);
-var seq9040__$1 = cljs.core.next(seq9040);
-var G__9042 = cljs.core.first(seq9040__$1);
-var seq9040__$2 = cljs.core.next(seq9040__$1);
+(reagent.core.class_names.cljs$lang$applyTo = (function (seq51671){
+var G__51672 = cljs.core.first(seq51671);
+var seq51671__$1 = cljs.core.next(seq51671);
+var G__51673 = cljs.core.first(seq51671__$1);
+var seq51671__$2 = cljs.core.next(seq51671__$1);
 var self__5711__auto__ = this;
-return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9041,G__9042,seq9040__$2);
+return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__51672,G__51673,seq51671__$2);
 }));
 
 (reagent.core.class_names.cljs$lang$maxFixedArity = (2));
@@ -463,8 +463,8 @@ return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9041,G__9042,s
  *   merging is done.
  */
 reagent.core.merge_props = (function reagent$core$merge_props(var_args){
-var G__9062 = arguments.length;
-switch (G__9062) {
+var G__51701 = arguments.length;
+switch (G__51701) {
 case 0:
 return reagent.core.merge_props.cljs$core$IFn$_invoke$arity$0();
 
@@ -479,14 +479,14 @@ return reagent.core.merge_props.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(
 break;
 default:
 var args_arr__5751__auto__ = [];
-var len__5726__auto___9236 = arguments.length;
-var i__5727__auto___9237 = (0);
+var len__5726__auto___52015 = arguments.length;
+var i__5727__auto___52016 = (0);
 while(true){
-if((i__5727__auto___9237 < len__5726__auto___9236)){
-args_arr__5751__auto__.push((arguments[i__5727__auto___9237]));
+if((i__5727__auto___52016 < len__5726__auto___52015)){
+args_arr__5751__auto__.push((arguments[i__5727__auto___52016]));
 
-var G__9238 = (i__5727__auto___9237 + (1));
-i__5727__auto___9237 = G__9238;
+var G__52017 = (i__5727__auto___52016 + (1));
+i__5727__auto___52016 = G__52017;
 continue;
 } else {
 }
@@ -516,13 +516,13 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$4(reagent.impl.util.merge_pro
 }));
 
 /** @this {Function} */
-(reagent.core.merge_props.cljs$lang$applyTo = (function (seq9059){
-var G__9060 = cljs.core.first(seq9059);
-var seq9059__$1 = cljs.core.next(seq9059);
-var G__9061 = cljs.core.first(seq9059__$1);
-var seq9059__$2 = cljs.core.next(seq9059__$1);
+(reagent.core.merge_props.cljs$lang$applyTo = (function (seq51698){
+var G__51699 = cljs.core.first(seq51698);
+var seq51698__$1 = cljs.core.next(seq51698);
+var G__51700 = cljs.core.first(seq51698__$1);
+var seq51698__$2 = cljs.core.next(seq51698__$1);
 var self__5711__auto__ = this;
-return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9060,G__9061,seq9059__$2);
+return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__51699,G__51700,seq51698__$2);
 }));
 
 (reagent.core.merge_props.cljs$lang$maxFixedArity = (2));
@@ -542,22 +542,22 @@ return reagent.impl.batching.flush();
  *   re-rendered.
  */
 reagent.core.atom = (function reagent$core$atom(var_args){
-var G__9101 = arguments.length;
-switch (G__9101) {
+var G__51737 = arguments.length;
+switch (G__51737) {
 case 1:
 return reagent.core.atom.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
 break;
 default:
 var args_arr__5751__auto__ = [];
-var len__5726__auto___9251 = arguments.length;
-var i__5727__auto___9252 = (0);
+var len__5726__auto___52023 = arguments.length;
+var i__5727__auto___52024 = (0);
 while(true){
-if((i__5727__auto___9252 < len__5726__auto___9251)){
-args_arr__5751__auto__.push((arguments[i__5727__auto___9252]));
+if((i__5727__auto___52024 < len__5726__auto___52023)){
+args_arr__5751__auto__.push((arguments[i__5727__auto___52024]));
 
-var G__9256 = (i__5727__auto___9252 + (1));
-i__5727__auto___9252 = G__9256;
+var G__52025 = (i__5727__auto___52024 + (1));
+i__5727__auto___52024 = G__52025;
 continue;
 } else {
 }
@@ -579,11 +579,11 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(reagent.ratom.atom,x,rest);
 }));
 
 /** @this {Function} */
-(reagent.core.atom.cljs$lang$applyTo = (function (seq9098){
-var G__9099 = cljs.core.first(seq9098);
-var seq9098__$1 = cljs.core.next(seq9098);
+(reagent.core.atom.cljs$lang$applyTo = (function (seq51735){
+var G__51736 = cljs.core.first(seq51735);
+var seq51735__$1 = cljs.core.next(seq51735);
 var self__5711__auto__ = this;
-return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9099,seq9098__$1);
+return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__51736,seq51735__$1);
 }));
 
 (reagent.core.atom.cljs$lang$maxFixedArity = (1));
@@ -603,14 +603,14 @@ return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9099,seq9098__
  */
 reagent.core.track = (function reagent$core$track(var_args){
 var args__5732__auto__ = [];
-var len__5726__auto___9262 = arguments.length;
-var i__5727__auto___9263 = (0);
+var len__5726__auto___52063 = arguments.length;
+var i__5727__auto___52064 = (0);
 while(true){
-if((i__5727__auto___9263 < len__5726__auto___9262)){
-args__5732__auto__.push((arguments[i__5727__auto___9263]));
+if((i__5727__auto___52064 < len__5726__auto___52063)){
+args__5732__auto__.push((arguments[i__5727__auto___52064]));
 
-var G__9265 = (i__5727__auto___9263 + (1));
-i__5727__auto___9263 = G__9265;
+var G__52069 = (i__5727__auto___52064 + (1));
+i__5727__auto___52064 = G__52069;
 continue;
 } else {
 }
@@ -633,11 +633,11 @@ return reagent.ratom.make_track(f,args);
 (reagent.core.track.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(reagent.core.track.cljs$lang$applyTo = (function (seq9112){
-var G__9113 = cljs.core.first(seq9112);
-var seq9112__$1 = cljs.core.next(seq9112);
+(reagent.core.track.cljs$lang$applyTo = (function (seq51768){
+var G__51769 = cljs.core.first(seq51768);
+var seq51768__$1 = cljs.core.next(seq51768);
 var self__5711__auto__ = this;
-return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9113,seq9112__$1);
+return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__51769,seq51768__$1);
 }));
 
 /**
@@ -647,14 +647,14 @@ return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9113,seq9112__
  */
 reagent.core.track_BANG_ = (function reagent$core$track_BANG_(var_args){
 var args__5732__auto__ = [];
-var len__5726__auto___9280 = arguments.length;
-var i__5727__auto___9281 = (0);
+var len__5726__auto___52071 = arguments.length;
+var i__5727__auto___52076 = (0);
 while(true){
-if((i__5727__auto___9281 < len__5726__auto___9280)){
-args__5732__auto__.push((arguments[i__5727__auto___9281]));
+if((i__5727__auto___52076 < len__5726__auto___52071)){
+args__5732__auto__.push((arguments[i__5727__auto___52076]));
 
-var G__9282 = (i__5727__auto___9281 + (1));
-i__5727__auto___9281 = G__9282;
+var G__52081 = (i__5727__auto___52076 + (1));
+i__5727__auto___52076 = G__52081;
 continue;
 } else {
 }
@@ -677,11 +677,11 @@ return reagent.ratom.make_track_BANG_(f,args);
 (reagent.core.track_BANG_.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(reagent.core.track_BANG_.cljs$lang$applyTo = (function (seq9114){
-var G__9115 = cljs.core.first(seq9114);
-var seq9114__$1 = cljs.core.next(seq9114);
+(reagent.core.track_BANG_.cljs$lang$applyTo = (function (seq51776){
+var G__51777 = cljs.core.first(seq51776);
+var seq51776__$1 = cljs.core.next(seq51776);
 var self__5711__auto__ = this;
-return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9115,seq9114__$1);
+return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__51777,seq51776__$1);
 }));
 
 /**
@@ -711,14 +711,14 @@ return reagent.ratom.dispose_BANG_(x);
  */
 reagent.core.wrap = (function reagent$core$wrap(var_args){
 var args__5732__auto__ = [];
-var len__5726__auto___9295 = arguments.length;
-var i__5727__auto___9296 = (0);
+var len__5726__auto___52103 = arguments.length;
+var i__5727__auto___52108 = (0);
 while(true){
-if((i__5727__auto___9296 < len__5726__auto___9295)){
-args__5732__auto__.push((arguments[i__5727__auto___9296]));
+if((i__5727__auto___52108 < len__5726__auto___52103)){
+args__5732__auto__.push((arguments[i__5727__auto___52108]));
 
-var G__9298 = (i__5727__auto___9296 + (1));
-i__5727__auto___9296 = G__9298;
+var G__52110 = (i__5727__auto___52108 + (1));
+i__5727__auto___52108 = G__52110;
 continue;
 } else {
 }
@@ -741,13 +741,13 @@ return reagent.ratom.make_wrapper(value,reset_fn,args);
 (reagent.core.wrap.cljs$lang$maxFixedArity = (2));
 
 /** @this {Function} */
-(reagent.core.wrap.cljs$lang$applyTo = (function (seq9117){
-var G__9118 = cljs.core.first(seq9117);
-var seq9117__$1 = cljs.core.next(seq9117);
-var G__9119 = cljs.core.first(seq9117__$1);
-var seq9117__$2 = cljs.core.next(seq9117__$1);
+(reagent.core.wrap.cljs$lang$applyTo = (function (seq51791){
+var G__51792 = cljs.core.first(seq51791);
+var seq51791__$1 = cljs.core.next(seq51791);
+var G__51793 = cljs.core.first(seq51791__$1);
+var seq51791__$2 = cljs.core.next(seq51791__$1);
 var self__5711__auto__ = this;
-return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9118,G__9119,seq9117__$2);
+return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__51792,G__51793,seq51791__$2);
 }));
 
 /**
@@ -795,14 +795,14 @@ return reagent.ratom.cursor(src,path);
  */
 reagent.core.rswap_BANG_ = (function reagent$core$rswap_BANG_(var_args){
 var args__5732__auto__ = [];
-var len__5726__auto___9317 = arguments.length;
-var i__5727__auto___9318 = (0);
+var len__5726__auto___52127 = arguments.length;
+var i__5727__auto___52128 = (0);
 while(true){
-if((i__5727__auto___9318 < len__5726__auto___9317)){
-args__5732__auto__.push((arguments[i__5727__auto___9318]));
+if((i__5727__auto___52128 < len__5726__auto___52127)){
+args__5732__auto__.push((arguments[i__5727__auto___52128]));
 
-var G__9320 = (i__5727__auto___9318 + (1));
-i__5727__auto___9318 = G__9320;
+var G__52129 = (i__5727__auto___52128 + (1));
+i__5727__auto___52128 = G__52129;
 continue;
 } else {
 }
@@ -831,8 +831,8 @@ return or__5002__auto__;
 } else {
 return (a.rswapfs = []);
 }
-})().push((function (p1__9128_SHARP_){
-return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(f,p1__9128_SHARP_,args);
+})().push((function (p1__51850_SHARP_){
+return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(f,p1__51850_SHARP_,args);
 }));
 } else {
 (a.rswapping = true);
@@ -840,20 +840,20 @@ return cljs.core.apply.cljs$core$IFn$_invoke$arity$3(f,p1__9128_SHARP_,args);
 try{cljs.core.swap_BANG_.cljs$core$IFn$_invoke$arity$2(a,(function (state){
 var s = cljs.core.apply.cljs$core$IFn$_invoke$arity$3(f,state,args);
 while(true){
-var temp__5806__auto__ = (function (){var G__9148 = a;
-var G__9148__$1 = (((G__9148 == null))?null:G__9148.rswapfs);
-if((G__9148__$1 == null)){
+var temp__5806__auto__ = (function (){var G__51876 = a;
+var G__51876__$1 = (((G__51876 == null))?null:G__51876.rswapfs);
+if((G__51876__$1 == null)){
 return null;
 } else {
-return G__9148__$1.shift();
+return G__51876__$1.shift();
 }
 })();
 if((temp__5806__auto__ == null)){
 return s;
 } else {
 var sf = temp__5806__auto__;
-var G__9342 = (sf.cljs$core$IFn$_invoke$arity$1 ? sf.cljs$core$IFn$_invoke$arity$1(s) : sf.call(null,s));
-s = G__9342;
+var G__52134 = (sf.cljs$core$IFn$_invoke$arity$1 ? sf.cljs$core$IFn$_invoke$arity$1(s) : sf.call(null,s));
+s = G__52134;
 continue;
 }
 break;
@@ -868,13 +868,13 @@ return null;
 (reagent.core.rswap_BANG_.cljs$lang$maxFixedArity = (2));
 
 /** @this {Function} */
-(reagent.core.rswap_BANG_.cljs$lang$applyTo = (function (seq9132){
-var G__9133 = cljs.core.first(seq9132);
-var seq9132__$1 = cljs.core.next(seq9132);
-var G__9134 = cljs.core.first(seq9132__$1);
-var seq9132__$2 = cljs.core.next(seq9132__$1);
+(reagent.core.rswap_BANG_.cljs$lang$applyTo = (function (seq51858){
+var G__51859 = cljs.core.first(seq51858);
+var seq51858__$1 = cljs.core.next(seq51858);
+var G__51860 = cljs.core.first(seq51858__$1);
+var seq51858__$2 = cljs.core.next(seq51858__$1);
 var self__5711__auto__ = this;
-return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9133,G__9134,seq9132__$2);
+return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__51859,G__51860,seq51858__$2);
 }));
 
 /**
@@ -899,14 +899,14 @@ return reagent.impl.batching.do_after_render(f);
  */
 reagent.core.partial = (function reagent$core$partial(var_args){
 var args__5732__auto__ = [];
-var len__5726__auto___9354 = arguments.length;
-var i__5727__auto___9355 = (0);
+var len__5726__auto___52136 = arguments.length;
+var i__5727__auto___52137 = (0);
 while(true){
-if((i__5727__auto___9355 < len__5726__auto___9354)){
-args__5732__auto__.push((arguments[i__5727__auto___9355]));
+if((i__5727__auto___52137 < len__5726__auto___52136)){
+args__5732__auto__.push((arguments[i__5727__auto___52137]));
 
-var G__9361 = (i__5727__auto___9355 + (1));
-i__5727__auto___9355 = G__9361;
+var G__52138 = (i__5727__auto___52137 + (1));
+i__5727__auto___52137 = G__52138;
 continue;
 } else {
 }
@@ -924,11 +924,11 @@ return reagent.impl.util.make_partial_fn(f,args);
 (reagent.core.partial.cljs$lang$maxFixedArity = (1));
 
 /** @this {Function} */
-(reagent.core.partial.cljs$lang$applyTo = (function (seq9156){
-var G__9157 = cljs.core.first(seq9156);
-var seq9156__$1 = cljs.core.next(seq9156);
+(reagent.core.partial.cljs$lang$applyTo = (function (seq51884){
+var G__51885 = cljs.core.first(seq51884);
+var seq51884__$1 = cljs.core.next(seq51884);
 var self__5711__auto__ = this;
-return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__9157,seq9156__$1);
+return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__51885,seq51884__$1);
 }));
 
 /**
@@ -950,14 +950,14 @@ return reagent.impl.template.set_default_compiler_BANG_((((compiler == null))?re
 });
 reagent.core.render = (function reagent$core$render(var_args){
 var args__5732__auto__ = [];
-var len__5726__auto___9378 = arguments.length;
-var i__5727__auto___9379 = (0);
+var len__5726__auto___52140 = arguments.length;
+var i__5727__auto___52141 = (0);
 while(true){
-if((i__5727__auto___9379 < len__5726__auto___9378)){
-args__5732__auto__.push((arguments[i__5727__auto___9379]));
+if((i__5727__auto___52141 < len__5726__auto___52140)){
+args__5732__auto__.push((arguments[i__5727__auto___52141]));
 
-var G__9385 = (i__5727__auto___9379 + (1));
-i__5727__auto___9379 = G__9385;
+var G__52142 = (i__5727__auto___52141 + (1));
+i__5727__auto___52141 = G__52142;
 continue;
 } else {
 }
@@ -975,9 +975,9 @@ throw (new Error("Reagent.core/render function was moved to reagent.dom namespac
 (reagent.core.render.cljs$lang$maxFixedArity = (0));
 
 /** @this {Function} */
-(reagent.core.render.cljs$lang$applyTo = (function (seq9160){
+(reagent.core.render.cljs$lang$applyTo = (function (seq51893){
 var self__5712__auto__ = this;
-return self__5712__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq9160));
+return self__5712__auto__.cljs$core$IFn$_invoke$arity$variadic(cljs.core.seq(seq51893));
 }));
 
 

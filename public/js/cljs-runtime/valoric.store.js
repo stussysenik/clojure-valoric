@@ -5,7 +5,7 @@ goog.provide('valoric.store');
  */
 valoric.store.LedgerStore = function(){};
 
-var valoric$store$LedgerStore$append_BANG_$dyn_13995 = (function (store,ledger,evt){
+var valoric$store$LedgerStore$append_BANG_$dyn_51874 = (function (store,ledger,evt){
 var x__5350__auto__ = (((store == null))?null:store);
 var m__5351__auto__ = (valoric.store.append_BANG_[goog.typeOf(x__5350__auto__)]);
 if((!((m__5351__auto__ == null)))){
@@ -28,11 +28,11 @@ valoric.store.append_BANG_ = (function valoric$store$append_BANG_(store,ledger,e
 if((((!((store == null)))) && ((!((store.valoric$store$LedgerStore$append_BANG_$arity$3 == null)))))){
 return store.valoric$store$LedgerStore$append_BANG_$arity$3(store,ledger,evt);
 } else {
-return valoric$store$LedgerStore$append_BANG_$dyn_13995(store,ledger,evt);
+return valoric$store$LedgerStore$append_BANG_$dyn_51874(store,ledger,evt);
 }
 });
 
-var valoric$store$LedgerStore$read_all$dyn_13996 = (function (store,ledger_id){
+var valoric$store$LedgerStore$read_all$dyn_51875 = (function (store,ledger_id){
 var x__5350__auto__ = (((store == null))?null:store);
 var m__5351__auto__ = (valoric.store.read_all[goog.typeOf(x__5350__auto__)]);
 if((!((m__5351__auto__ == null)))){
@@ -53,11 +53,11 @@ valoric.store.read_all = (function valoric$store$read_all(store,ledger_id){
 if((((!((store == null)))) && ((!((store.valoric$store$LedgerStore$read_all$arity$2 == null)))))){
 return store.valoric$store$LedgerStore$read_all$arity$2(store,ledger_id);
 } else {
-return valoric$store$LedgerStore$read_all$dyn_13996(store,ledger_id);
+return valoric$store$LedgerStore$read_all$dyn_51875(store,ledger_id);
 }
 });
 
-var valoric$store$LedgerStore$branches$dyn_13997 = (function (store,ledger_id){
+var valoric$store$LedgerStore$branches$dyn_51878 = (function (store,ledger_id){
 var x__5350__auto__ = (((store == null))?null:store);
 var m__5351__auto__ = (valoric.store.branches[goog.typeOf(x__5350__auto__)]);
 if((!((m__5351__auto__ == null)))){
@@ -81,7 +81,7 @@ valoric.store.branches = (function valoric$store$branches(store,ledger_id){
 if((((!((store == null)))) && ((!((store.valoric$store$LedgerStore$branches$arity$2 == null)))))){
 return store.valoric$store$LedgerStore$branches$arity$2(store,ledger_id);
 } else {
-return valoric$store$LedgerStore$branches$dyn_13997(store,ledger_id);
+return valoric$store$LedgerStore$branches$dyn_51878(store,ledger_id);
 }
 });
 

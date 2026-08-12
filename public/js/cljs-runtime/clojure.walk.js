@@ -7,30 +7,30 @@ goog.provide('clojure.walk');
  */
 clojure.walk.walk = (function clojure$walk$walk(inner,outer,form){
 if(cljs.core.list_QMARK_(form)){
-var G__7542 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.list,cljs.core.map.cljs$core$IFn$_invoke$arity$2(inner,form));
-return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(G__7542) : outer.call(null,G__7542));
+var G__49641 = cljs.core.apply.cljs$core$IFn$_invoke$arity$2(cljs.core.list,cljs.core.map.cljs$core$IFn$_invoke$arity$2(inner,form));
+return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(G__49641) : outer.call(null,G__49641));
 } else {
 if(cljs.core.map_entry_QMARK_(form)){
-var G__7545 = (new cljs.core.MapEntry((function (){var G__7546 = cljs.core.key(form);
-return (inner.cljs$core$IFn$_invoke$arity$1 ? inner.cljs$core$IFn$_invoke$arity$1(G__7546) : inner.call(null,G__7546));
-})(),(function (){var G__7548 = cljs.core.val(form);
-return (inner.cljs$core$IFn$_invoke$arity$1 ? inner.cljs$core$IFn$_invoke$arity$1(G__7548) : inner.call(null,G__7548));
+var G__49642 = (new cljs.core.MapEntry((function (){var G__49643 = cljs.core.key(form);
+return (inner.cljs$core$IFn$_invoke$arity$1 ? inner.cljs$core$IFn$_invoke$arity$1(G__49643) : inner.call(null,G__49643));
+})(),(function (){var G__49644 = cljs.core.val(form);
+return (inner.cljs$core$IFn$_invoke$arity$1 ? inner.cljs$core$IFn$_invoke$arity$1(G__49644) : inner.call(null,G__49644));
 })(),null));
-return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(G__7545) : outer.call(null,G__7545));
+return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(G__49642) : outer.call(null,G__49642));
 } else {
 if(cljs.core.seq_QMARK_(form)){
-var G__7551 = cljs.core.doall.cljs$core$IFn$_invoke$arity$1(cljs.core.map.cljs$core$IFn$_invoke$arity$2(inner,form));
-return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(G__7551) : outer.call(null,G__7551));
+var G__49645 = cljs.core.doall.cljs$core$IFn$_invoke$arity$1(cljs.core.map.cljs$core$IFn$_invoke$arity$2(inner,form));
+return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(G__49645) : outer.call(null,G__49645));
 } else {
 if(cljs.core.record_QMARK_(form)){
-var G__7556 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (r,x){
+var G__49646 = cljs.core.reduce.cljs$core$IFn$_invoke$arity$3((function (r,x){
 return cljs.core.conj.cljs$core$IFn$_invoke$arity$2(r,(inner.cljs$core$IFn$_invoke$arity$1 ? inner.cljs$core$IFn$_invoke$arity$1(x) : inner.call(null,x)));
 }),form,form);
-return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(G__7556) : outer.call(null,G__7556));
+return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(G__49646) : outer.call(null,G__49646));
 } else {
 if(cljs.core.coll_QMARK_(form)){
-var G__7561 = cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.empty(form),cljs.core.map.cljs$core$IFn$_invoke$arity$2(inner,form));
-return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(G__7561) : outer.call(null,G__7561));
+var G__49648 = cljs.core.into.cljs$core$IFn$_invoke$arity$2(cljs.core.empty(form),cljs.core.map.cljs$core$IFn$_invoke$arity$2(inner,form));
+return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(G__49648) : outer.call(null,G__49648));
 } else {
 return (outer.cljs$core$IFn$_invoke$arity$1 ? outer.cljs$core$IFn$_invoke$arity$1(form) : outer.call(null,form));
 
@@ -58,10 +58,10 @@ return clojure.walk.walk(cljs.core.partial.cljs$core$IFn$_invoke$arity$2(clojure
  * Recursively transforms all map keys from strings to keywords.
  */
 clojure.walk.keywordize_keys = (function clojure$walk$keywordize_keys(m){
-var f = (function (p__7581){
-var vec__7584 = p__7581;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__7584,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__7584,(1),null);
+var f = (function (p__49652){
+var vec__49653 = p__49652;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49653,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49653,(1),null);
 if(typeof k === 'string'){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.keyword.cljs$core$IFn$_invoke$arity$1(k),v], null);
 } else {
@@ -80,10 +80,10 @@ return x;
  * Recursively transforms all map keys from keywords to strings.
  */
 clojure.walk.stringify_keys = (function clojure$walk$stringify_keys(m){
-var f = (function (p__7596){
-var vec__7599 = p__7596;
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__7599,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__7599,(1),null);
+var f = (function (p__49656){
+var vec__49657 = p__49656;
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49657,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__49657,(1),null);
 if((k instanceof cljs.core.Keyword)){
 return new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, [cljs.core.name(k),v], null);
 } else {

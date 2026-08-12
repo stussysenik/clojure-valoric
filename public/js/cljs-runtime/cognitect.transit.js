@@ -92,55 +92,55 @@ var uuid__$1 = this;
 return cljs.core._write(writer,["#uuid \"",cljs.core.str.cljs$core$IFn$_invoke$arity$1(uuid__$1.toString()),"\""].join(''));
 }));
 cognitect.transit.opts_merge = (function cognitect$transit$opts_merge(a,b){
-var seq__11930_12554 = cljs.core.seq(cljs.core.js_keys(b));
-var chunk__11931_12555 = null;
-var count__11932_12556 = (0);
-var i__11933_12557 = (0);
+var seq__12071_12530 = cljs.core.seq(cljs.core.js_keys(b));
+var chunk__12072_12531 = null;
+var count__12073_12532 = (0);
+var i__12074_12533 = (0);
 while(true){
-if((i__11933_12557 < count__11932_12556)){
-var k_12558 = chunk__11931_12555.cljs$core$IIndexed$_nth$arity$2(null,i__11933_12557);
-var v_12559 = cognitect.transit.goog$module$goog$object.get(b,k_12558);
-cognitect.transit.goog$module$goog$object.set(a,k_12558,v_12559);
+if((i__12074_12533 < count__12073_12532)){
+var k_12534 = chunk__12072_12531.cljs$core$IIndexed$_nth$arity$2(null,i__12074_12533);
+var v_12535 = cognitect.transit.goog$module$goog$object.get(b,k_12534);
+cognitect.transit.goog$module$goog$object.set(a,k_12534,v_12535);
 
 
-var G__12560 = seq__11930_12554;
-var G__12561 = chunk__11931_12555;
-var G__12562 = count__11932_12556;
-var G__12563 = (i__11933_12557 + (1));
-seq__11930_12554 = G__12560;
-chunk__11931_12555 = G__12561;
-count__11932_12556 = G__12562;
-i__11933_12557 = G__12563;
+var G__12536 = seq__12071_12530;
+var G__12537 = chunk__12072_12531;
+var G__12538 = count__12073_12532;
+var G__12539 = (i__12074_12533 + (1));
+seq__12071_12530 = G__12536;
+chunk__12072_12531 = G__12537;
+count__12073_12532 = G__12538;
+i__12074_12533 = G__12539;
 continue;
 } else {
-var temp__5804__auto___12564 = cljs.core.seq(seq__11930_12554);
-if(temp__5804__auto___12564){
-var seq__11930_12565__$1 = temp__5804__auto___12564;
-if(cljs.core.chunked_seq_QMARK_(seq__11930_12565__$1)){
-var c__5525__auto___12566 = cljs.core.chunk_first(seq__11930_12565__$1);
-var G__12567 = cljs.core.chunk_rest(seq__11930_12565__$1);
-var G__12568 = c__5525__auto___12566;
-var G__12569 = cljs.core.count(c__5525__auto___12566);
-var G__12570 = (0);
-seq__11930_12554 = G__12567;
-chunk__11931_12555 = G__12568;
-count__11932_12556 = G__12569;
-i__11933_12557 = G__12570;
+var temp__5804__auto___12541 = cljs.core.seq(seq__12071_12530);
+if(temp__5804__auto___12541){
+var seq__12071_12543__$1 = temp__5804__auto___12541;
+if(cljs.core.chunked_seq_QMARK_(seq__12071_12543__$1)){
+var c__5525__auto___12545 = cljs.core.chunk_first(seq__12071_12543__$1);
+var G__12548 = cljs.core.chunk_rest(seq__12071_12543__$1);
+var G__12549 = c__5525__auto___12545;
+var G__12550 = cljs.core.count(c__5525__auto___12545);
+var G__12551 = (0);
+seq__12071_12530 = G__12548;
+chunk__12072_12531 = G__12549;
+count__12073_12532 = G__12550;
+i__12074_12533 = G__12551;
 continue;
 } else {
-var k_12571 = cljs.core.first(seq__11930_12565__$1);
-var v_12572 = cognitect.transit.goog$module$goog$object.get(b,k_12571);
-cognitect.transit.goog$module$goog$object.set(a,k_12571,v_12572);
+var k_12552 = cljs.core.first(seq__12071_12543__$1);
+var v_12553 = cognitect.transit.goog$module$goog$object.get(b,k_12552);
+cognitect.transit.goog$module$goog$object.set(a,k_12552,v_12553);
 
 
-var G__12573 = cljs.core.next(seq__11930_12565__$1);
-var G__12574 = null;
-var G__12575 = (0);
-var G__12576 = (0);
-seq__11930_12554 = G__12573;
-chunk__11931_12555 = G__12574;
-count__11932_12556 = G__12575;
-i__11933_12557 = G__12576;
+var G__12555 = cljs.core.next(seq__12071_12543__$1);
+var G__12556 = null;
+var G__12557 = (0);
+var G__12558 = (0);
+seq__12071_12530 = G__12555;
+chunk__12072_12531 = G__12556;
+count__12073_12532 = G__12557;
+i__12074_12533 = G__12558;
 continue;
 }
 } else {
@@ -258,8 +258,8 @@ return (new cognitect.transit.VectorBuilder());
  * read handler can be found.
  */
 cognitect.transit.reader = (function cognitect$transit$reader(var_args){
-var G__12001 = arguments.length;
-switch (G__12001) {
+var G__12168 = arguments.length;
+switch (G__12168) {
 case 1:
 return cognitect.transit.reader.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -292,10 +292,10 @@ var i = (0);
 var ret = cljs.core.transient$(cljs.core.PersistentArrayMap.EMPTY);
 while(true){
 if((i < v.length)){
-var G__12600 = (i + (2));
-var G__12601 = cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(ret,(v[i]),(v[(i + (1))]));
-i = G__12600;
-ret = G__12601;
+var G__12617 = (i + (2));
+var G__12618 = cljs.core.assoc_BANG_.cljs$core$IFn$_invoke$arity$3(ret,(v[i]),(v[(i + (1))]));
+i = G__12617;
+ret = G__12618;
 continue;
 } else {
 return cljs.core.persistent_BANG_(ret);
@@ -418,53 +418,53 @@ return "list";
 var self__ = this;
 var _ = this;
 var ret = [];
-var seq__12092_12608 = cljs.core.seq(v);
-var chunk__12093_12609 = null;
-var count__12094_12610 = (0);
-var i__12095_12611 = (0);
+var seq__12174_12657 = cljs.core.seq(v);
+var chunk__12175_12658 = null;
+var count__12176_12659 = (0);
+var i__12177_12660 = (0);
 while(true){
-if((i__12095_12611 < count__12094_12610)){
-var x_12612 = chunk__12093_12609.cljs$core$IIndexed$_nth$arity$2(null,i__12095_12611);
-ret.push(x_12612);
+if((i__12177_12660 < count__12176_12659)){
+var x_12662 = chunk__12175_12658.cljs$core$IIndexed$_nth$arity$2(null,i__12177_12660);
+ret.push(x_12662);
 
 
-var G__12613 = seq__12092_12608;
-var G__12614 = chunk__12093_12609;
-var G__12615 = count__12094_12610;
-var G__12616 = (i__12095_12611 + (1));
-seq__12092_12608 = G__12613;
-chunk__12093_12609 = G__12614;
-count__12094_12610 = G__12615;
-i__12095_12611 = G__12616;
+var G__12663 = seq__12174_12657;
+var G__12664 = chunk__12175_12658;
+var G__12665 = count__12176_12659;
+var G__12667 = (i__12177_12660 + (1));
+seq__12174_12657 = G__12663;
+chunk__12175_12658 = G__12664;
+count__12176_12659 = G__12665;
+i__12177_12660 = G__12667;
 continue;
 } else {
-var temp__5804__auto___12617 = cljs.core.seq(seq__12092_12608);
-if(temp__5804__auto___12617){
-var seq__12092_12618__$1 = temp__5804__auto___12617;
-if(cljs.core.chunked_seq_QMARK_(seq__12092_12618__$1)){
-var c__5525__auto___12619 = cljs.core.chunk_first(seq__12092_12618__$1);
-var G__12620 = cljs.core.chunk_rest(seq__12092_12618__$1);
-var G__12621 = c__5525__auto___12619;
-var G__12622 = cljs.core.count(c__5525__auto___12619);
-var G__12623 = (0);
-seq__12092_12608 = G__12620;
-chunk__12093_12609 = G__12621;
-count__12094_12610 = G__12622;
-i__12095_12611 = G__12623;
+var temp__5804__auto___12669 = cljs.core.seq(seq__12174_12657);
+if(temp__5804__auto___12669){
+var seq__12174_12671__$1 = temp__5804__auto___12669;
+if(cljs.core.chunked_seq_QMARK_(seq__12174_12671__$1)){
+var c__5525__auto___12672 = cljs.core.chunk_first(seq__12174_12671__$1);
+var G__12673 = cljs.core.chunk_rest(seq__12174_12671__$1);
+var G__12674 = c__5525__auto___12672;
+var G__12675 = cljs.core.count(c__5525__auto___12672);
+var G__12676 = (0);
+seq__12174_12657 = G__12673;
+chunk__12175_12658 = G__12674;
+count__12176_12659 = G__12675;
+i__12177_12660 = G__12676;
 continue;
 } else {
-var x_12624 = cljs.core.first(seq__12092_12618__$1);
-ret.push(x_12624);
+var x_12677 = cljs.core.first(seq__12174_12671__$1);
+ret.push(x_12677);
 
 
-var G__12625 = cljs.core.next(seq__12092_12618__$1);
-var G__12626 = null;
-var G__12627 = (0);
-var G__12628 = (0);
-seq__12092_12608 = G__12625;
-chunk__12093_12609 = G__12626;
-count__12094_12610 = G__12627;
-i__12095_12611 = G__12628;
+var G__12678 = cljs.core.next(seq__12174_12671__$1);
+var G__12679 = null;
+var G__12680 = (0);
+var G__12681 = (0);
+seq__12174_12657 = G__12678;
+chunk__12175_12658 = G__12679;
+count__12176_12659 = G__12680;
+i__12177_12660 = G__12681;
 continue;
 }
 } else {
@@ -560,53 +560,53 @@ return "set";
 var self__ = this;
 var _ = this;
 var ret = [];
-var seq__12173_12629 = cljs.core.seq(v);
-var chunk__12174_12630 = null;
-var count__12175_12631 = (0);
-var i__12176_12632 = (0);
+var seq__12184_12724 = cljs.core.seq(v);
+var chunk__12185_12725 = null;
+var count__12186_12726 = (0);
+var i__12187_12727 = (0);
 while(true){
-if((i__12176_12632 < count__12175_12631)){
-var x_12635 = chunk__12174_12630.cljs$core$IIndexed$_nth$arity$2(null,i__12176_12632);
-ret.push(x_12635);
+if((i__12187_12727 < count__12186_12726)){
+var x_12728 = chunk__12185_12725.cljs$core$IIndexed$_nth$arity$2(null,i__12187_12727);
+ret.push(x_12728);
 
 
-var G__12636 = seq__12173_12629;
-var G__12637 = chunk__12174_12630;
-var G__12638 = count__12175_12631;
-var G__12639 = (i__12176_12632 + (1));
-seq__12173_12629 = G__12636;
-chunk__12174_12630 = G__12637;
-count__12175_12631 = G__12638;
-i__12176_12632 = G__12639;
+var G__12729 = seq__12184_12724;
+var G__12730 = chunk__12185_12725;
+var G__12731 = count__12186_12726;
+var G__12732 = (i__12187_12727 + (1));
+seq__12184_12724 = G__12729;
+chunk__12185_12725 = G__12730;
+count__12186_12726 = G__12731;
+i__12187_12727 = G__12732;
 continue;
 } else {
-var temp__5804__auto___12640 = cljs.core.seq(seq__12173_12629);
-if(temp__5804__auto___12640){
-var seq__12173_12642__$1 = temp__5804__auto___12640;
-if(cljs.core.chunked_seq_QMARK_(seq__12173_12642__$1)){
-var c__5525__auto___12644 = cljs.core.chunk_first(seq__12173_12642__$1);
-var G__12645 = cljs.core.chunk_rest(seq__12173_12642__$1);
-var G__12646 = c__5525__auto___12644;
-var G__12647 = cljs.core.count(c__5525__auto___12644);
-var G__12648 = (0);
-seq__12173_12629 = G__12645;
-chunk__12174_12630 = G__12646;
-count__12175_12631 = G__12647;
-i__12176_12632 = G__12648;
+var temp__5804__auto___12733 = cljs.core.seq(seq__12184_12724);
+if(temp__5804__auto___12733){
+var seq__12184_12737__$1 = temp__5804__auto___12733;
+if(cljs.core.chunked_seq_QMARK_(seq__12184_12737__$1)){
+var c__5525__auto___12740 = cljs.core.chunk_first(seq__12184_12737__$1);
+var G__12741 = cljs.core.chunk_rest(seq__12184_12737__$1);
+var G__12742 = c__5525__auto___12740;
+var G__12743 = cljs.core.count(c__5525__auto___12740);
+var G__12744 = (0);
+seq__12184_12724 = G__12741;
+chunk__12185_12725 = G__12742;
+count__12186_12726 = G__12743;
+i__12187_12727 = G__12744;
 continue;
 } else {
-var x_12649 = cljs.core.first(seq__12173_12642__$1);
-ret.push(x_12649);
+var x_12745 = cljs.core.first(seq__12184_12737__$1);
+ret.push(x_12745);
 
 
-var G__12650 = cljs.core.next(seq__12173_12642__$1);
-var G__12651 = null;
-var G__12652 = (0);
-var G__12653 = (0);
-seq__12173_12629 = G__12650;
-chunk__12174_12630 = G__12651;
-count__12175_12631 = G__12652;
-i__12176_12632 = G__12653;
+var G__12749 = cljs.core.next(seq__12184_12737__$1);
+var G__12750 = null;
+var G__12751 = (0);
+var G__12752 = (0);
+seq__12184_12724 = G__12749;
+chunk__12185_12725 = G__12750;
+count__12186_12726 = G__12751;
+i__12187_12727 = G__12752;
 continue;
 }
 } else {
@@ -659,53 +659,53 @@ return "array";
 var self__ = this;
 var _ = this;
 var ret = [];
-var seq__12209_12654 = cljs.core.seq(v);
-var chunk__12210_12655 = null;
-var count__12211_12656 = (0);
-var i__12212_12657 = (0);
+var seq__12238_12760 = cljs.core.seq(v);
+var chunk__12239_12761 = null;
+var count__12240_12762 = (0);
+var i__12241_12763 = (0);
 while(true){
-if((i__12212_12657 < count__12211_12656)){
-var x_12658 = chunk__12210_12655.cljs$core$IIndexed$_nth$arity$2(null,i__12212_12657);
-ret.push(x_12658);
+if((i__12241_12763 < count__12240_12762)){
+var x_12767 = chunk__12239_12761.cljs$core$IIndexed$_nth$arity$2(null,i__12241_12763);
+ret.push(x_12767);
 
 
-var G__12659 = seq__12209_12654;
-var G__12660 = chunk__12210_12655;
-var G__12661 = count__12211_12656;
-var G__12662 = (i__12212_12657 + (1));
-seq__12209_12654 = G__12659;
-chunk__12210_12655 = G__12660;
-count__12211_12656 = G__12661;
-i__12212_12657 = G__12662;
+var G__12768 = seq__12238_12760;
+var G__12769 = chunk__12239_12761;
+var G__12770 = count__12240_12762;
+var G__12771 = (i__12241_12763 + (1));
+seq__12238_12760 = G__12768;
+chunk__12239_12761 = G__12769;
+count__12240_12762 = G__12770;
+i__12241_12763 = G__12771;
 continue;
 } else {
-var temp__5804__auto___12663 = cljs.core.seq(seq__12209_12654);
-if(temp__5804__auto___12663){
-var seq__12209_12664__$1 = temp__5804__auto___12663;
-if(cljs.core.chunked_seq_QMARK_(seq__12209_12664__$1)){
-var c__5525__auto___12666 = cljs.core.chunk_first(seq__12209_12664__$1);
-var G__12667 = cljs.core.chunk_rest(seq__12209_12664__$1);
-var G__12668 = c__5525__auto___12666;
-var G__12669 = cljs.core.count(c__5525__auto___12666);
-var G__12670 = (0);
-seq__12209_12654 = G__12667;
-chunk__12210_12655 = G__12668;
-count__12211_12656 = G__12669;
-i__12212_12657 = G__12670;
+var temp__5804__auto___12772 = cljs.core.seq(seq__12238_12760);
+if(temp__5804__auto___12772){
+var seq__12238_12773__$1 = temp__5804__auto___12772;
+if(cljs.core.chunked_seq_QMARK_(seq__12238_12773__$1)){
+var c__5525__auto___12774 = cljs.core.chunk_first(seq__12238_12773__$1);
+var G__12775 = cljs.core.chunk_rest(seq__12238_12773__$1);
+var G__12776 = c__5525__auto___12774;
+var G__12777 = cljs.core.count(c__5525__auto___12774);
+var G__12778 = (0);
+seq__12238_12760 = G__12775;
+chunk__12239_12761 = G__12776;
+count__12240_12762 = G__12777;
+i__12241_12763 = G__12778;
 continue;
 } else {
-var x_12671 = cljs.core.first(seq__12209_12664__$1);
-ret.push(x_12671);
+var x_12779 = cljs.core.first(seq__12238_12773__$1);
+ret.push(x_12779);
 
 
-var G__12675 = cljs.core.next(seq__12209_12664__$1);
-var G__12676 = null;
-var G__12677 = (0);
-var G__12678 = (0);
-seq__12209_12654 = G__12675;
-chunk__12210_12655 = G__12676;
-count__12211_12656 = G__12677;
-i__12212_12657 = G__12678;
+var G__12780 = cljs.core.next(seq__12238_12773__$1);
+var G__12781 = null;
+var G__12782 = (0);
+var G__12783 = (0);
+seq__12238_12760 = G__12780;
+chunk__12239_12761 = G__12781;
+count__12240_12762 = G__12782;
+i__12241_12763 = G__12783;
 continue;
 }
 } else {
@@ -867,8 +867,8 @@ return (new cognitect.transit.WithMetaHandler());
  *               be invoked on a value before it is written.
  */
 cognitect.transit.writer = (function cognitect$transit$writer(var_args){
-var G__12252 = arguments.length;
-switch (G__12252) {
+var G__12359 = arguments.length;
+switch (G__12359) {
 case 1:
 return cognitect.transit.writer.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 
@@ -899,23 +899,23 @@ var meta_handler = (new cognitect.transit.WithMetaHandler());
 var handlers = cljs.core.merge.cljs$core$IFn$_invoke$arity$variadic(cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([cljs.core.PersistentHashMap.fromArrays([cljs.core.PersistentHashMap,cljs.core.Cons,cljs.core.PersistentArrayMap,cljs.core.NodeSeq,cljs.core.PersistentQueue,cljs.core.IndexedSeq,cljs.core.Keyword,cljs.core.BlackNode,cljs.core.EmptyList,cljs.core.LazySeq,cljs.core.Subvec,cljs.core.PersistentQueueSeq,cljs.core.ArrayNodeSeq,cljs.core.ValSeq,cognitect.transit.WithMeta,cljs.core.PersistentArrayMapSeq,cljs.core.PersistentVector,cljs.core.List,cljs.core.RSeq,cljs.core.PersistentHashSet,cljs.core.PersistentTreeMap,cljs.core.KeySeq,cljs.core.ChunkedSeq,cljs.core.PersistentTreeSet,cljs.core.ChunkedCons,cljs.core.Symbol,cljs.core.UUID,cljs.core.Range,cljs.core.PersistentTreeMapSeq,cljs.core.RedNode],[map_handler,list_handler,map_handler,list_handler,list_handler,list_handler,keyword_handler,vector_handler,list_handler,list_handler,vector_handler,list_handler,list_handler,list_handler,meta_handler,list_handler,vector_handler,list_handler,list_handler,set_handler,map_handler,list_handler,list_handler,set_handler,list_handler,symbol_handler,uuid_handler,list_handler,list_handler,vector_handler]),(((typeof cljs !== 'undefined') && (typeof cljs.core !== 'undefined') && (typeof cljs.core.Eduction !== 'undefined'))?cljs.core.PersistentArrayMap.createAsIfByAssoc([cljs.core.Eduction,list_handler]):null),(((typeof cljs !== 'undefined') && (typeof cljs.core !== 'undefined') && (typeof cljs.core.Repeat !== 'undefined'))?cljs.core.PersistentArrayMap.createAsIfByAssoc([cljs.core.Repeat,list_handler]):null),(((typeof cljs !== 'undefined') && (typeof cljs.core !== 'undefined') && (typeof cljs.core.MapEntry !== 'undefined'))?cljs.core.PersistentArrayMap.createAsIfByAssoc([cljs.core.MapEntry,vector_handler]):null),new cljs.core.Keyword(null,"handlers","handlers",79528781).cljs$core$IFn$_invoke$arity$1(opts)], 0));
 return com.cognitect.transit.writer(cljs.core.name(type),cognitect.transit.opts_merge(({"objectBuilder": (function (m,kfn,vfn){
 return cljs.core.reduce_kv((function (obj,k,v){
-var G__12270 = obj;
-G__12270.push((kfn.cljs$core$IFn$_invoke$arity$1 ? kfn.cljs$core$IFn$_invoke$arity$1(k) : kfn.call(null,k)),(vfn.cljs$core$IFn$_invoke$arity$1 ? vfn.cljs$core$IFn$_invoke$arity$1(v) : vfn.call(null,v)));
+var G__12379 = obj;
+G__12379.push((kfn.cljs$core$IFn$_invoke$arity$1 ? kfn.cljs$core$IFn$_invoke$arity$1(k) : kfn.call(null,k)),(vfn.cljs$core$IFn$_invoke$arity$1 ? vfn.cljs$core$IFn$_invoke$arity$1(v) : vfn.call(null,v)));
 
-return G__12270;
+return G__12379;
 }),["^ "],m);
-}), "handlers": (function (){var x12278 = cljs.core.clone(handlers);
-(x12278.forEach = (function (f){
+}), "handlers": (function (){var x12381 = cljs.core.clone(handlers);
+(x12381.forEach = (function (f){
 var coll = this;
-var seq__12285 = cljs.core.seq(coll);
-var chunk__12286 = null;
-var count__12287 = (0);
-var i__12288 = (0);
+var seq__12384 = cljs.core.seq(coll);
+var chunk__12385 = null;
+var count__12386 = (0);
+var i__12387 = (0);
 while(true){
-if((i__12288 < count__12287)){
-var vec__12321 = chunk__12286.cljs$core$IIndexed$_nth$arity$2(null,i__12288);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__12321,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__12321,(1),null);
+if((i__12387 < count__12386)){
+var vec__12435 = chunk__12385.cljs$core$IIndexed$_nth$arity$2(null,i__12387);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__12435,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__12435,(1),null);
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"default","default",-1987822328),k)){
 (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(v,"default") : f.call(null,v,"default"));
 } else {
@@ -923,34 +923,34 @@ if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"defa
 }
 
 
-var G__12720 = seq__12285;
-var G__12721 = chunk__12286;
-var G__12722 = count__12287;
-var G__12723 = (i__12288 + (1));
-seq__12285 = G__12720;
-chunk__12286 = G__12721;
-count__12287 = G__12722;
-i__12288 = G__12723;
+var G__12812 = seq__12384;
+var G__12813 = chunk__12385;
+var G__12814 = count__12386;
+var G__12815 = (i__12387 + (1));
+seq__12384 = G__12812;
+chunk__12385 = G__12813;
+count__12386 = G__12814;
+i__12387 = G__12815;
 continue;
 } else {
-var temp__5804__auto__ = cljs.core.seq(seq__12285);
+var temp__5804__auto__ = cljs.core.seq(seq__12384);
 if(temp__5804__auto__){
-var seq__12285__$1 = temp__5804__auto__;
-if(cljs.core.chunked_seq_QMARK_(seq__12285__$1)){
-var c__5525__auto__ = cljs.core.chunk_first(seq__12285__$1);
-var G__12724 = cljs.core.chunk_rest(seq__12285__$1);
-var G__12725 = c__5525__auto__;
-var G__12726 = cljs.core.count(c__5525__auto__);
-var G__12727 = (0);
-seq__12285 = G__12724;
-chunk__12286 = G__12725;
-count__12287 = G__12726;
-i__12288 = G__12727;
+var seq__12384__$1 = temp__5804__auto__;
+if(cljs.core.chunked_seq_QMARK_(seq__12384__$1)){
+var c__5525__auto__ = cljs.core.chunk_first(seq__12384__$1);
+var G__12816 = cljs.core.chunk_rest(seq__12384__$1);
+var G__12817 = c__5525__auto__;
+var G__12818 = cljs.core.count(c__5525__auto__);
+var G__12819 = (0);
+seq__12384 = G__12816;
+chunk__12385 = G__12817;
+count__12386 = G__12818;
+i__12387 = G__12819;
 continue;
 } else {
-var vec__12352 = cljs.core.first(seq__12285__$1);
-var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__12352,(0),null);
-var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__12352,(1),null);
+var vec__12439 = cljs.core.first(seq__12384__$1);
+var k = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__12439,(0),null);
+var v = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__12439,(1),null);
 if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"default","default",-1987822328),k)){
 (f.cljs$core$IFn$_invoke$arity$2 ? f.cljs$core$IFn$_invoke$arity$2(v,"default") : f.call(null,v,"default"));
 } else {
@@ -958,14 +958,14 @@ if(cljs.core._EQ_.cljs$core$IFn$_invoke$arity$2(new cljs.core.Keyword(null,"defa
 }
 
 
-var G__12728 = cljs.core.next(seq__12285__$1);
-var G__12729 = null;
-var G__12730 = (0);
-var G__12731 = (0);
-seq__12285 = G__12728;
-chunk__12286 = G__12729;
-count__12287 = G__12730;
-i__12288 = G__12731;
+var G__12820 = cljs.core.next(seq__12384__$1);
+var G__12821 = null;
+var G__12822 = (0);
+var G__12823 = (0);
+seq__12384 = G__12820;
+chunk__12385 = G__12821;
+count__12386 = G__12822;
+i__12387 = G__12823;
 continue;
 }
 } else {
@@ -976,7 +976,7 @@ break;
 }
 }));
 
-return x12278;
+return x12381;
 })(), "unpack": (function (x){
 if((x instanceof cljs.core.PersistentArrayMap)){
 return x.arr;
@@ -1014,40 +1014,40 @@ return cljs.core.constantly(f);
  * @implements {cljs.core.IMeta}
  * @implements {cljs.core.IWithMeta}
 */
-cognitect.transit.t_cognitect$transit12451 = (function (tag_fn,rep_fn,str_rep_fn,verbose_handler_fn,meta12452){
+cognitect.transit.t_cognitect$transit12453 = (function (tag_fn,rep_fn,str_rep_fn,verbose_handler_fn,meta12454){
 this.tag_fn = tag_fn;
 this.rep_fn = rep_fn;
 this.str_rep_fn = str_rep_fn;
 this.verbose_handler_fn = verbose_handler_fn;
-this.meta12452 = meta12452;
+this.meta12454 = meta12454;
 this.cljs$lang$protocol_mask$partition0$ = 393216;
 this.cljs$lang$protocol_mask$partition1$ = 0;
 });
-(cognitect.transit.t_cognitect$transit12451.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_12453,meta12452__$1){
+(cognitect.transit.t_cognitect$transit12453.prototype.cljs$core$IWithMeta$_with_meta$arity$2 = (function (_12455,meta12454__$1){
 var self__ = this;
-var _12453__$1 = this;
-return (new cognitect.transit.t_cognitect$transit12451(self__.tag_fn,self__.rep_fn,self__.str_rep_fn,self__.verbose_handler_fn,meta12452__$1));
+var _12455__$1 = this;
+return (new cognitect.transit.t_cognitect$transit12453(self__.tag_fn,self__.rep_fn,self__.str_rep_fn,self__.verbose_handler_fn,meta12454__$1));
 }));
 
-(cognitect.transit.t_cognitect$transit12451.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_12453){
+(cognitect.transit.t_cognitect$transit12453.prototype.cljs$core$IMeta$_meta$arity$1 = (function (_12455){
 var self__ = this;
-var _12453__$1 = this;
-return self__.meta12452;
+var _12455__$1 = this;
+return self__.meta12454;
 }));
 
-(cognitect.transit.t_cognitect$transit12451.prototype.tag = (function (o){
+(cognitect.transit.t_cognitect$transit12453.prototype.tag = (function (o){
 var self__ = this;
 var _ = this;
 return (self__.tag_fn.cljs$core$IFn$_invoke$arity$1 ? self__.tag_fn.cljs$core$IFn$_invoke$arity$1(o) : self__.tag_fn.call(null,o));
 }));
 
-(cognitect.transit.t_cognitect$transit12451.prototype.rep = (function (o){
+(cognitect.transit.t_cognitect$transit12453.prototype.rep = (function (o){
 var self__ = this;
 var _ = this;
 return (self__.rep_fn.cljs$core$IFn$_invoke$arity$1 ? self__.rep_fn.cljs$core$IFn$_invoke$arity$1(o) : self__.rep_fn.call(null,o));
 }));
 
-(cognitect.transit.t_cognitect$transit12451.prototype.stringRep = (function (o){
+(cognitect.transit.t_cognitect$transit12453.prototype.stringRep = (function (o){
 var self__ = this;
 var _ = this;
 if(cljs.core.truth_(self__.str_rep_fn)){
@@ -1057,7 +1057,7 @@ return null;
 }
 }));
 
-(cognitect.transit.t_cognitect$transit12451.prototype.getVerboseHandler = (function (){
+(cognitect.transit.t_cognitect$transit12453.prototype.getVerboseHandler = (function (){
 var self__ = this;
 var _ = this;
 if(cljs.core.truth_(self__.verbose_handler_fn)){
@@ -1067,23 +1067,23 @@ return null;
 }
 }));
 
-(cognitect.transit.t_cognitect$transit12451.getBasis = (function (){
-return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"tag-fn","tag-fn",242055482,null),new cljs.core.Symbol(null,"rep-fn","rep-fn",-1724891035,null),new cljs.core.Symbol(null,"str-rep-fn","str-rep-fn",-1179615016,null),new cljs.core.Symbol(null,"verbose-handler-fn","verbose-handler-fn",547340594,null),new cljs.core.Symbol(null,"meta12452","meta12452",227625875,null)], null);
+(cognitect.transit.t_cognitect$transit12453.getBasis = (function (){
+return new cljs.core.PersistentVector(null, 5, 5, cljs.core.PersistentVector.EMPTY_NODE, [new cljs.core.Symbol(null,"tag-fn","tag-fn",242055482,null),new cljs.core.Symbol(null,"rep-fn","rep-fn",-1724891035,null),new cljs.core.Symbol(null,"str-rep-fn","str-rep-fn",-1179615016,null),new cljs.core.Symbol(null,"verbose-handler-fn","verbose-handler-fn",547340594,null),new cljs.core.Symbol(null,"meta12454","meta12454",-1826184692,null)], null);
 }));
 
-(cognitect.transit.t_cognitect$transit12451.cljs$lang$type = true);
+(cognitect.transit.t_cognitect$transit12453.cljs$lang$type = true);
 
-(cognitect.transit.t_cognitect$transit12451.cljs$lang$ctorStr = "cognitect.transit/t_cognitect$transit12451");
+(cognitect.transit.t_cognitect$transit12453.cljs$lang$ctorStr = "cognitect.transit/t_cognitect$transit12453");
 
-(cognitect.transit.t_cognitect$transit12451.cljs$lang$ctorPrWriter = (function (this__5287__auto__,writer__5288__auto__,opt__5289__auto__){
-return cljs.core._write(writer__5288__auto__,"cognitect.transit/t_cognitect$transit12451");
+(cognitect.transit.t_cognitect$transit12453.cljs$lang$ctorPrWriter = (function (this__5287__auto__,writer__5288__auto__,opt__5289__auto__){
+return cljs.core._write(writer__5288__auto__,"cognitect.transit/t_cognitect$transit12453");
 }));
 
 /**
- * Positional factory function for cognitect.transit/t_cognitect$transit12451.
+ * Positional factory function for cognitect.transit/t_cognitect$transit12453.
  */
-cognitect.transit.__GT_t_cognitect$transit12451 = (function cognitect$transit$__GT_t_cognitect$transit12451(tag_fn,rep_fn,str_rep_fn,verbose_handler_fn,meta12452){
-return (new cognitect.transit.t_cognitect$transit12451(tag_fn,rep_fn,str_rep_fn,verbose_handler_fn,meta12452));
+cognitect.transit.__GT_t_cognitect$transit12453 = (function cognitect$transit$__GT_t_cognitect$transit12453(tag_fn,rep_fn,str_rep_fn,verbose_handler_fn,meta12454){
+return (new cognitect.transit.t_cognitect$transit12453(tag_fn,rep_fn,str_rep_fn,verbose_handler_fn,meta12454));
 });
 
 
@@ -1093,8 +1093,8 @@ return (new cognitect.transit.t_cognitect$transit12451(tag_fn,rep_fn,str_rep_fn,
  * invoke the provided fns.
  */
 cognitect.transit.write_handler = (function cognitect$transit$write_handler(var_args){
-var G__12411 = arguments.length;
-switch (G__12411) {
+var G__12449 = arguments.length;
+switch (G__12449) {
 case 2:
 return cognitect.transit.write_handler.cljs$core$IFn$_invoke$arity$2((arguments[(0)]),(arguments[(1)]));
 
@@ -1126,7 +1126,7 @@ var tag_fn__$1 = cognitect.transit.fn_or_val(tag_fn);
 var rep_fn__$1 = cognitect.transit.fn_or_val(rep_fn);
 var str_rep_fn__$1 = cognitect.transit.fn_or_val(str_rep_fn);
 var verbose_handler_fn__$1 = cognitect.transit.fn_or_val(verbose_handler_fn);
-return (new cognitect.transit.t_cognitect$transit12451(tag_fn__$1,rep_fn__$1,str_rep_fn__$1,verbose_handler_fn__$1,cljs.core.PersistentArrayMap.EMPTY));
+return (new cognitect.transit.t_cognitect$transit12453(tag_fn__$1,rep_fn__$1,str_rep_fn__$1,verbose_handler_fn__$1,cljs.core.PersistentArrayMap.EMPTY));
 }));
 
 (cognitect.transit.write_handler.cljs$lang$maxFixedArity = 4);
