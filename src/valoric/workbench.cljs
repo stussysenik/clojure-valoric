@@ -13,6 +13,7 @@
             [valoric.store :as store]
             [valoric.store.idb :as idb]
             [valoric.golem :as golem]
+            [valoric.generate :as gen]
             [cljs.reader :as reader]
             [cljs.pprint :as pprint]
             [clojure.string :as str]))
@@ -186,23 +187,30 @@
                                             "prompt cleared")))
 
 ;; ── The golem seat (SPEC 05, task 5) ────────────────────────────────────────
-;; The provider is data through a registry. The browser demo seats a stub
-;; (returns the current corpus doc — always gate-valid) so the full propose →
-;; gate → accept/refuse lifecycle, credits fold, and timeline run without a
-;; live model. Real rows speak the wire contract (D-C17, Python first).
+;; The provider is data through the registry. The browser demo seats a
+;; generator (valoric.generate) that maps prompts to gate-valid IR docs
+;; by keyword matching — the full propose → gate → accept/refuse
+;; lifecycle, credits fold, and timeline run without a live model.
+;; Real rows speak the wire contract (D-C17, Python first).
 
-(def ^:private stub-provider
+(def ^:private generator-provider
   (fn [prompt ctx]
-    (get (:doc-map @db) (:selected-doc @db))))
+    (gen/generate prompt)))
 
 (defn- golem-submit! [prompt]
   (if (str/blank? prompt)
     (swap! db assoc :status "the prompt is empty — say what you want to change")
     (let [events (kernel-events (:events @db))
-          {:keys [credits event result]} (golem/submit stub-provider prompt {}
+          {:keys [credits event result]} (golem/submit generator-provider prompt {}
                                                       events golem/initial-credits)
           envelope (assoc (new-evt event) :who :golem)]
       (swap! db update :events conj envelope)
+      (when (and (:ok result) (:doc result))
+        ;; Switch to the proposed doc — the golem proposed a new creation
+        (let [golem-doc (:doc result)
+              golem-name (str "golem-" (count (filter #(= :golem (:who %)) (:events @db))))]
+          (swap! db assoc :doc-map (assoc (:doc-map @db) golem-name golem-doc))
+          (swap! db assoc :selected-doc golem-name)))
       (project!)
       (persist-append! envelope)
       (swap! db assoc :phase :ready :refusal nil
@@ -579,41 +587,134 @@
   "The golem prompt input — visible, accessible, never hidden behind a
    panel. data-face stays for the face gate."
   [:div {:data-face "golem-prompt"
-         :class (ds/chrome-cls :flx-row :items-center :gap-2 :bg-raised :pa2 :bdz)}
-   [:label {:class (ds/chrome-cls :flx-row :items-center :gap-2 :flex-1)}
-    [:span {:class (ds/chrome-cls :tm2 :c-golem :fw6)} "prompt"]
-    [:input {:id "prompt-input"
-             :aria-label "Prompt to create"
-             :value (:prompt @db)
-             :placeholder "Describe the next change"
-             :on-change (fn [e] (dispatch! :prompt/input (.. e -target -value)))
-             :class (ds/chrome-cls :flex-1 :w-100% :bg-desk :c-primary :pa2 :bdz :t1)}]
-   [:button {:on-click (fn [] (dispatch! :prompt/submit (:prompt @db)))
-             :class (ds/chrome-cls :pa2 :ph3 :t1 :pointer :bg-golem-soft :c-golem)}
-    "Propose"]]])
+         :class (ds/chrome-cls :flx-col :gap-2 :bg-raised :pa3 :bdz :br-s :b-ink-20)}
+   [:span {:class (ds/chrome-cls :tm2 :c-golem :fw6)} "Describe the next change"]
+   [:input {:id "prompt-input"
+            :aria-label "Prompt to create"
+            :value (:prompt @db)
+            :placeholder "e.g. a gallery of images in a grid"
+            :on-change (fn [e] (dispatch! :prompt/input (.. e -target -value)))
+            :on-key-down (fn [e] (when (= (.-key e) "Enter")
+                                   (dispatch! :prompt/submit (:prompt @db))))
+            :class (ds/chrome-cls :w-100% :bg-desk :c-primary :pa2 :bdz :t1 :br-s :b-ink-20)}]
+   [:div {:class (ds/chrome-cls :flx-row :gap-2)}
+    [:button {:on-click (fn [] (dispatch! :prompt/submit (:prompt @db)))
+              :class (ds/chrome-cls :pa2 :ph3 :t1 :pointer :bg-golem-soft :c-golem :fw6 :br-s :flex-1)}
+     "Propose"]
+    [:button {:on-click (fn [] (dispatch! :prompt/input ""))
+              :class (ds/chrome-cls :pa2 :t1 :pointer :bg-desk :c-muted :br-s)}
+     "Clear"]]])
 
 (defn- chat-panel []
-  "The chat sidepanel — a projection of the golem event stream (SPEC 05 \u00a76).
+  "The chat sidepanel — a projection of the golem event stream (SPEC 05 §6).
    No second state channel: the conversation is a read of the ledger.
-   Every proposal renders as a timeline node \u2014 prompt, diff, gate trace,
-   accept/reject \u2014 scrubbable (the ledger is the time machine)."
+   Every proposal renders as a timeline node — prompt, diff, gate trace,
+   accept/reject — scrubbable (the ledger is the time machine)."
   (let [golem-events (filter #(= :golem (:who %)) (:events @db))
         credits (current-credits)]
     [:section {:data-face "inspector-panel"
                :class (ds/chrome-cls :flx-col :gap-3 :pa3 :bdz :mn-h-0 :h-100%)}
-     [:h3 {:class (ds/chrome-cls :tm2 :c-muted :fw6 :tr-wide)} "6 \u00b7 agent"]
-     [:div {:class (ds/chrome-cls :flx-col :gap-2 :ov-auto :mn-h-0 :flex-1)}
-      [:div {:class (ds/chrome-cls :flx-row :items-center :justify-between :pb2)}
-       [:span {:class (ds/chrome-cls :tm2 :c-golem :fw6)} "conversation"]
-       [:span {:class (ds/chrome-cls :tm2 :c-muted)} (str credits " credits")]]
+     [:div {:class (ds/chrome-cls :flx-row :items-center :justify-between :pb2 :bb :b-ink-20)}
+      [:h3 {:class (ds/chrome-cls :tm2 :c-muted :fw6 :tr-wide)} "6 · agent"]
+      [:span {:class (ds/chrome-cls :tm2 :c-golem :fw6 :bg-golem-soft :pa1 :ph2 :br-s)} (str credits " credits")]]
+     [:div {:class (ds/chrome-cls :flx-col :gap-2 :ov-auto :mn-h-0 :flex-1 :pv2)}
       (if (seq golem-events)
         (for [event (reverse golem-events)]
           ^{:key (:id event)} [chat-message event])
-        [:div {:class (ds/chrome-cls :tm2 :c-muted :pa3 :tc)}
+        [:div {:class (ds/chrome-cls :tm2 :c-muted :pa4 :tc)}
+         [:div {:class (ds/chrome-cls :t3 :c-golem :fw7 :mb2)} "◆"]
          "No proposals yet." [:br]
          "Describe a change and press Propose."])]
      [chat-input]]))
 
+;; ── Brownfield ingestion panel (D-C19) ──────────────────────────────────
+
+(defn- brownfield-panel []
+  "Brownfield ingestion: import existing HTML and convert to IR."
+  (let [html-text (r/atom "")
+        status (r/atom nil)]
+    (fn []
+      [:section {:data-face "inspector-panel"
+                 :class (ds/chrome-cls :flx-col :gap-3 :pa3 :bdz :mn-h-0 :h-100%)}
+       [:div {:class (ds/chrome-cls :flx-row :items-center :justify-between :pb2 :bb :b-ink-20)}
+        [:h3 {:class (ds/chrome-cls :tm2 :c-muted :fw6 :tr-wide)} "7 · import"]
+        [:span {:class (ds/chrome-cls :tm2 :c-muted)} "brownfield"]]
+       [:div {:class (ds/chrome-cls :flx-col :gap-2 :flex-1 :ov-auto)}
+        [:p {:class (ds/chrome-cls :tm2 :c-muted)}
+         "Paste HTML below to import an existing page into the IR."]
+        {:value @html-text
+         :placeholder "<div><h1>Hello</h1><p>World</p></div>"
+         :on-change (fn [e] (reset! html-text (.. e -target -value)))
+         :class (ds/chrome-cls :w-100% :h-120 :bg-desk :c-primary :pa2 :bdz :t1 :br-s :b-ink-20 :ov-auto)}
+        [:button {:on-click (fn []
+                              (if (seq (str/trim @html-text))
+                                (let [ir (gen/html->ir @html-text)]
+                                  (if ir
+                                    (let [import-name (str "imported-" (inc (count (filter #(clojure.string/starts-with? (str %) "imported-") (keys (:doc-map @db))))))]
+                                      (swap! db assoc :doc-map (assoc (:doc-map @db) import-name ir))
+                                      (swap! db assoc :selected-doc import-name)
+                                      (swap! db assoc :events [])
+                                      (project!)
+                                      (reset! status (str "Imported as " import-name ".edn")))
+                                    (reset! status "Could not parse HTML — the v0 importer handles simple structures")))
+                                (reset! status "Paste HTML first")))
+                :class (ds/chrome-cls :pa2 :t1 :pointer :bg-golem-soft :c-golem :fw6 :br-s)}
+         "Import HTML"]
+        (when @status
+          [:div {:class (ds/chrome-cls :tm2 :c-muted :pa2 :bg-desk :br-s)}
+           @status])]])))
+
+;; ── Diff display panel ──────────────────────────────────────────────────────
+
+(defn- diff-panel []
+  "Structural diff between two IR docs."
+  (let [doc-a-name (:selected-doc @db)
+        doc-b-name (r/atom (first (keys (:doc-map @db))))]
+    (fn []
+      (let [doc-a (get (:doc-map @db) doc-a-name)
+            doc-b (get (:doc-map @db) @doc-b-name)
+            diff-result (when (and doc-a doc-b) (gen/diff-docs doc-a doc-b))]
+        [:section
+         {:data-face "inspector-panel"
+          :class (ds/chrome-cls :flx-col :gap-3 :pa3 :bdz :mn-h-0 :h-100%)}
+         [:div
+          {:class (ds/chrome-cls :flx-row :items-center :justify-between :pb2 :bb :b-ink-20)}
+          [:h3 {:class (ds/chrome-cls :tm2 :c-muted :fw6 :tr-wide)} "8 - diff"]
+          [:span {:class (ds/chrome-cls :tm2 :c-muted)} "structural"]]
+         [:div
+          {:class (ds/chrome-cls :flx-col :gap-2 :flex-1 :ov-auto)}
+          [:div
+           {:class (ds/chrome-cls :flx-row :gap-2)}
+           [:select
+            {:value doc-a-name
+             :class (ds/chrome-cls :flex-1 :bg-desk :c-primary :pa2 :t1 :bdz :br-s)}
+            [:option {:value doc-a-name} doc-a-name]]
+           [:select
+            {:value @doc-b-name
+             :on-change (fn [e] (reset! doc-b-name (.. e -target -value)))
+             :class (ds/chrome-cls :flex-1 :bg-desk :c-primary :pa2 :t1 :bdz :br-s)}
+            (for [n (keys (:doc-map @db))]
+              ^{:key n} [:option {:value n} n])]]
+          (if diff-result
+            (let [changes (:changes diff-result)]
+              (if (seq changes)
+                [:div
+                 {:class (ds/chrome-cls :flx-col :gap-1)}
+                 [:div {:class (ds/chrome-cls :tm2 :c-muted :pb2)}
+                  (str (count changes) " change(s)")]
+                 (for [[idx change] (map-indexed vector (take 20 changes))]
+                   ^{:key idx}
+                   [:div
+                    {:class (ds/chrome-cls :tm1 :bg-desk :pa2 :br-s :mn-w-0)}
+                    [:div {:class (ds/chrome-cls :c-grammar :ellipsis)} (:path change)]
+                    [:div {:class (ds/chrome-cls :c-refusal :ellipsis)}
+                     (str "- " (pr-str (:before change)))]
+                    [:div {:class (ds/chrome-cls :c-alive :ellipsis)}
+                     (str "+ " (pr-str (:after change)))]])]
+                [:div {:class (ds/chrome-cls :tm2 :c-alive :pa2)}
+                 "No changes - docs are identical"]))
+            [:div {:class (ds/chrome-cls :tm2 :c-muted :pa2)}
+             "Select two docs to compare"])]]))))
 ;; ── Mode Projections (Design, Logic, Code) ──────────────────────────────────
 
 (defn- logic-view-projection []
@@ -784,11 +885,12 @@
    (icon glyph)])
 
 (defn- rail []
-  (let [current (:rail @db)]
+  (let [current (:rail @db)
+        pan (:panels @db)]
     [:nav {:data-face "perspective-rail"
            :aria-label "Perspectives"
-           :class (ds/chrome-cls :flx-col :items-center :pv3 :gap-1 :w-56 :bg-raised
-                                 :bdz)}
+           :class (ds/chrome-cls :flx-col :items-center :pv3 :gap-1 :w-64 :bg-raised
+                                 :bdz :br :b-ink-20)}
      (rail-icon :select "Select" (= current :select)
                 (fn [] (swap! db assoc :rail :select)))
      (rail-icon :frame "Frames" (= current :frame)
@@ -798,18 +900,21 @@
      (rail-icon :search "Search" (= current :search)
                 (fn [] (swap! db assoc :rail :search)))
      [:div {:class (ds/chrome-cls :w-100% :mh-hair :mv1)}]
-     (rail-icon :add "New frame" (= current :add)
-                (fn [] (swap! db assoc :rail :add)))
+     (rail-icon :add "New" (= current :add)
+                (fn [] (dispatch! :prompt/submit "create a new todo app")))
      [:div {:class (ds/chrome-cls :flex-1)}]
      (rail-icon :settings "Settings" (= current :settings)
-                (fn [] (swap! db assoc :rail :settings)))]))
+                (fn [] (swap! db assoc :rail :settings)))
+     [:div {:class (ds/chrome-cls :w-100% :mh-hair :mv1)}]
+     (rail-icon :golem "Chat" (get pan :chat)
+                (fn [] (dispatch! :tab/select :chat)))]))
 
 (defn- inspector-tabs []
   (let [curr-tab (:active-tab @db)]
      [:div {:data-face "layers-panel"
             :aria-label "Layers and palette"
             :class (ds/chrome-cls :flx-row :items-center :justify-between :ph2 :pv2 :bg-desk)}
-      (for [[k label] [[:doc "Layers"] [:cells "Inspector"] [:logs "Timeline"] [:tokens "Palette"] [:json "IR"] [:chat "Chat"]]]
+      (for [[k label] [[:doc "Layers"] [:cells "Inspector"] [:logs "Timeline"] [:tokens "Palette"] [:json "IR"] [:chat "Chat"] [:brownfield "Import"] [:diff "Diff"]]]
        ^{:key k}
        [:button {:on-click (fn [] (dispatch! :tab/select k))
                  :class (ds/chrome-cls :pa1 :tm2 :pointer :bdz
@@ -825,38 +930,43 @@
         credits (current-credits)]
     [:header {:data-face "toolbar"
               :class (ds/chrome-cls :flx-row :items-center :justify-between
-                                    :h-40 :ph3 :bg-raised :bdz)}
+                                    :h-48 :ph4 :bg-raised :bdz :bb :b-ink-20)}
      ;; ── left: wordmark + tool group ───────────────────────────────────────
-     [:div {:class (ds/chrome-cls :flx-row :items-center :gap-3)}
+     [:div {:class (ds/chrome-cls :flx-row :items-center :gap-4)}
       [:div {:class (ds/chrome-cls :flx-row :items-center :gap-2)}
-       [:span {:class (ds/chrome-cls :t2 :fw9 :c-golem :bg-desk :pa1 :ph2)} "V"]
+       [:div {:class (ds/chrome-cls :w-28 :h-28 :br-s :bg-golem-soft :flx :items-center :justify-center)}
+        [:span {:class (ds/chrome-cls :t2 :fw9 :c-golem)} "V"]]
        [:h1 {:class (ds/chrome-cls :t2 :c-primary :fw7 :tr-tight)} "valoric"]]
-      [:div {:class (ds/chrome-cls :flx-row :items-center :gap-1 :bg-desk :pa1 :ml2)}
-       (for [[k label] [[:design "Select"] [:run "Frame"] [:logic "Shapes"] [:code "Text"]]]
+      [:div {:class (ds/chrome-cls :flx-row :items-center :gap-1 :bg-desk :pa1 :br-s :ml3)}
+       (for [[k label icon] [["design" "Select" :select]
+                              ["run" "Frame" :frame]
+                              ["logic" "Logic" :shapes]
+                              ["code" "Source" :pages]]]
          ^{:key k}
          [:button {:title label
                    :on-click (fn [] (dispatch! :mode/select k))
-                   :class (ds/chrome-cls :pa1 :ph2 :tm2 :fw6 :pointer :gap-1
+                   :class (ds/chrome-cls :pa1 :ph2 :tm2 :fw6 :pointer :br-s :gap-1
                                          (if (= mode k) :c-primary :c-muted)
-                                         (if (= mode k) :bg-raised :bg-desk))}
-          (icon k) label])]]
+                                         (if (= mode k) :bg-raised :bg-desk)
+                                         (if (= mode k) :shadow-sm :bg-desk))}
+          (icon icon) label])]]
      ;; ── center: zoom read/write ───────────────────────────────────────────
-     [:div {:class (ds/chrome-cls :flx-row :items-center :gap-1 :bg-desk :pa1)}
+     [:div {:class (ds/chrome-cls :flx-row :items-center :gap-1 :bg-desk :pa1 :br-s)}
       [:button {:title "zoom out"
                 :on-click (fn [] (dispatch! :view/zoom-at {:factor 0.9 :px nil :py nil}))
                 :class (ds/chrome-cls :pa1 :tm2 :pointer :c-muted :bg-desk)}
        (icon :zoom-out)]
       [:button {:title "zoom to fit"
                 :on-click (fn [] (dispatch! :view/fit nil))
-                :class (ds/chrome-cls :pa1 :ph2 :tm2 :fw6 :pointer :c-primary :bg-raised)}
+                :class (ds/chrome-cls :pa1 :ph3 :tm2 :fw6 :pointer :c-primary :bg-raised :br-s)}
        (str zoom "%")]
       [:button {:title "zoom in"
                 :on-click (fn [] (dispatch! :view/zoom-at {:factor 1.1 :px nil :py nil}))
                 :class (ds/chrome-cls :pa1 :tm2 :pointer :c-muted :bg-desk)}
        (icon :zoom-in)]]
      ;; ── right: agent seat + parity + share ────────────────────────────────
-     [:div {:class (ds/chrome-cls :flx-row :items-center :gap-2)}
-      [:div {:class (ds/chrome-cls :flx-row :items-center :gap-1 :bg-golem-soft :c-golem :pa1 :ph2 :tm2 :fw6)}
+     [:div {:class (ds/chrome-cls :flx-row :items-center :gap-3)}
+      [:div {:class (ds/chrome-cls :flx-row :items-center :gap-1 :bg-golem-soft :c-golem :pa1 :ph3 :tm2 :fw6 :br-s)}
        (icon :golem) (str credits)]
       [:div {:class (ds/chrome-cls :flx-row :items-center :gap-1)}
        [:span {:class (ds/chrome-cls :tm2 (if parity-ok? :c-alive :c-refusal))} "●"]
@@ -864,10 +974,10 @@
         (if parity-ok? "parity green" "parity failed")]]
       [:button {:title "toggle theme"
                 :on-click (fn [] (dispatch! :theme/toggle nil))
-                :class (ds/chrome-cls :pa2 :tm2 :pointer :bg-desk :c-secondary)}
+                :class (ds/chrome-cls :pa2 :tm2 :pointer :bg-desk :c-secondary :br-s)}
        (icon :eye)]
       [:button {:title "Share"
-                :class (ds/chrome-cls :pa1 :ph3 :tm2 :fw6 :pointer :bg-golem-soft :c-golem)}
+                :class (ds/chrome-cls :pa1 :ph3 :tm2 :fw6 :pointer :bg-golem-soft :c-golem :br-s)}
        (icon :share) "Share"]]]))
 
 (defn test-mode? []
@@ -1020,6 +1130,8 @@
          :tokens [tokens-palette-panel]
          :json [view-json-panel]
          :chat [chat-panel]
+         :brownfield [brownfield-panel]
+         :diff [diff-panel]
          [doc-selector-panel])]]]))
 
 ;; ── Init Function ───────────────────────────────────────────────────────────

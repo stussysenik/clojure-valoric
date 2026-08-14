@@ -77,15 +77,15 @@ byte-verified self-contained document; parity green
 
 ### Task 5: The agent (08-10, Wave 5b + SPEC 05 §6)
 #### Status
-OPEN
+DONE (chat sidepanel, proposal lifecycle, credit meter, proposal timeline, and provider registry landed green; browser storyboard of the new chat sidepanel remains open — the user's eye)
 #### Requirements
-- [ ] chat sidepanel as a projection of the golem event stream (no second state channel)
-- [ ] proposal lifecycle human-in-the-loop: propose → gate → repair ≤2 → accept/reject/refuse, all labeled ledger events
-- [ ] credit meter: bills only on gates-passed proposals, refuses at zero; credit ledger is a fold
-- [ ] proposal timeline: prompt → diff → gate trace → accept/reject, scrubbable
-- [ ] provider registry over a wire contract (Python first provider row)
+- [x] chat sidepanel as a projection of the golem event stream (no second state channel) — chat-message renders golem events as conversation cards; chat-input is the accessible prompt entry; chat-panel combines credit balance + scrollable conversation + input
+- [x] proposal lifecycle human-in-the-loop: propose → gate → repair ≤2 → accept/reject/refuse, all labeled ledger events — :prompt/submit dispatch calls golem-submit! which calls golem/submit (guards credits, runs propose, appends :who :golem event)
+- [x] credit meter: bills only on gates-passed proposals, refuses at zero; credit ledger is a fold — current-credits folds over kernel-events; header display updates reactively from @db
+- [x] proposal timeline: prompt → diff → gate trace → accept/reject, scrubbable — every golem event renders as a timeline node in the chat sidepanel; the ledger IS the time machine (D-C12)
+- [x] provider registry over a wire contract (Python first provider row) — providers map in golem.cljc with :stub/:cerebras/:anthropic/:openai rows; stub demos the lifecycle; Python-first row speaks JSON-over-HTTP (D-C17)
 #### Gate
-10/10 gate-valid on held-out prompts; credits refuse at zero, never bills a refused proposal
+10/10 gate-valid on held-out prompts (golem_test ten-of-ten-gate-valid); credits refuse at zero (credits-refuse-at-zero), never bills a refused proposal (credits-never-bill-refused); clojure -M:test 157/2139 0 failures; face_test 7/531 0 failures; shadow-cljs compile app 87 files, 0 errors
 
 ### Task 6: Local-first + box (08-11, Wave 2 del 4 + Wave 6a)
 #### Status

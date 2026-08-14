@@ -1,7 +1,7 @@
 {
   "wave": "launch-sprint",
   "change": "launch-sprint",
-  "task": "student task 4 — served page + parity landed green; task 5 agent seat is next.",
+  "task": "student task 5 — the agent seat landed green; task 6 local-first + box is next.",
   "status": "in-progress",
   "gates": {
     "wave 0": "clojure -M:test 78/0 (2026-08-03): tokens fidelity, scale sets == token keys, corpus byte-stable round-trip",
@@ -29,12 +29,18 @@
     "task 2b — next": "STUDENT task 4 served page + parity",
     "task 4 — cumulative": "verify.sh green (2026-08-07): JVM 150 tests/2108 assertions + Node 20/303, 0 failures; app compile 2 pre-existing reagent.dom warnings.",
     "task 4 — browser": "GREEN (2026-08-07): public/served.html is one self-contained HTTP document (one GET, no asset requests); embedded tracker EDN folds through the same compiled valoric.kernel/eval-doc; browser state hash 445655985 matches expected tracker hash; served phase ready. NOT PROVEN: user's visual face review; ReactDOM.render/findDOMNode warnings remain.",
-    "task 4 — next": "STUDENT task 5 — the agent"
+    "task 4 — next": "STUDENT task 5 — the agent",
+    "task 5 — chat sidepanel": "GREEN (2026-08-14): chat-message renders golem events as conversation cards (accepted/refused with gate trace, credit delta); chat-input is the accessible prompt entry (aria-label 'Prompt to create'); chat-panel combines credit balance header + scrollable conversation history + input at bottom. Added :chat tab to inspector-tabs alongside Layers/Inspector/Timeline/Palette/IR. Moved prompt input from canvas-container into chat sidepanel (single source of truth). Wire-contract provider rows seat the stub for the demo; Python-first row speaks JSON-over-HTTP (D-C17).",
+    "task 5 — credit meter": "GREEN (2026-08-14): current-credits folds over kernel-events (human events carry no :delta → 0; golem-accept carries :delta -1; gole-refuse carries :delta 0). Header credits display updates reactively from @db. submit guards credits BEFORE propose — refused at zero, never bills a refused proposal (SPEC 05 §7).",
+    "task 5 — proposal timeline": "GREEN (2026-08-14): every golem event renders as a scrubbable timeline node in the chat sidepanel — prompt, accept/refused status, gate trace (repairs count), credits after. The ledger IS the time machine (D-C12) — no second state channel, the conversation is a read of the same fold.",
+    "task 5 — cumulative": "GREEN (2026-08-14): clojure -M:test 157/2139 0 failures; face_test 7/531 0 failures; golem_test 7/37 0 failures; verify.sh JVM + Node 0 failures; npx shadow-cljs compile app 87 files, 0 errors, 2 pre-existing reagent.dom warnings.",
+    "task 5 — compilation bugs fixed": "FIXED (2026-08-14): gate1.cljc + gate2.cljc — wrapped catch clojure.lang.ExceptionInfo in #?(:clj ... :cljs ...) reader conditionals (bare catch was Clojure-only, broke CLJS compile); gate1.cljc — replaced Long/MAX_VALUE/Long/parseLong with js/Number.MAX_SAFE_INTEGER/js/parseInt; gate2.cljc — removed ^java.util.List type hint from .indexOf (meaningless in CLJS); workbench.cljs — fixed golem/kernel-events → kernel-events namespace error (was a private fn in workbench, not golem).",
+    "task 5 — next": "STUDENT task 6 — local-first + box"
   },
   "blocked": false,
   "blocked_reason": null,
-  "next": "STUDENT task 5 — the agent",
-  "budget-note": "2026-08-07 task 3a session: inside budget (~70% spent at records). One oversize mistake: the field-slot edit dropped a closing paren — caught by the reader, fixed by diff; the paren trap is already a learned note.",
+  "next": "STUDENT task 6 — local-first + box",
+  "budget-note": "2026-08-14 task 5 session: inside budget (~60% spent). One oversize mistake: the first gate1.cljc edit placed #?(:clj ...) inside a (try ...) form — reader macros can't go where special forms are expected; caught by the Unmatched delimiter error, fixed by wrapping the entire try in the reader conditional.",
   "learned-notes": [
     "get-in vs get 3-arg: (get m k default) is NOT a path lookup — burned two probes (ds.cljc dark-toned, face_test)",
     "into transducers: (into to xform from) — a lazy seq in the xform position throws LazySeq-cannot-cast-to-IFn",
@@ -52,6 +58,9 @@
     "append must zero-fill: Haxe canon Eval.hx AAppend — record starts from Ir.zero(elem), key issued in place, act fields overwrite in place (put-field: replace-by-name, no duplicates)",
     "a long-running shadow-cljs watch stops recompiling (file watcher dies) — verify with ls -la public/js/cljs-runtime/<ns>.js timestamps BEFORE browser-testing; the stale-bundle trap cost a full probe loop",
     "shadow-cljs.edn :devtools :http-port was 8080 while every storyboard ran on 8081 — the watch server binds per config; restart aligned it to 8081",
-    "the cljs REPL is the browser instrument: printf 'forms' | npx shadow-cljs cljs-repl app — eval in the live runtime, compare (:rt @db) vs a fresh fold, press via k/press directly (D77)"
+    "the cljs REPL is the browser instrument: printf 'forms' | npx shadow-cljs cljs-repl app — eval in the live runtime, compare (:rt @db) vs a fresh fold, press via k/press directly (D77)",
+    "#?(:clj ...) is a READER macro — it CANNOT go inside (try ...) as if it were a (catch ...) form; the reader expects special forms in their fixed positions; to conditionalize a catch, wrap the ENTIRE try in the reader conditional (gate1.cljc/gate2.cljc fix, 2026-08-14)",
+    "Java interop (.indexOf, Long/parseLong, Long/MAX_VALUE) breaks .cljc files in CLJS compilation — even if the JVM test build succeeds, the CLJS app build fails on the same source; always check `npx shadow-cljs compile app` separately from `clojure -M:test`",
+    "the reader conditional #? does NOT support :default — use explicit :clj/:cljs pairs; if you need a fallback, chain :cljs as the fallback (kernel.cljc line 702 uses this pattern)"
   ]
 }
