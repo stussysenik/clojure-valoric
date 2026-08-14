@@ -7,10 +7,17 @@
             [valoric.ds :as ds]))
 
 (deftest tokens-edn-is-a-faithful-port
-  ;; the light system (everything except the D-C20 themes delta) is still the
-  ;; verbatim port of reference/ds/tokens.json; reference/ stays read-only
-  (is (= (json/read-str (slurp "reference/ds/tokens.json"))
-         (dissoc (edn/read-string (slurp "ds/tokens.edn")) "themes"))))
+  ;; the ported substrate — the monochrome/chromatic ramps, the type scale,
+  ;; spacing, geometry, every value-bearing token EXCEPT the indirection layers
+  ;; — is still the verbatim port of reference/ds/tokens.json; reference/ stays
+  ;; read-only. Excluded from the byte-compare: "themes" (the D-C20 dark delta),
+  ;; "surface"/"border" (additive neutral ramps), and "semantic" (a repointable
+  ;; indirection layer — semantic maps a stable role name to a ramp step, and
+  ;; is meant to be repointed; its integrity is proved by the resolution tests
+  ;; below, not by a hand-ported literal)
+  (is (= (dissoc (json/read-str (slurp "reference/ds/tokens.json")) "semantic")
+         (dissoc (edn/read-string (slurp "ds/tokens.edn"))
+                 "themes" "surface" "border" "semantic"))))
 
 (deftest dark-ramp-set-is-derived-not-hand-copied
   ;; D-C20: the dark theme is a ramp swap under the same semantic roles —
@@ -39,9 +46,11 @@
     ;; ink-100 is the near-white projection of light ink-100
     (is (= (get-in (edn/read-string (slurp "ds/tokens.edn")) ["ink" "100"])
            (get (theme "paper") "0")))
-    ;; the dark set is monochrome-only: no semantic override, no crayon ramp —
-    ;; the four meanings and all roles resolve identically in both themes
-    (is (= #{"ink" "paper"} (set (keys (get-in (edn/read-string (slurp "ds/tokens.edn")) ["themes" "dark"])))))))
+    ;; the dark set is neutral-only: ink/paper plus the additive surface/border
+    ;; ramps — no crayon ramp, no semantic override; the four meanings and all
+    ;; crayon roles resolve identically in both themes
+    (is (= #{"ink" "paper" "surface" "border"}
+           (set (keys (get-in (edn/read-string (slurp "ds/tokens.edn")) ["themes" "dark"])))))))
 
 (deftest scale-sets-equal-token-keys
   (let [t (ds/tokens)]

@@ -568,10 +568,14 @@
   (try
     (app doc)
     {:ok true :doc doc}
-    (catch clojure.lang.ExceptionInfo e
+    #?(:clj (catch clojure.lang.ExceptionInfo e
       (if (:path (ex-data e))
         {:ok false :errors [(select-keys (ex-data e) [:gate :path :msg])]}
-        (throw e)))))
+        (throw e)))
+      :cljs (catch ExceptionInfo e
+      (if (:path (ex-data e))
+        {:ok false :errors [(select-keys (ex-data e) [:gate :path :msg])]}
+        (throw e)))))))
 
 (defn render-error
   "The refusal's human line: at <path>: <msg>."

@@ -1,8 +1,8 @@
 goog.provide('valoric.canvas2d');
 valoric.canvas2d.backend_kinds = new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 1, [new cljs.core.Keyword(null,"canvas2d","canvas2d",986037189),null], null), null);
 valoric.canvas2d.color = (function valoric$canvas2d$color(e,spec){
-var fexpr__22401 = new cljs.core.Keyword(null,"color","color",1011675173).cljs$core$IFn$_invoke$arity$1(e);
-return (fexpr__22401.cljs$core$IFn$_invoke$arity$1 ? fexpr__22401.cljs$core$IFn$_invoke$arity$1(spec) : fexpr__22401.call(null,spec));
+var fexpr__20246 = new cljs.core.Keyword(null,"color","color",1011675173).cljs$core$IFn$_invoke$arity$1(e);
+return (fexpr__20246.cljs$core$IFn$_invoke$arity$1 ? fexpr__20246.cljs$core$IFn$_invoke$arity$1(spec) : fexpr__20246.call(null,spec));
 });
 valoric.canvas2d.node_color = (function valoric$canvas2d$node_color(e,node,key,fallback){
 return valoric.canvas2d.color(e,(function (){var or__5002__auto__ = cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(node,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["style",key], null));
@@ -54,24 +54,24 @@ return (0);
 }
 });
 valoric.canvas2d.fill_command = (function valoric$canvas2d$fill_command(e,node,color){
-var map__22402 = new cljs.core.Keyword(null,"rect","rect",-108902628).cljs$core$IFn$_invoke$arity$1(node);
-var map__22402__$1 = cljs.core.__destructure_map(map__22402);
-var x = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22402__$1,new cljs.core.Keyword(null,"x","x",2099068185));
-var y = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22402__$1,new cljs.core.Keyword(null,"y","y",-1757859776));
-var w = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22402__$1,new cljs.core.Keyword(null,"w","w",354169001));
-var h = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22402__$1,new cljs.core.Keyword(null,"h","h",1109658740));
+var map__20249 = new cljs.core.Keyword(null,"rect","rect",-108902628).cljs$core$IFn$_invoke$arity$1(node);
+var map__20249__$1 = cljs.core.__destructure_map(map__20249);
+var x = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20249__$1,new cljs.core.Keyword(null,"x","x",2099068185));
+var y = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20249__$1,new cljs.core.Keyword(null,"y","y",-1757859776));
+var w = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20249__$1,new cljs.core.Keyword(null,"w","w",354169001));
+var h = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20249__$1,new cljs.core.Keyword(null,"h","h",1109658740));
 return new cljs.core.PersistentArrayMap(null, 7, [new cljs.core.Keyword(null,"op","op",-1882987955),new cljs.core.Keyword(null,"fill-rect","fill-rect",185815096),new cljs.core.Keyword(null,"x","x",2099068185),x,new cljs.core.Keyword(null,"y","y",-1757859776),y,new cljs.core.Keyword(null,"w","w",354169001),w,new cljs.core.Keyword(null,"h","h",1109658740),h,new cljs.core.Keyword(null,"color","color",1011675173),color,new cljs.core.Keyword(null,"radius","radius",-2073122258),valoric.canvas2d.radius_of(e,node,h)], null);
 });
 valoric.canvas2d.text_command = (function valoric$canvas2d$text_command(var_args){
 var args__5732__auto__ = [];
-var len__5726__auto___22415 = arguments.length;
-var i__5727__auto___22416 = (0);
+var len__5726__auto___20294 = arguments.length;
+var i__5727__auto___20295 = (0);
 while(true){
-if((i__5727__auto___22416 < len__5726__auto___22415)){
-args__5732__auto__.push((arguments[i__5727__auto___22416]));
+if((i__5727__auto___20295 < len__5726__auto___20294)){
+args__5732__auto__.push((arguments[i__5727__auto___20295]));
 
-var G__22417 = (i__5727__auto___22416 + (1));
-i__5727__auto___22416 = G__22417;
+var G__20298 = (i__5727__auto___20295 + (1));
+i__5727__auto___20295 = G__20298;
 continue;
 } else {
 }
@@ -82,15 +82,15 @@ var argseq__5733__auto__ = ((((3) < args__5732__auto__.length))?(new cljs.core.I
 return valoric.canvas2d.text_command.cljs$core$IFn$_invoke$arity$variadic((arguments[(0)]),(arguments[(1)]),(arguments[(2)]),argseq__5733__auto__);
 });
 
-(valoric.canvas2d.text_command.cljs$core$IFn$_invoke$arity$variadic = (function (e,node,text,p__22407){
-var vec__22408 = p__22407;
-var fg = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__22408,(0),null);
-var map__22411 = new cljs.core.Keyword(null,"rect","rect",-108902628).cljs$core$IFn$_invoke$arity$1(node);
-var map__22411__$1 = cljs.core.__destructure_map(map__22411);
-var x = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22411__$1,new cljs.core.Keyword(null,"x","x",2099068185));
-var y = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22411__$1,new cljs.core.Keyword(null,"y","y",-1757859776));
-var w = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22411__$1,new cljs.core.Keyword(null,"w","w",354169001));
-var h = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22411__$1,new cljs.core.Keyword(null,"h","h",1109658740));
+(valoric.canvas2d.text_command.cljs$core$IFn$_invoke$arity$variadic = (function (e,node,text,p__20254){
+var vec__20256 = p__20254;
+var fg = cljs.core.nth.cljs$core$IFn$_invoke$arity$3(vec__20256,(0),null);
+var map__20259 = new cljs.core.Keyword(null,"rect","rect",-108902628).cljs$core$IFn$_invoke$arity$1(node);
+var map__20259__$1 = cljs.core.__destructure_map(map__20259);
+var x = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20259__$1,new cljs.core.Keyword(null,"x","x",2099068185));
+var y = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20259__$1,new cljs.core.Keyword(null,"y","y",-1757859776));
+var w = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20259__$1,new cljs.core.Keyword(null,"w","w",354169001));
+var h = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20259__$1,new cljs.core.Keyword(null,"h","h",1109658740));
 var t = valoric.canvas2d.step_of(e,node);
 return cljs.core.PersistentHashMap.fromArrays([new cljs.core.Keyword(null,"y","y",-1757859776),new cljs.core.Keyword(null,"align","align",1964212802),new cljs.core.Keyword(null,"color","color",1011675173),new cljs.core.Keyword(null,"w","w",354169001),new cljs.core.Keyword(null,"op","op",-1882987955),new cljs.core.Keyword(null,"font","font",-1506159249),new cljs.core.Keyword(null,"h","h",1109658740),new cljs.core.Keyword(null,"x","x",2099068185),new cljs.core.Keyword(null,"text","text",-1790561697)],[(y + (h / (2))),cljs.core.get_in.cljs$core$IFn$_invoke$arity$2(node,new cljs.core.PersistentVector(null, 2, 5, cljs.core.PersistentVector.EMPTY_NODE, ["style","align"], null)),valoric.canvas2d.node_color(e,node,"fg",(function (){var or__5002__auto__ = fg;
 if(cljs.core.truth_(or__5002__auto__)){
@@ -104,15 +104,15 @@ return "ink-100";
 (valoric.canvas2d.text_command.cljs$lang$maxFixedArity = (3));
 
 /** @this {Function} */
-(valoric.canvas2d.text_command.cljs$lang$applyTo = (function (seq22403){
-var G__22404 = cljs.core.first(seq22403);
-var seq22403__$1 = cljs.core.next(seq22403);
-var G__22405 = cljs.core.first(seq22403__$1);
-var seq22403__$2 = cljs.core.next(seq22403__$1);
-var G__22406 = cljs.core.first(seq22403__$2);
-var seq22403__$3 = cljs.core.next(seq22403__$2);
+(valoric.canvas2d.text_command.cljs$lang$applyTo = (function (seq20250){
+var G__20251 = cljs.core.first(seq20250);
+var seq20250__$1 = cljs.core.next(seq20250);
+var G__20252 = cljs.core.first(seq20250__$1);
+var seq20250__$2 = cljs.core.next(seq20250__$1);
+var G__20253 = cljs.core.first(seq20250__$2);
+var seq20250__$3 = cljs.core.next(seq20250__$2);
 var self__5711__auto__ = this;
-return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__22404,G__22405,G__22406,seq22403__$3);
+return self__5711__auto__.cljs$core$IFn$_invoke$arity$variadic(G__20251,G__20252,G__20253,seq20250__$3);
 }));
 
 valoric.canvas2d.line_command = (function valoric$canvas2d$line_command(x1,y1,x2,y2,color){
@@ -120,14 +120,14 @@ return new cljs.core.PersistentArrayMap(null, 6, [new cljs.core.Keyword(null,"op
 });
 valoric.canvas2d.node_commands = (function valoric$canvas2d$node_commands(e,node){
 var k = cljs.core.get.cljs$core$IFn$_invoke$arity$2(node,"k");
-var map__22413 = new cljs.core.Keyword(null,"rect","rect",-108902628).cljs$core$IFn$_invoke$arity$1(node);
-var map__22413__$1 = cljs.core.__destructure_map(map__22413);
-var x = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22413__$1,new cljs.core.Keyword(null,"x","x",2099068185));
-var y = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22413__$1,new cljs.core.Keyword(null,"y","y",-1757859776));
-var w = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22413__$1,new cljs.core.Keyword(null,"w","w",354169001));
-var h = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__22413__$1,new cljs.core.Keyword(null,"h","h",1109658740));
-var kids = cljs.core.mapcat.cljs$core$IFn$_invoke$arity$variadic((function (p1__22412_SHARP_){
-return (valoric.canvas2d.node_commands.cljs$core$IFn$_invoke$arity$2 ? valoric.canvas2d.node_commands.cljs$core$IFn$_invoke$arity$2(e,p1__22412_SHARP_) : valoric.canvas2d.node_commands.call(null,e,p1__22412_SHARP_));
+var map__20276 = new cljs.core.Keyword(null,"rect","rect",-108902628).cljs$core$IFn$_invoke$arity$1(node);
+var map__20276__$1 = cljs.core.__destructure_map(map__20276);
+var x = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20276__$1,new cljs.core.Keyword(null,"x","x",2099068185));
+var y = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20276__$1,new cljs.core.Keyword(null,"y","y",-1757859776));
+var w = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20276__$1,new cljs.core.Keyword(null,"w","w",354169001));
+var h = cljs.core.get.cljs$core$IFn$_invoke$arity$2(map__20276__$1,new cljs.core.Keyword(null,"h","h",1109658740));
+var kids = cljs.core.mapcat.cljs$core$IFn$_invoke$arity$variadic((function (p1__20275_SHARP_){
+return (valoric.canvas2d.node_commands.cljs$core$IFn$_invoke$arity$2 ? valoric.canvas2d.node_commands.cljs$core$IFn$_invoke$arity$2(e,p1__20275_SHARP_) : valoric.canvas2d.node_commands.call(null,e,p1__20275_SHARP_));
 }),cljs.core.prim_seq.cljs$core$IFn$_invoke$arity$2([(function (){var or__5002__auto__ = new cljs.core.Keyword(null,"kids","kids",1156670771).cljs$core$IFn$_invoke$arity$1(node);
 if(cljs.core.truth_(or__5002__auto__)){
 return or__5002__auto__;
@@ -141,8 +141,8 @@ return cljs.core.PersistentVector.EMPTY;
 }
 })()], 0));
 var fill = ((cljs.core.contains_QMARK_(new cljs.core.PersistentHashSet(null, new cljs.core.PersistentArrayMap(null, 3, ["grid",null,"each",null,"stack",null], null), null),k))?valoric.canvas2d.fill_command(e,node,valoric.canvas2d.node_color(e,node,"bg","paper-0")):null);
-var leaf = (function (){var G__22414 = k;
-switch (G__22414) {
+var leaf = (function (){var G__20280 = k;
+switch (G__20280) {
 case "text":
 return new cljs.core.PersistentVector(null, 1, 5, cljs.core.PersistentVector.EMPTY_NODE, [valoric.canvas2d.text_command(e,node,cljs.core.get.cljs$core$IFn$_invoke$arity$3(node,"content",""))], null);
 

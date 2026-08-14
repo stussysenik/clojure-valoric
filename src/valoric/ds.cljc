@@ -350,6 +350,14 @@
               :when (contains? #{"ink" "paper"} (ramp-of role))]
           {:class cls :props {prop (dark-hex-of role)}
            :src ["semantic" role] :scope dark-scope})
+        dark-surface-rules
+        ;; surface/border roles (bg-desk, bg-raised) are theme-dependent too, but
+        ;; their ramps fall outside the ink/paper filter above — resolve them
+        ;; through themes.dark.surface / themes.dark.border explicitly
+        (for [[cls [prop role]] roles
+              :when (contains? #{"surface" "border"} (ramp-of role))]
+          {:class cls :props {prop (dark-hex-of role)}
+           :src ["semantic" role] :scope dark-scope})
         radius-rules
         (for [[cls k] radius]
           {:class cls :props {"border-radius" (if (= k "full") "999px" (px (get-in t ["radius" k])))}
@@ -449,7 +457,7 @@
               [pfx prop] [["w" "width"] ["h" "height"]]]
           {:class (str pfx "-" n) :props {prop (px n)}
            :src ["workbench" (str pfx)]})]
-    (concat spacing typed toned role-rules dark-toned dark-role-rules
+    (concat spacing typed toned role-rules dark-toned dark-role-rules dark-surface-rules
             radius-rules elev-rules hl-rule root-vars
             stroke-rules motion-rules measure-rules weight-rules track-rules
             serif-rule layout-primitives

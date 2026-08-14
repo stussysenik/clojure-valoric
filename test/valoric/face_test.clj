@@ -107,10 +107,10 @@
       (testing region
         (is (str/includes? src (str ":data-face \"" region "\""))
             "the reference shell anatomy is named in the DOM")))
-    (testing "the rail exposes the four locked perspectives"
-      (doseq [label ["Design" "Logic" "Motion" "Publish"]]
+    (testing "the rail exposes the tool palette (Select/Frames/Pages/Search/New/Settings)"
+      (doseq [label ["Select" "Frames" "Pages" "Search" "New frame" "Settings"]]
         (is (str/includes? src (str "\"" label "\""))
-            (str "missing perspective: " label))))
+            (str "missing rail tool: " label))))
     (testing "the prompt is not hidden behind a panel"
       (is (str/includes? src ":aria-label \"Prompt to create\"")
           "prompt control needs an accessible name"))

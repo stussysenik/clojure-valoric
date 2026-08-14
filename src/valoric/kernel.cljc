@@ -778,6 +778,12 @@
                   next-rt (step rt next-now)]
               (recur (rest evts) next-rt))
 
+            ;; Golem events (SPEC 05) — provenance markers, not runtime ops.
+            ;; They carry :who :golem in the envelope; the kernel fold passes
+            ;; through them so the single ledger stays the one state channel.
+            (:golem-propose :golem-accept :golem-refuse)
+            (recur (rest evts) rt)
+
             (throw (ex-info "unknown event op" {:evt evt}))))))))
 
 (defn- field-slot [rt nid slot item]
