@@ -26,11 +26,11 @@ var calls = (1);
 var trace = cljs.core.PersistentVector.EMPTY;
 var last_error = null;
 while(true){
-var ctx_SINGLEQUOTE_ = (function (){var G__31588 = ctx;
+var ctx_SINGLEQUOTE_ = (function (){var G__39151 = ctx;
 if(cljs.core.truth_(last_error)){
-return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__31588,new cljs.core.Keyword(null,"gate-error","gate-error",1332545427),last_error);
+return cljs.core.assoc.cljs$core$IFn$_invoke$arity$3(G__39151,new cljs.core.Keyword(null,"gate-error","gate-error",1332545427),last_error);
 } else {
-return G__31588;
+return G__39151;
 }
 })();
 var doc = (provider.cljs$core$IFn$_invoke$arity$2 ? provider.cljs$core$IFn$_invoke$arity$2(prompt,ctx_SINGLEQUOTE_) : provider.call(null,prompt,ctx_SINGLEQUOTE_));
@@ -41,12 +41,12 @@ return new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"ok
 if((calls >= max_calls)){
 return new cljs.core.PersistentArrayMap(null, 4, [new cljs.core.Keyword(null,"ok","ok",967785236),false,new cljs.core.Keyword(null,"reason","reason",-2070751759),new cljs.core.Keyword(null,"repairs-exhausted","repairs-exhausted",-1401307686),new cljs.core.Keyword(null,"calls","calls",-433802344),calls,new cljs.core.Keyword(null,"trace","trace",-1082747415),cljs.core.conj.cljs$core$IFn$_invoke$arity$2(trace,new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"calls","calls",-433802344),calls,new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.first(new cljs.core.Keyword(null,"errors","errors",-908790718).cljs$core$IFn$_invoke$arity$1(g))], null))], null);
 } else {
-var G__31591 = (calls + (1));
-var G__31592 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(trace,new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"calls","calls",-433802344),calls,new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.first(new cljs.core.Keyword(null,"errors","errors",-908790718).cljs$core$IFn$_invoke$arity$1(g))], null));
-var G__31593 = cljs.core.first(new cljs.core.Keyword(null,"errors","errors",-908790718).cljs$core$IFn$_invoke$arity$1(g));
-calls = G__31591;
-trace = G__31592;
-last_error = G__31593;
+var G__39220 = (calls + (1));
+var G__39221 = cljs.core.conj.cljs$core$IFn$_invoke$arity$2(trace,new cljs.core.PersistentArrayMap(null, 2, [new cljs.core.Keyword(null,"calls","calls",-433802344),calls,new cljs.core.Keyword(null,"error","error",-978969032),cljs.core.first(new cljs.core.Keyword(null,"errors","errors",-908790718).cljs$core$IFn$_invoke$arity$1(g))], null));
+var G__39222 = cljs.core.first(new cljs.core.Keyword(null,"errors","errors",-908790718).cljs$core$IFn$_invoke$arity$1(g));
+calls = G__39220;
+trace = G__39221;
+last_error = G__39222;
 continue;
 }
 }
@@ -58,8 +58,8 @@ break;
  * refuse events :delta 0.
  */
 valoric.golem.credits = (function valoric$golem$credits(var_args){
-var G__31590 = arguments.length;
-switch (G__31590) {
+var G__39158 = arguments.length;
+switch (G__39158) {
 case 1:
 return valoric.golem.credits.cljs$core$IFn$_invoke$arity$1((arguments[(0)]));
 

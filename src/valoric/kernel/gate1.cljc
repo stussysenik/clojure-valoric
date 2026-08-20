@@ -42,7 +42,8 @@
   (ds/tokens))
 
 (defn- numeric-key [k]
-  (try (Long/parseLong k) (catch Exception _ Long/MAX_VALUE)))
+  #?(:clj (try (Long/parseLong k) (catch Exception _ Long/MAX_VALUE))
+     :cljs (try (js/parseInt k) (catch :default _ js/Number.MAX_SAFE_INTEGER))))
 
 (def rank-ladder
   ["micro" "inline" "unit" "within-group" "group-pad"
@@ -73,8 +74,8 @@
 
 (defn- motion-ms [n]
   (if-let [[_ ms] (re-matches #"(\d+)ms" (get-in (tokens) ["motion" n]))]
-    (Long/parseLong ms)
-    Long/MAX_VALUE))
+    #?(:clj (Long/parseLong ms) :cljs (js/parseInt ms))
+    #?(:clj Long/MAX_VALUE :cljs js/Number.MAX_SAFE_INTEGER)))
 
 (def word-seats
   {"pad"    {:what "a space rank" :plural "space ranks" :ladder rank-ladder
@@ -565,17 +566,22 @@
   {:ok true :doc doc} or {:ok false :errors [{:gate :g1 :path [...] :msg ...}]}.
   The first refusal in canonical document order is returned."
   [doc]
-  (try
-    (app doc)
-    {:ok true :doc doc}
-    #?(:clj (catch clojure.lang.ExceptionInfo e
-      (if (:path (ex-data e))
-        {:ok false :errors [(select-keys (ex-data e) [:gate :path :msg])]}
-        (throw e)))
-      :cljs (catch ExceptionInfo e
-      (if (:path (ex-data e))
-        {:ok false :errors [(select-keys (ex-data e) [:gate :path :msg])]}
-        (throw e)))))))
+  #?(:clj
+     (try
+       (app doc)
+       {:ok true :doc doc}
+       (catch clojure.lang.ExceptionInfo e
+         (if (:path (ex-data e))
+           {:ok false :errors [(select-keys (ex-data e) [:gate :path :msg])]}
+           (throw e))))
+     :cljs
+     (try
+       (app doc)
+       {:ok true :doc doc}
+       (catch ExceptionInfo e
+         (if (:path (ex-data e))
+           {:ok false :errors [(select-keys (ex-data e) [:gate :path :msg])]}
+           (throw e))))))
 
 (defn render-error
   "The refusal's human line: at <path>: <msg>."

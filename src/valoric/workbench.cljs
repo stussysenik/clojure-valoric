@@ -642,10 +642,10 @@
        [:div {:class (ds/chrome-cls :flx-col :gap-2 :flex-1 :ov-auto)}
         [:p {:class (ds/chrome-cls :tm2 :c-muted)}
          "Paste HTML below to import an existing page into the IR."]
-        {:value @html-text
-         :placeholder "<div><h1>Hello</h1><p>World</p></div>"
-         :on-change (fn [e] (reset! html-text (.. e -target -value)))
-         :class (ds/chrome-cls :w-100% :h-120 :bg-desk :c-primary :pa2 :bdz :t1 :br-s :b-ink-20 :ov-auto)}
+        [:textarea {:value @html-text
+                   :placeholder "<div><h1>Hello</h1><p>World</p></div>"
+                   :on-change (fn [e] (reset! html-text (.. e -target -value)))
+                   :class (ds/chrome-cls :w-100% :h-120 :bg-desk :c-primary :pa2 :bdz :t1 :br-s :b-ink-20 :ov-auto)}]
         [:button {:on-click (fn []
                               (if (seq (str/trim @html-text))
                                 (let [ir (gen/html->ir @html-text)]
@@ -900,7 +900,7 @@
      (rail-icon :search "Search" (= current :search)
                 (fn [] (swap! db assoc :rail :search)))
      [:div {:class (ds/chrome-cls :w-100% :mh-hair :mv1)}]
-     (rail-icon :add "New" (= current :add)
+     (rail-icon :add "Generate" (= current :add)
                 (fn [] (dispatch! :prompt/submit "create a new todo app")))
      [:div {:class (ds/chrome-cls :flex-1)}]
      (rail-icon :settings "Settings" (= current :settings)

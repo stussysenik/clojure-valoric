@@ -217,7 +217,7 @@
             (cond
               (not (contains? deps child)) (recur (rest cs))
               (contains? gray child)
-              (conj (subvec path (.indexOf ^java.util.List path child)) child)
+              (conj (subvec path (.indexOf path child)) child)
               :else (let [ring (visit-cycle child deps gray path)]
                       (if ring ring (recur (rest cs))))))))
       nil)))
@@ -724,10 +724,19 @@
   {:ok true :doc doc} or {:ok false :errors [{:gate :g2 :path [...] :msg ...}]}.
   The first refusal in the reference's visit order is returned."
   [doc]
-  (try
-    (graph doc)
-    {:ok true :doc doc}
-    (catch clojure.lang.ExceptionInfo e
-      (if (:path (ex-data e))
-        {:ok false :errors [(select-keys (ex-data e) [:gate :path :msg])]}
-        (throw e)))))
+  #?(:clj
+     (try
+       (graph doc)
+       {:ok true :doc doc}
+       (catch clojure.lang.ExceptionInfo e
+         (if (:path (ex-data e))
+           {:ok false :errors [(select-keys (ex-data e) [:gate :path :msg])]}
+           (throw e))))
+     :cljs
+     (try
+       (graph doc)
+       {:ok true :doc doc}
+       (catch ExceptionInfo e
+         (if (:path (ex-data e))
+           {:ok false :errors [(select-keys (ex-data e) [:gate :path :msg])]}
+           (throw e))))))
